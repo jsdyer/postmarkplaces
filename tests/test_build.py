@@ -53,6 +53,20 @@ class BuildTests(unittest.TestCase):
         self.assertIn("date=1911-05-15", timeline)
         self.assertIn("date=1911-05-16", timeline)
 
+    def test_1874_pages_preserve_dates_and_regional_coverage(self):
+        build(self.root)
+        base = self.root / "dist/postal-directory-1874"
+        mb = (base / "manitoba/index.html").read_text()
+        self.assertIn("34 offices", mb)
+        self.assertIn("Fort Garry", mb)
+        self.assertIn("John Macdougall", mb)
+        self.assertNotIn("Luther Sterns", mb)
+        changes = (base / "changes/index.html").read_text()
+        self.assertIn("Etobicoke", changes)
+        self.assertIn("Lambton Mills", changes)
+        self.assertIn("1 March, 1874.", changes)
+        self.assertIn("PosOffPosMas", changes)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

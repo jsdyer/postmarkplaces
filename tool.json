@@ -1,7 +1,7 @@
 {
   "id": "postmarkplaces",
   "title": "Postmark Places",
-  "description": "Read a historic postmark by matching its name and date to documented post-office openings, renamings and closures.",
+  "description": "Search Canada’s 1874 post-office directory by place or postmaster, and compare dated local histories to an old postmark.",
   "category": "places",
   "tags": [
     "Langley",
@@ -9,7 +9,9 @@
     "postal history",
     "place names",
     "Dartmouth",
-    "Halifax"
+    "Halifax",
+    "postmasters",
+    "1874"
   ],
   "icon": "map",
   "url": "/postmarkplaces/",
@@ -18,7 +20,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Langley and Dartmouth heritage reports document office names, openings, closures and moves.",
+    "detail": "The 1874 Post Office Department directory covers seven provinces. Langley and Dartmouth heritage reports supply local timelines.",
     "cadence": "Monthly",
     "probes": [
       {

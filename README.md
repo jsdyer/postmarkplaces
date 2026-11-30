@@ -6,9 +6,26 @@ Look up the name and date on an envelope. Trace documented office names, see whe
 
 <!-- coolcode:guide -->
 Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards.
+Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings.
 <!-- /coolcode:guide -->
 
 [Trace both Langley Prairie post offices](https://coolcode.ca/postmarkplaces/records/names/langley-prairie/).
+
+## The 1 July 1874 directory
+
+[Search the directory](https://coolcode.ca/postmarkplaces/postal-directory-1874/). The Post Office Department listed 4,614 offices across British Columbia, Manitoba, New Brunswick, Nova Scotia, Ontario, Prince Edward Island and Québec. Each row links to a printed page and distinguishes the township or parish from the electoral district. Book typography identifies money-order and savings-bank services. For example, the directory identifies Luther Sterns at Dartmouth and W. W. Gibb at Langley. The separate appendices give 17 dated closures and 34 old and new names in the reporting year. Listing on 1 July establishes an observation on that date. It does not supply an opening date.
+
+The source is the Department’s [1874 list](https://www.gutenberg.org/ebooks/60516), digitized in Project Gutenberg ebook 60516. The transcription retains historical variation in personal and place names. The original table is one dated observation separate from the monthly-checked local histories. The [Library and Archives Canada guide](https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html) leads to office cards and appointment records. The edition’s facts and the guide are available without an account.
+
+Reproduce the saved JSON by downloading the ebook’s original HTML, then run the extractor. The source URL and exact downloaded file hash are included in the result. Use the [Gutenberg mirror](https://mirrors.xmission.com/gutenberg/6/0/5/1/60516/60516-h/60516-h.htm) if the canonical download is unavailable.
+
+```sh
+python3 scripts/import_1874.py /path/to/60516-h.htm
+python3 -m unittest discover -s tests
+python3 scripts/build.py
+```
+
+The edition stores offices as name, township/parish, electoral district, province, postmaster, printed page, money-order mark and savings-bank mark. Appendix records contain office, district, province, change and page. Publishing a new source edition requires review. Existing monthly checks do not redownload the historical book.
 
 ## Sources and dating
 

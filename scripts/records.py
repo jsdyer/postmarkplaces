@@ -5,6 +5,7 @@ from html import escape
 import json
 import re
 from urllib.parse import urlencode
+from postal_directory import render_1874, PATH as DIRECTORY_1874
 from xml.etree import ElementTree as ET
 
 BASE = "https://coolcode.ca/postmarkplaces/"
@@ -63,7 +64,7 @@ def write_records(stage):
             names[row["name"]].append((office, index))
     shared = {n: v for n, v in names.items() if len({o["id"] for o, _ in v}) > 1}
 
-    def render(path, title, summary, body):
+    def render(path, title, summary, body, footer=None):
         if path in pages:
             raise ValueError("Duplicate office directory URL: " + path)
         pages[path] = title
@@ -71,12 +72,16 @@ def write_records(stage):
         files = stage / path
         files.mkdir(parents=True, exist_ok=True)
         url = BASE + path
+        if footer is None:
+            footer = (f'Source documents checked {escape(edition["retrieved"][:10])} · '
+                      + a("Download the postal history data (JSON)", rel+"data/edition.json")
+                      + " · " + a("Search Library and Archives Canada", LAC))
         content = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · Postmark Places</title><meta name="description" content="{escape(summary, quote=True)}"><link rel="canonical" href="{url}">
 <link rel="stylesheet" href="{rel}style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="postmarkplaces">
 <a href="#main" class="skip">Skip to record</a><header>{a("CoolCode","https://coolcode.ca/")}{a("Postmark finder",rel)}</header>
 <main id="main" class="postal-record"><div class="mast"><p class="kicker">{a("Postal histories",rel+"records/")}</p><h1>{escape(title)}</h1><p class="intro">{escape(summary)}</p></div>{body(rel)}</main>
-<footer>Source documents checked {escape(edition["retrieved"][:10])} · {a("Download the postal history data (JSON)",rel+"data/edition.json")} · {a("Search Library and Archives Canada",LAC)} · {a("Report a correction","https://coolcode.ca/report/?tool=postmarkplaces")}</footer></body></html>'''
+<footer>{footer} · {a("Report a correction","https://coolcode.ca/report/?tool=postmarkplaces")}</footer></body></html>'''
         (files / "index.html").write_text(content, encoding="utf-8")
 
     def office_link(office, rel):
@@ -112,6 +117,12 @@ def write_records(stage):
                     related.extend(f"{label} in this area · {escape(when)} · " + office_link(member, rel)
                                    for day, member in neighbours if day == when)
         related.append(area_link(o["region"], rel))
+        if o["id"] == "dartmouth":
+            related.append(a("Look up Dartmouth’s 1874 postmaster and electoral district",
+                             rel + DIRECTORY_1874 + "nova-scotia/?office=Dartmouth"))
+        if any(row["name"] == "Langley" for row in o["names"]):
+            related.append(a("See the Langley office listed in 1874",
+                             rel + DIRECTORY_1874 + "british-columbia/?office=Langley"))
         if o["id"] == "aldergrove":
             related.append(a("See enrolment at Aldergrove’s school in Schoolhouse Ledger","https://coolcode.ca/schoolhouseledger/schools/aldergrove/"))
         if o["id"] == "dartmouth":
@@ -166,10 +177,13 @@ def write_records(stage):
                f"Follow the dates and places in {len(members)} documented post-office {'history' if len(members)==1 else 'histories'} from {region}.", chronology)
 
     def directory(rel):
-        return ('<section><h2>When a name changed hands</h2>' + item_list(name_link(n, rel) for n in sorted(shared))
+        return ('<section><h2>Canada in 1874</h2><p>'
+                + a("Search all seven provinces in the July postal directory", rel + DIRECTORY_1874)
+                + '</p></section><section><h2>When a name changed hands</h2>' + item_list(name_link(n, rel) for n in sorted(shared))
                 + '</section><section><h2>Office histories by area</h2>' + "".join('<h3>' + area_link(region, rel) + '</h3>' + item_list(office_link(o,rel) for o in members)
                 for region, members in sorted(areas.items())) + '</section>')
     render("records/", "Canadian post-office histories", "Look up an office, follow a reused postmark name or read a local postal timeline in Langley and Dartmouth.", directory)
+    render_1874(stage, render)
     root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for path in sorted(pages):
         ET.SubElement(ET.SubElement(root,"url"), "loc").text = BASE + path

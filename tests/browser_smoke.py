@@ -61,6 +61,15 @@ def main():
                 assert view.get_by_text("Previous recorded opening", exact=False).count() == 1
                 assert view.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 static.close()
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/postal-directory-1874/")
+                page.locator("#office-query").fill("Dartmouth")
+                assert "Luther Sterns" in page.locator("#office-rows").inner_text()
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/postal-directory-1874/manitoba/?office=Fort%20Garry")
+                page.wait_for_function("document.querySelector('#office-query').value === 'Fort Garry'")
+                assert "John Macdougall" in page.locator("#office-rows").inner_text()
+                page.select_option("#office-service", "savings")
+                assert "No matching listings" in page.locator("#office-count").inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, filters, records and mobile layout")
