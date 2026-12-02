@@ -7,7 +7,7 @@ Look up the name and date on an envelope. Trace documented office names, see whe
 <!-- coolcode:guide -->
 Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards.
 Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches.
-Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings.
+Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster.
 <!-- /coolcode:guide -->
 
 [Trace both Langley Prairie post offices](https://coolcode.ca/postmarkplaces/records/names/langley-prairie/).
@@ -31,6 +31,8 @@ python3 scripts/build.py
 ```
 
 The edition stores offices as name, township/parish, electoral district, province, postmaster, printed page, money-order mark and savings-bank mark. Appendix records contain office, district, province, change and page. Publishing a new source edition requires review. Existing monthly checks do not redownload the historical book.
+
+The [postal sorting case](https://coolcode.ca/postmarkplaces/postal-directory-1874/shared-names/) groups repeated printed names in the saved directory. Choose a name or use the alphabetical index, then follow each branch to its province, electoral district and named postmaster. Selecting a province narrows the slips. Source-page links refer to the 1 July edition. Names are compared case-insensitively with punctuation and qualifiers preserved. A fragment such as [Springfield](https://coolcode.ca/postmarkplaces/postal-directory-1874/shared-names/#springfield) links to the full comparison, including with JavaScript off.
 
 ## Sources and dating
 

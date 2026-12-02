@@ -65,7 +65,26 @@ def main():
                 view.get_by_role("link", name="Pelly → Fort Selkirk", exact=True).click()
                 assert "PSFDS03-(14810)" in view.locator("main").inner_text()
                 assert view.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                cases = base + "postal-directory-1874/shared-names/"
+                view.goto(cases + "#springfield")
+                assert view.locator(".name-case:visible").count() == 1
+                assert view.locator("#springfield .case-lane:visible").count() == 4
+                assert "W. R. Dick" in view.locator("#springfield").inner_text()
+                view.locator(".case-index summary").click()
+                view.locator('.case-index a[href="#kingston"]').click()
+                assert view.locator("#kingston .case-slip:visible").count() == 3
+                assert view.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 static.close()
+                page.goto(cases)
+                page.locator("#case-picker").select_option("springfield")
+                page.wait_for_function("location.hash === '#springfield' && document.querySelector('#province-clue').options.length === 5")
+                page.locator("#province-clue").select_option("MB")
+                assert page.locator(".case-slip:visible").count() == 1
+                assert "W. R. Dick" in page.locator(".case-slip:visible").inner_text()
+                assert page.locator(".case-slip:visible a").get_attribute("href").endswith("#Page_132")
+                page.go_back()
+                page.wait_for_function("document.querySelector('#case-picker').value === 'kingston'")
+                assert page.locator(".case-slip:visible").count() == 3
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/postal-directory-1874/")
                 page.locator("#office-query").fill("Dartmouth")
                 assert "Luther Sterns" in page.locator("#office-rows").inner_text()

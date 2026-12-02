@@ -74,6 +74,10 @@
     {
       "path": "records/offices/pelly-fort-selkirk/",
       "title": "Pelly and Fort Selkirk post office in Yukon Territory"
+    },
+    {
+      "path": "postal-directory-1874/shared-names/",
+      "title": "Sort 1874 post offices with the same printed name"
     }
   ]
 }

@@ -65,7 +65,7 @@ def write_records(stage):
             names[row["name"]].append((office, index))
     shared = {n: v for n, v in names.items() if len({o["id"] for o, _ in v}) > 1}
 
-    def render(path, title, summary, body, footer=None):
+    def render(path, title, summary, body, footer=None, stylesheet=None):
         if path in pages:
             raise ValueError("Duplicate office directory URL: " + path)
         pages[path] = title
@@ -77,9 +77,10 @@ def write_records(stage):
             footer = (f'Local heritage PDFs checked {escape(edition["retrieved"][:10])} · '
                       + a("Download the postal history data (JSON)", rel+"data/edition.json")
                       + " · " + a("Search Library and Archives Canada", LAC))
+        extra_style = f'<link rel="stylesheet" href="{rel}{stylesheet}">' if stylesheet else ""
         content = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · Postmark Places</title><meta name="description" content="{escape(summary, quote=True)}"><link rel="canonical" href="{url}">
-<link rel="stylesheet" href="{rel}style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="postmarkplaces">
+<link rel="stylesheet" href="{rel}style.css">{extra_style}<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="postmarkplaces">
 <a href="#main" class="skip">Skip to record</a><header>{a("CoolCode","https://coolcode.ca/")}{a("Postmark finder",rel)}</header>
 <main id="main" class="postal-record"><div class="mast"><p class="kicker">{a("Postal histories",rel+"records/")}</p><h1>{escape(title)}</h1><p class="intro">{escape(summary)}</p></div>{body(rel)}</main>
 <footer>{footer} · {a("Report a correction","https://coolcode.ca/report/?tool=postmarkplaces")}</footer></body></html>'''
@@ -184,6 +185,7 @@ def write_records(stage):
     def directory(rel):
         return ('<section><h2>Archival office cards</h2><p>' + a("Compare three Atlantic and Yukon office histories",rel+"records/archival-office-cards/") + '</p></section><section><h2>Canada in 1874</h2><p>'
                 + a("Search all seven provinces in the July postal directory", rel + DIRECTORY_1874)
+                + " · " + a("Sort offices with the same printed name", rel + DIRECTORY_1874 + "shared-names/")
                 + '</p></section><section><h2>When a name changed hands</h2>' + item_list(name_link(n, rel) for n in sorted(shared))
                 + '</section><section><h2>Office histories by area</h2>' + "".join('<h3>' + area_link(region, rel) + '</h3>' + item_list(office_link(o,rel) for o in members)
                 for region, members in sorted(areas.items())) + '</section>')

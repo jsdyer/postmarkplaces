@@ -7,6 +7,7 @@ import unittest
 from xml.etree import ElementTree
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build import ROOT, build, metadata
+from shared_names import repeated_groups
 
 
 class BuildTests(unittest.TestCase):
@@ -66,6 +67,28 @@ class BuildTests(unittest.TestCase):
         self.assertIn("Lambton Mills", changes)
         self.assertIn("1 March, 1874.", changes)
         self.assertIn("PosOffPosMas", changes)
+
+    def test_sorting_case_keeps_every_repeated_entry_and_preserves_printed_qualifiers(self):
+        catalog = json.loads((ROOT / "web/postal-directory-1874/edition.json").read_text())["offices"]
+        groups = repeated_groups(catalog)
+        self.assertEqual(len(groups), 137)
+        self.assertEqual(sum(map(len, groups.values())), 291)
+        self.assertEqual({(r[3], r[2]) for r in groups["kingston"]}, {("NB", "King’s"), ("NB", "Kent"), ("ON", "Kingston")})
+        def pair(name):
+            return [[name, "", "", "", "", 1, False, False]] * 2
+        punctuation = repeated_groups(pair("Little River") + pair("Little River, W. O.") + pair("Été") + pair("Ete"))
+        self.assertEqual(len(punctuation), 4)
+        self.assertIn("little-river-w-o", punctuation)
+        self.assertEqual({row[0] for group in punctuation.values() for row in group}, {"Little River", "Little River, W. O.", "Été", "Ete"})
+        build(self.root)
+        dist = self.root / "dist"
+        path = "postal-directory-1874/shared-names/"
+        chart = (dist / path / "index.html").read_text()
+        self.assertIn('id="springfield"', chart)
+        self.assertIn("Richard P. Bagnall", chart)
+        self.assertIn("#Page_132", chart)
+        self.assertIn(path, (dist / "sitemap.xml").read_text())
+        self.assertIn(path, (dist / "index.html").read_text())
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
