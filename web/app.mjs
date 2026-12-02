@@ -25,14 +25,14 @@ load(data => {
     $('cards').replaceChildren(...selected.map(({office,state}) => {
       const card = node('article',undefined,'card');
       card.append(node('p',office.region,'minitag'),node('h3',state?.name || office.names.map(n=>n.name).join(' → ')));
-      if (state?.uncertain) card.append(node('p','Possible match. The source gives an approximate opening date.','callout'));
+      if (state?.uncertain) card.append(node('p','Possible match. The source gives a partial date or an upper bound for this period.','callout'));
       const list = node('ul',undefined,'history');
       for (const [when,what] of historyLines(office)) {
         const item=node('li'); item.append(node('strong',when+' '),document.createTextNode(what)); list.append(item);
       }
       card.append(list, link('Read this office history and related records', './records/offices/' + encodeURIComponent(office.id) + '/'));
       if (!office.closed) card.append(node('p','No closure is documented in this excerpt.','minor'));
-      card.append(link(office.region === 'Dartmouth, NS' ? 'Dartmouth heritage report · PDF p. 23 ↗' : 'Township report · printed p. 64 ↗', office.source));
+      card.append(link(office.sourceLabel || (office.region === 'Dartmouth, NS' ? 'Dartmouth heritage report · PDF p. 23 ↗' : 'Township report · printed p. 64 ↗'), office.source));
       return card;
     }));
   }

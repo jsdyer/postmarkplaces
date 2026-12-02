@@ -25,13 +25,14 @@ def name_of(office):
 
 
 def start_date(office, row):
-    return row["from"] or "Before " + office["before"][:4]
+    return row["from"] or ("By " + office["documentedBy"] if office.get("documentedBy") else "Before " + office["before"][:4])
 
 
 def events(office):
     timeline = {}
     for i, row in enumerate(office["names"]):
-        timeline[start_date(office, row)] = ("Renamed " if i else "Opened as ") + row["name"] + "."
+        verb = "Renamed " if i else ("Recorded as " if office.get("documentedBy") else "Opened as ")
+        timeline[start_date(office, row)] = verb + row["name"] + "."
     if office.get("closed"):
         timeline[office["closed"]] = "Office closed."
     timeline.update(office.get("events", []))
@@ -44,7 +45,7 @@ def office_index(office):
 
 def report(office):
     label = "Halifax heritage report, PDF page 23" if office["region"] == "Dartmouth, NS" else "Township of Langley heritage report, printed page 64"
-    return a(label, office["source"])
+    return a(office.get("sourceLabel", label), office["source"])
 
 
 def item_list(items):
@@ -73,7 +74,7 @@ def write_records(stage):
         files.mkdir(parents=True, exist_ok=True)
         url = BASE + path
         if footer is None:
-            footer = (f'Source documents checked {escape(edition["retrieved"][:10])} · '
+            footer = (f'Local heritage PDFs checked {escape(edition["retrieved"][:10])} · '
                       + a("Download the postal history data (JSON)", rel+"data/edition.json")
                       + " · " + a("Search Library and Archives Canada", LAC))
         content = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -98,7 +99,11 @@ def write_records(stage):
         html = '<section><h2>Office history</h2>' + item_list(f'<strong>{escape(when)}</strong> · {escape(what)}' for when, what in history.items())
         if not o.get("closed"):
             html += "<p>This source gives no closure date.</p>"
-        html += '<p>' + report(o) + '</p></section><section><h2>Follow this record</h2>'
+        html += '<p>' + report(o) + '</p>'
+        if o.get("note"):
+            html += '<p>'+escape(o["note"])+'</p>' + item_list(a(label,url) for label,url in o["references"])
+            html += '<p>Archival references reviewed '+escape(edition["archivalReview"])+'.</p>'
+        html += '</section><section><h2>Follow this record</h2>'
         related = [a("Open this office in the postmark finder", rel + "?" + urlencode({"office":o["id"]}))]
         related.extend(name_link(row["name"], rel) for row in o["names"] if row["name"] in shared)
         if o.get("closed"):
@@ -132,7 +137,7 @@ def write_records(stage):
     for o in offices:
         initial = o["names"][0]
         start = start_date(o, initial)
-        desc = f'{o["region"]}. Recorded as {initial["name"]} {"before " + o["before"][:4] if not initial["from"] else "from " + start}.'
+        desc = f'{o["region"]}. Recorded as {initial["name"]} {start[0].lower() + start[1:] if not initial["from"] else "from " + start}.'
         if len(o["names"]) > 1:
             desc += f' Renamed {o["names"][-1]["name"]} on {o["names"][-1]["from"]}.'
         elif o.get("closed"):
@@ -170,19 +175,30 @@ def write_records(stage):
     for region, members in sorted(areas.items()):
         def chronology(rel):
             lines = sorted((date, o["id"], what, o) for o in members for date, what in events(o).items())
-            lines.sort(key=lambda line: line[0].removeprefix("Before ") + ("!" if line[0].startswith("Before ") else ""))
+            lines.sort(key=lambda line: line[0].removeprefix("Before ").removeprefix("By ") + ("!" if line[0].startswith("Before ") else ""))
             return ('<section><h2>Documented changes</h2>' + item_list(f'<strong>{escape(d)}</strong> · {escape(w)} {office_link(o,rel)}' for d, _, w, o in lines)
                     + '<p>' + report(members[0]) + '</p></section>')
         render("records/areas/" + slug(region) + "/", region + " postal timeline",
                f"Follow the dates and places in {len(members)} documented post-office {'history' if len(members)==1 else 'histories'} from {region}.", chronology)
 
     def directory(rel):
-        return ('<section><h2>Canada in 1874</h2><p>'
+        return ('<section><h2>Archival office cards</h2><p>' + a("Compare three Atlantic and Yukon office histories",rel+"records/archival-office-cards/") + '</p></section><section><h2>Canada in 1874</h2><p>'
                 + a("Search all seven provinces in the July postal directory", rel + DIRECTORY_1874)
                 + '</p></section><section><h2>When a name changed hands</h2>' + item_list(name_link(n, rel) for n in sorted(shared))
                 + '</section><section><h2>Office histories by area</h2>' + "".join('<h3>' + area_link(region, rel) + '</h3>' + item_list(office_link(o,rel) for o in members)
                 for region, members in sorted(areas.items())) + '</section>')
-    render("records/", "Canadian post-office histories", "Look up an office, follow a reused postmark name or read a local postal timeline in Langley and Dartmouth.", directory)
+    historical = [o for o in offices if o.get("references")]
+    def archival(rel):
+        body = '<section><h2>Three records and their evidence</h2>'
+        for office in historical:
+            body += '<h3>'+office_link(office,rel)+'</h3><p>'+escape(office["region"])+'. '+escape(office["note"])+'</p>'
+        body += '</section><section><h2>Match a name around a change</h2><ul>'
+        for name,day in [('Pelly','1937-09-20'),('Fort Selkirk','1937-09-21'),('Cow Bay','1894-06-30'),('Port Morien','1894-07-01')]:
+            body += '<li>'+a(name+' · '+day,rel+'?'+urlencode({'name':name,'date':day}))+'</li>'
+        return body+'</ul><p>'+a('Read the national archive’s guide to historical names and electoral districts',LAC)+'</p></section>'
+    render("records/archival-office-cards/","Post-office cards from Atlantic Canada and Yukon Territory",
+           "Trace Pelly to Fort Selkirk, Cow Bay to Port Morien and the opening and closure of O’Neill’s, with dates and references for each office.",archival)
+    render("records/", "Canadian post-office histories", "Look up an office, follow a reused postmark name or read postal timelines from British Columbia, Atlantic Canada and Yukon Territory.", directory)
     render_1874(stage, render)
     root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for path in sorted(pages):

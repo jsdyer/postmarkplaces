@@ -1,5 +1,5 @@
 {
-  "coverage": "Langley and Dartmouth · office records before 1872–1968",
+  "coverage": "British Columbia, Atlantic Canada and Yukon Territory · selected historical office records",
   "offices": [
     {
       "id": "aldergrove",
@@ -11,7 +11,7 @@
       ],
       "closed": null,
       "region": "Langley, BC",
-      "source": "https://www.tol.ca/en/the-township/resources/about-the-township/history-heritage/TOL-Our-Shared-History-Background-Document-Final.pdf#page=65"
+      "source": "https://web-docs.tol.ca/docs/tol-our-shared-history-1793224170890.pdf#page=65"
     },
     {
       "id": "brookswood",
@@ -23,7 +23,7 @@
       ],
       "closed": "1926-10-15",
       "region": "Langley, BC",
-      "source": "https://www.tol.ca/en/the-township/resources/about-the-township/history-heritage/TOL-Our-Shared-History-Background-Document-Final.pdf#page=65"
+      "source": "https://web-docs.tol.ca/docs/tol-our-shared-history-1793224170890.pdf#page=65"
     },
     {
       "id": "fern-ridge",
@@ -35,7 +35,7 @@
       ],
       "closed": "1926-10-15",
       "region": "Langley, BC",
-      "source": "https://www.tol.ca/en/the-township/resources/about-the-township/history-heritage/TOL-Our-Shared-History-Background-Document-Final.pdf#page=65"
+      "source": "https://web-docs.tol.ca/docs/tol-our-shared-history-1793224170890.pdf#page=65"
     },
     {
       "id": "glen-valley",
@@ -47,7 +47,7 @@
       ],
       "closed": "1968-04-30",
       "region": "Langley, BC",
-      "source": "https://www.tol.ca/en/the-township/resources/about-the-township/history-heritage/TOL-Our-Shared-History-Background-Document-Final.pdf#page=65"
+      "source": "https://web-docs.tol.ca/docs/tol-our-shared-history-1793224170890.pdf#page=65"
     },
     {
       "id": "station-fort",
@@ -63,7 +63,7 @@
       ],
       "closed": null,
       "region": "Langley, BC",
-      "source": "https://www.tol.ca/en/the-township/resources/about-the-township/history-heritage/TOL-Our-Shared-History-Background-Document-Final.pdf#page=65",
+      "source": "https://web-docs.tol.ca/docs/tol-our-shared-history-1793224170890.pdf#page=65",
       "before": "1872-01-01"
     },
     {
@@ -80,7 +80,7 @@
       ],
       "closed": null,
       "region": "Langley, BC",
-      "source": "https://www.tol.ca/en/the-township/resources/about-the-township/history-heritage/TOL-Our-Shared-History-Background-Document-Final.pdf#page=65"
+      "source": "https://web-docs.tol.ca/docs/tol-our-shared-history-1793224170890.pdf#page=65"
     },
     {
       "id": "milner",
@@ -92,7 +92,7 @@
       ],
       "closed": null,
       "region": "Langley, BC",
-      "source": "https://www.tol.ca/en/the-township/resources/about-the-township/history-heritage/TOL-Our-Shared-History-Background-Document-Final.pdf#page=65"
+      "source": "https://web-docs.tol.ca/docs/tol-our-shared-history-1793224170890.pdf#page=65"
     },
     {
       "id": "station-innes",
@@ -108,7 +108,7 @@
       ],
       "closed": null,
       "region": "Langley, BC",
-      "source": "https://www.tol.ca/en/the-township/resources/about-the-township/history-heritage/TOL-Our-Shared-History-Background-Document-Final.pdf#page=65"
+      "source": "https://web-docs.tol.ca/docs/tol-our-shared-history-1793224170890.pdf#page=65"
     },
     {
       "id": "otter",
@@ -120,7 +120,7 @@
       ],
       "closed": "1917-10-31",
       "region": "Langley, BC",
-      "source": "https://www.tol.ca/en/the-township/resources/about-the-township/history-heritage/TOL-Our-Shared-History-Background-Document-Final.pdf#page=65"
+      "source": "https://web-docs.tol.ca/docs/tol-our-shared-history-1793224170890.pdf#page=65"
     },
     {
       "id": "willoughby",
@@ -132,7 +132,7 @@
       ],
       "closed": "1927-12-15",
       "region": "Langley, BC",
-      "source": "https://www.tol.ca/en/the-township/resources/about-the-township/history-heritage/TOL-Our-Shared-History-Background-Document-Final.pdf#page=65"
+      "source": "https://web-docs.tol.ca/docs/tol-our-shared-history-1793224170890.pdf#page=65"
     },
     {
       "id": "walnut-grove",
@@ -144,7 +144,7 @@
       ],
       "closed": null,
       "region": "Langley, BC",
-      "source": "https://www.tol.ca/en/the-township/resources/about-the-township/history-heritage/TOL-Our-Shared-History-Background-Document-Final.pdf#page=65"
+      "source": "https://web-docs.tol.ca/docs/tol-our-shared-history-1793224170890.pdf#page=65"
     },
     {
       "id": "dartmouth",
@@ -175,8 +175,90 @@
           "A brick post office was built opposite Stern’s Corner."
         ]
       ]
+    },
+    {
+      "id": "pelly-fort-selkirk",
+      "region": "Yukon Territory",
+      "names": [
+        {
+          "name": "Pelly",
+          "from": "1899-09-09"
+        },
+        {
+          "name": "Fort Selkirk",
+          "from": "1937-09-21"
+        }
+      ],
+      "closed": "1952-12-31",
+      "source": "https://recherche-collection-search.bac-lac.gc.ca/eng/home/record?app=posoffposmas&IdNumber=23192",
+      "sourceLabel": "LAC item 23192 · RG3-D-3 · PSFDS03-(14810)",
+      "note": "The Government of Yukon bibliography identifies the federal office card and its 1899–1952 coverage. The two postal-history tables supply the opening of Pelly, the later use of Fort Selkirk and the closing date. Yukon Territory is the jurisdiction used in these historical sources.",
+      "references": [
+        [
+          "Government of Yukon bibliography, page 22",
+          "https://emrlibrary.gov.yk.ca/emrlibrary/Tourism/hucha-hudan-fort-selkirk-bibliography-update-2023.pdf#page=22"
+        ],
+        [
+          "BNA Topics, Pelly opening, page 21",
+          "https://bnaps.org/hhl/Topics/BNA%20Topics%2C%20Vol.%2062%2C%20No.%201%2C%20January-March%202005%2C%20Whole%20No.%20502.pdf#page=21"
+        ],
+        [
+          "British North America Philatelic Society, Fort Selkirk, table 1",
+          "https://bnaps.org/studygroups/GeorgeVI/newsletters/kg6-2005-01-n006.pdf#page=10"
+        ]
+      ]
+    },
+    {
+      "id": "oneills",
+      "region": "Westmorland, NB",
+      "names": [
+        {
+          "name": "O’Neill’s",
+          "from": "1887-01"
+        }
+      ],
+      "closed": "1932",
+      "source": "https://newirelandnb.ca/culture/irish-trail/community-histories/communities-o-neills",
+      "sourceLabel": "Irish Canadian Cultural Association of New Brunswick · LAC card PSFDS03-18128, note 3",
+      "note": "The local history cites the federal postmaster card. It dates the office opening to January 1887 and its closure to 1932. Daniel O’Neill began as postmaster on January 1. An appointment day is distinct from the opening day. The settlement lay in Westmorland County, New Brunswick.",
+      "references": [
+        [
+          "Search the LAC Post Offices and Postmasters collection",
+          "https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html"
+        ]
+      ]
+    },
+    {
+      "id": "cow-bay-port-morien",
+      "region": "Cape Breton, NS",
+      "names": [
+        {
+          "name": "Cow Bay",
+          "from": null
+        },
+        {
+          "name": "Port Morien",
+          "from": "1894-07-01"
+        }
+      ],
+      "documentedBy": "1874-07-01",
+      "closed": null,
+      "source": "https://rpsc.org/tcp/index.php?file=388&vloc=TCPlist#page=21",
+      "sourceLabel": "The Canadian Philatelist, note 11 citing the Cape Breton office card",
+      "note": "The Dominion directory lists Anthony Martel at Cow Bay in the Cape Breton electoral district on July 1, 1874. That observation establishes that the office existed on that date. The card citation identifies the change to Port Morien on July 1, 1894. This entry refers to the Cape Breton office.",
+      "references": [
+        [
+          "LAC Post Offices and Postmasters item 26085",
+          "https://recherche-collection-search.bac-lac.gc.ca/eng/home/record?app=posoffposmas&IdNumber=26085"
+        ],
+        [
+          "Dominion of Canada post-office directory, 1874, printed page 35",
+          "https://www.gutenberg.org/files/60516/60516-h/60516-h.htm#Page_35"
+        ]
+      ]
     }
   ],
-  "count": 12,
-  "retrieved": "2026-11-24"
+  "count": 15,
+  "archivalReview": "2026-12-02",
+  "retrieved": "2026-12-02"
 }

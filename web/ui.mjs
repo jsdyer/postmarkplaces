@@ -38,7 +38,7 @@ export async function load(render) {
     const resp = await fetch('./data/edition.json');
     if (!resp.ok) throw new Error('missing snapshot');
     const data = await resp.json();
-    $('metadata').textContent = data.coverage + ' · Data retrieved ' + data.retrieved.slice(0, 10);
+    $('metadata').textContent = data.coverage + ' · Local heritage PDFs checked ' + data.retrieved.slice(0, 10);
     render(data);
   } catch (error) {
     $('error').textContent = 'The data could not be displayed. Reload the page or open the source and instructions above.';

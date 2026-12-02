@@ -11,7 +11,10 @@
     "Dartmouth",
     "Halifax",
     "postmasters",
-    "1874"
+    "1874",
+    "Yukon",
+    "New Brunswick",
+    "Cape Breton"
   ],
   "icon": "map",
   "url": "/postmarkplaces/",
@@ -20,7 +23,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "The 1874 Post Office Department directory covers seven provinces. Langley and Dartmouth heritage reports supply local timelines.",
+    "detail": "The 1874 Canadian directory spans seven provinces. Local heritage reports and three archival card histories cover selected openings, renamings and closures.",
     "cadence": "Monthly",
     "probes": [
       {
@@ -46,5 +49,31 @@
     "title": "Historic post-office names, dates and places",
     "file": "data/edition.json",
     "format": "JSON"
-  }
+  },
+  "use_cases": [
+    {
+      "path": "postal-directory-1874/",
+      "title": "Canadian post offices and postmasters in 1874"
+    },
+    {
+      "path": "postal-directory-1874/manitoba/",
+      "title": "Manitoba post offices and postmasters in 1874"
+    },
+    {
+      "path": "postal-directory-1874/changes/",
+      "title": "Canadian post-office closures and name changes, 1873–1874"
+    },
+    {
+      "path": "postal-directory-1874/prince-edward-island/",
+      "title": "Prince Edward Island post offices and postmasters in 1874"
+    },
+    {
+      "path": "records/archival-office-cards/",
+      "title": "Atlantic and Yukon post-office cards"
+    },
+    {
+      "path": "records/offices/pelly-fort-selkirk/",
+      "title": "Pelly and Fort Selkirk post office in Yukon Territory"
+    }
+  ]
 }

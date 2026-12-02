@@ -2,14 +2,19 @@
 
 [Open the postmark finder](https://coolcode.ca/postmarkplaces/)
 
-Look up the name and date on an envelope. Trace documented office names, see when a name changed hands, or browse all histories from the Township of Langley and Dartmouth.
+Look up the name and date on an envelope. Trace documented office names, see when a name changed hands, or browse all histories from the Township of Langley, Dartmouth, New Brunswick, Cape Breton and Yukon Territory.
 
 <!-- coolcode:guide -->
 Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards.
+Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches.
 Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings.
 <!-- /coolcode:guide -->
 
 [Trace both Langley Prairie post offices](https://coolcode.ca/postmarkplaces/records/names/langley-prairie/).
+
+## Archival office cards
+
+[Read the Atlantic and Yukon office cards](https://coolcode.ca/postmarkplaces/records/archival-office-cards/). The three editorial histories cite the federal office card by item number or archival reference and identify the publication used to verify each event. The 1874 directory proves Cow Bay existed by July 1 of that year. It does not date the opening. The O’Neill’s source identifies its first postmaster’s exact appointment day but gives only the month for the office opening. Historical region labels identify the district or territory used by the sources. Check archive sources manually when revising these records. The monthly automated check continues to validate the two heritage PDFs.
 
 ## The 1 July 1874 directory
 
@@ -29,7 +34,7 @@ The edition stores offices as name, township/parish, electoral district, provinc
 
 ## Sources and dating
 
-- The Township of Langley’s [Our Shared History](https://www.tol.ca/en/the-township/resources/about-the-township/history-heritage/TOL-Our-Shared-History-Background-Document-Final.pdf#page=65), printed p. 64 (PDF p. 65), lists eleven offices. Local office identifiers preserve the two separate Langley Prairie offices and link each name to its own sequence. The earlier Langley office opened before 1872. A date earlier than 1872 yields a possible match.
+- The Township of Langley’s [Our Shared History](https://web-docs.tol.ca/docs/tol-our-shared-history-1793224170890.pdf#page=65), printed p. 64 (PDF p. 65), lists eleven offices. Local office identifiers preserve the two separate Langley Prairie offices and link each name to its own sequence. The earlier Langley office opened before 1872. A date earlier than 1872 yields a possible match.
 - [Halifax’s heritage research on 53 Queen Street](https://www.halifax.ca/sites/default/files/documents/business/planning-development/applications/24619-h-2020.07.24-heritageregistrationstaffreport.pdf#page=23), PDF p. 23, documents Dartmouth’s official post-office status in 1870, its postmaster, site changes and the 1894 brick building. Only years are known for these entries. A date within the opening year is marked possible.
 - [Parks Canada’s postal service commemoration](https://www.pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?i=50422&id=1061) provides the separate Halifax mail-service context. [Library and Archives Canada](https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html) supplies a national collection for further research.
 - The finder uses a new name from the effective renaming date. It removes the office from date matches on the recorded closure date. Where the source omits a later event, matches remain candidates. The selected period ends in 1968, the latest explicit event in this extract. The records do not authenticate a cancellation or establish contemporary operations.
