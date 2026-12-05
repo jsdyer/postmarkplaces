@@ -54,13 +54,15 @@ async function start() {
   source = data.pageSource;
   entries = data.offices.filter(row => !config.region || row[3] === config.region)
     .map(row => ({row, key: normalize(row.slice(0, 5).join(" "))}));
-  input.value = new URLSearchParams(location.search).get("office") || "";
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  input.value = fragment.get("office") ?? new URLSearchParams(location.search).get("office") ?? "";
   input.addEventListener("input", search);
   service.addEventListener("change", search);
   previous.addEventListener("click", () => { page--; showPage(); });
   next.addEventListener("click", () => { page++; showPage(); });
   document.querySelector("#directory-tools").hidden = false;
   search();
+  if (fragment.has("office")) input.focus();
 }
 
 start().catch(() => {

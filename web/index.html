@@ -1,15 +1,58 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{DESCRIPTION}}"><title>Historical Canadian Post Office Lookup · CoolCode</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<meta name="description" content="{{DESCRIPTION}}"><title>Postmark Places · Canadian post office and postmaster search</title><link rel="icon" type="image/svg+xml" href="./stamp.svg"><meta name="theme-color" content="#142e50"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/postmarkplaces/">
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-<main id="main"><div class="mast"><div class="kicker">Canadian postal history</div><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p><p class="record-start">Two offices used the Langley Prairie postmark. <a href="./records/names/langley-prairie/">See which one fits 1910 or 1912</a>, or <a href="./records/">browse postal histories</a>.</p><div class="meta" id="metadata"></div></div><noscript><a href="./records/">Read the dated office records without using the filters</a>.</noscript><p id="error" role="alert"></p>
+<main id="main">
+<div class="mast front">
+  <div class="identity">
+    <div class="kicker">Canadian postal history</div>
+    <h1>{{TITLE}}</h1>
+    <p class="intro">{{DESCRIPTION}}</p>
+  </div>
+  <div class="book">
+    <h2>Search the 1874 directory</h2>
+    <p>Look up an office, district or postmaster in seven provinces on 1 July 1874.</p>
+    <form id="book-search" hidden>
+      <label for="book-query">Place or surname</label>
+      <div><input id="book-query" type="search" placeholder="Try Dartmouth or Sterns"><button>Search</button></div>
+    </form>
+    <a href="./postal-directory-1874/">Browse the directory</a>
+  </div>
+</div>
+<noscript><a href="./records/">Read the dated office records without using the filters</a>.</noscript>
+<p id="error" role="alert"></p>
+<section class="finder" id="finder">
+  <div class="finder-head"><h2>Match an old postmark</h2><a href="./records/">Browse postal histories</a></div>
+  <p>Try the name and date on an envelope. Leave the date blank to see every recorded name for a matching office.</p>
+  <div class="meta" id="metadata"></div>
+  <div class="desk">
+    <div class="inputs">
+      <div class="controls">
+        <label>Post-office name<input id="search" type="search" value="Langley Prairie" list="office-names"></label>
+        <datalist id="office-names"></datalist>
+        <label>Date on the envelope<input type="date" id="date" value="1911-05-16" min="1700-01-01" max="1968-12-31"></label>
+        <label>Area<select id="region"></select></label>
+      </div>
+      <div class="presets">
+        <button id="all">Show all histories</button><button id="any-date">Clear date</button>
+        <p>Two offices used the Langley Prairie name. Switch years to see which one fits.</p>
+        <button id="earlier">Langley Prairie · 1910</button>
+        <button id="later">Langley Prairie · 1912</button>
+        <button id="dart">Dartmouth · 1894</button>
+        <a href="./records/names/langley-prairie/">Read about the 1911 name change</a>
+      </div>
+    </div>
+    <div class="matches">
+      <p id="selected-office" hidden></p>
+      <p role="status" id="summary" tabindex="-1"></p>
+      <a id="try-book" hidden>Try this name in the 1874 directory</a>
+      <div id="cards" class="results"></div>
+    </div>
+  </div>
+</section>
 <section><h2>Atlantic and Yukon office cards</h2><p>Pelly became Fort Selkirk in Yukon Territory, while Cape Breton’s Cow Bay became Port Morien. O’Neill’s in New Brunswick has an opening month and a closure year.</p><a href="./records/archival-office-cards/">Read the three archival office histories</a></section>
 <section><h2>Who ran the post office in 1874?</h2><p>Search the Post Office Department’s directory from British Columbia to Prince Edward Island by office, township or postmaster. Compare the entries for Fort Garry, Dartmouth and Langley.</p><a href="./postal-directory-1874/">Search the 1874 Canadian postal directory</a> · <a href="./postal-directory-1874/shared-names/">Sort offices with the same name by province and district</a> · <a href="./postal-directory-1874/changes/">Find offices that closed or changed names in 1873–1874</a></section>
-<section><h2>Which office fits the date?</h2><p>A name on an envelope can belong to different offices in different years. Search the spelling on the postmark and examine the dated entries.</p>
-<div class="controls"><label>Post-office name<input id="search" type="search" value="Langley Prairie"></label><label>Date on the envelope<input type="date" id="date" value="1911-05-16" min="1700-01-01" max="1968-12-31"></label><label>Area<select id="region"></select></label></div>
-<div class="controls"><button id="earlier">Langley Prairie · 1910</button><button id="later">Langley Prairie · 1912</button><button id="dart">Dartmouth · 1894</button><button id="all">Browse all histories</button></div>
-<p id="selected-office" hidden></p><p role="status" id="summary"></p><div id="cards" class="results"></div></section>
 <section><h2>Before Dartmouth had an office</h2><p>Parks Canada dates the apparent beginning of postal service in Halifax to April 23, 1754. It records regular mail packets calling at Halifax after March 1788. These dates describe mail service across the harbour region. Dartmouth’s own office received official status in 1870.</p><a href="https://www.pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?i=50422&amp;id=1061">Read the Parks Canada plaque record ↗</a></section>
 <section><h2>Following the evidence</h2><p>Each card follows one office through its recorded names. An open-ended entry means the source gives no later event. A year-only event may have occurred at any point in that year. For a new name or a gap, check Library and Archives Canada’s original post-office and postmaster records.</p><a href="https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html">Search the national postal collection ↗</a></section></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · Searches and selections stay in this browser. <a href="https://coolcode.ca/report/?tool=postmarkplaces" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>

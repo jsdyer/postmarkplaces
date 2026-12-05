@@ -1,6 +1,17 @@
 import {$,node,link,options,load} from './ui.mjs';
 import {matches,historyLines} from './model.mjs';
+// A fragment keeps the search out of requests to the server.
+function directoryLink(query) {
+  const text = query.trim();
+  return './postal-directory-1874/' + (text ? '#' + new URLSearchParams({office:text}) : '');
+}
+$('book-search').hidden = false;
+$('book-search').onsubmit = event => {
+  event.preventDefault();
+  location.assign(directoryLink($('book-query').value));
+};
 load(data => {
+  options('office-names', [...new Set(data.offices.flatMap(o => o.names.map(n => n.name)))].sort());
   options('region',['All areas',...new Set(data.offices.map(o=>o.region))]);
   const params = new URLSearchParams(location.search);
   let officeId = data.offices.find(o => o.id === params.get('office'))?.id;
@@ -13,6 +24,7 @@ load(data => {
     const current = data.offices.find(o => o.id === officeId);
     $('selected-office').hidden = !current;
     if (current) $('selected-office').textContent = 'Viewing the ' + current.names.map(row => row.name).join(' → ') + ' office history. Change the date to check this office, or browse all histories.';
+    $('try-book').hidden = true;
     if (!$('date').validity.valid) {
       $('cards').replaceChildren();
       $('summary').textContent = 'Choose a valid date from 1700 to 1968, or clear the date to browse the histories.';
@@ -22,6 +34,8 @@ load(data => {
     const offices = officeId ? data.offices.filter(o => o.id === officeId) : data.offices;
     const selected = matches(offices,$('search').value,date,$('region').value);
     $('summary').textContent = selected.length ? selected.length+' matching office '+(selected.length===1?'history':'histories')+(date?' · '+date:' · all dates') : 'No matching office in these sources. Try another spelling, change the date or browse all histories.';
+    $('try-book').hidden = selected.length > 0 || !$('search').value.trim();
+    $('try-book').href = directoryLink($('search').value);
     $('cards').replaceChildren(...selected.map(({office,state}) => {
       const card = node('article',undefined,'card');
       card.append(node('p',office.region,'minitag'),node('h3',state?.name || office.names.map(n=>n.name).join(' → ')));
@@ -44,6 +58,13 @@ load(data => {
   $('later').onclick=()=>preset('Langley Prairie','1912-05-16');
   $('dart').onclick=()=>preset('Dartmouth','1894-01-01');
   $('all').onclick=()=>preset('','');
+  $('any-date').onclick=()=>{ $('date').value=''; render(); };
+  $('search').onkeydown=event=>{
+    if(event.key==='Enter' && !event.isComposing) {
+      event.preventDefault();
+      $('summary').focus();
+    }
+  };
   function changeFilter() { officeId = undefined; render(); }
   $('search').oninput=changeFilter; $('date').oninput=render; $('region').onchange=changeFilter;
   render();

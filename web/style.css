@@ -4,3 +4,75 @@
 .record-start{font-size:1.04rem;margin:.65rem 0 1rem}.postal-record{max-width:55rem}.postal-record .mast{padding-bottom:1rem}.postal-record h1{font-size:clamp(2.6rem,5.6vw,4.8rem)}.postal-record h2{font-size:clamp(1.7rem,3vw,2.6rem)}.record-list{padding-left:1.3rem}.record-list li{margin-block:.45rem}.postal-record section{padding-block:1.3rem}
 
 #directory-tools[hidden],#office-pages[hidden]{display:none}
+
+/* Airmail edging, a perforated maple stamp and a dated cancellation. */
+:root{--ink:#142e50;--pale:#e5eff6;--accent:#a52234}
+body{background:#f7f3e9;color:#202c3c}
+header{border:0;flex-wrap:wrap}
+a{color:#153e6e}
+:focus-visible{outline:3px solid #006b9a;outline-offset:3px}
+.mast{
+  background:#fffcf5;
+  border:9px solid transparent;
+  border-image:repeating-linear-gradient(125deg,#193b65 0 15px,#fff9ec 15px 24px,#b12b38 24px 39px,#fff9ec 39px 48px) 10;
+  padding:clamp(1rem,3vw,2rem);
+  margin-bottom:1.4rem;
+  box-shadow:0 3px 12px #142e5016;
+}
+.front{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:1.8rem}
+.identity{position:relative;padding-top:5.2rem}
+.identity::before{
+  content:"";position:absolute;inset:0 auto auto 0;width:13rem;height:4.5rem;
+  background:url(stamp.svg) right top/4.5rem no-repeat,url(cancel.svg) left center/8rem no-repeat;
+}
+.kicker{color:var(--accent);font-size:.77rem}
+h1,.postal-record h1{font:bold clamp(2.2rem,4.8vw,4rem)/1.03 Georgia,serif;letter-spacing:-.052em;overflow-wrap:anywhere}
+h2,.postal-record h2{font:bold clamp(1.65rem,3vw,2.35rem)/1.08 Georgia,serif;letter-spacing:-.032em}
+.intro{font-size:1.05rem;margin:.65rem 0}
+.book{border-left:1px solid #aab4c1;padding:1rem 0 1rem 1.8rem;min-width:0}
+.book h2{font-size:clamp(1.45rem,2.5vw,2rem)}
+.book p{margin:.5rem 0 1rem}
+.book form{margin:0 0 .65rem}
+.book label{font-weight:700}
+.book form div{display:flex;gap:.4rem;margin-top:.3rem}
+.book input,.book button,.presets button{font:inherit;min-height:44px;border:1px solid #66768c;border-radius:3px;padding:.5rem .65rem}
+.book input{min-width:0;flex:1;background:white}
+.book button{flex:none;white-space:nowrap}
+.book button,.presets #all{color:white;background:var(--ink);font-weight:650}
+.book button:hover,.presets #all:hover{background:#285587}
+.finder{border-top:0;padding-top:0}
+.finder-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem}
+.finder>p{margin:.3rem 0;max-width:none}
+.meta{border:0;padding:0;color:#505869}
+.desk{display:grid;grid-template-columns:minmax(18rem,34%) minmax(0,1fr);gap:1.3rem;align-items:start;margin-top:1rem}
+.inputs{background:#e5eff6;border:1px solid #a3b7cc;padding:1rem}
+.inputs .controls{display:grid;grid-template-columns:minmax(0,1fr);margin:0}
+.inputs input,.inputs select{font-weight:400;width:100%;min-width:0;background:white}
+.presets{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+.presets button{background:#fffcf5;color:var(--ink);font-size:.95rem}
+.presets button:hover{background:#fff0bd}
+.presets p{margin:.4rem 0;font-size:.95rem}
+.presets a{margin-top:.4rem}
+#summary{margin:0 0 .7rem;font-weight:700}
+.card{background:#fffcf5;border:1px solid #bdafa0;border-top:4px solid var(--accent);padding:1.2rem}
+.card h3{font:bold 1.65rem Georgia,serif}
+.minitag{letter-spacing:.06em;text-transform:uppercase}
+ul.history{list-style:none;padding:0;margin:.7rem 0}
+.history li{border-bottom:1px solid #b8c9d8;padding:.5rem 0}
+.history strong{font:700 .94rem ui-monospace,monospace;color:var(--ink);display:block;margin-bottom:.16rem}
+.postal-record .mast{background:#fffcf5 url(stamp.svg) top 1.2rem right 1.2rem/3.7rem no-repeat;padding-bottom:1.2rem}
+.postal-record .kicker{min-height:3.1rem;padding-right:4rem;margin:0}
+.postal-record h1{font-size:clamp(2rem,4.2vw,3.2rem)}
+@media(max-width:760px){
+  .front,.desk{grid-template-columns:minmax(0,1fr);gap:.9rem}
+  .book{border:0;border-top:1px solid #aab4c1;padding:.8rem 0 0}
+  .identity{padding:0}
+  .identity::before{width:3.6rem;height:3.6rem;background:url(stamp.svg) center/contain no-repeat}
+  .identity .kicker,.identity h1{margin-left:4.2rem}
+  .identity .kicker{font-size:.65rem}
+  .identity h1{font-size:clamp(1.8rem,5vw,2.3rem);margin-top:.2rem;min-height:2.4rem}
+  .mast{padding:.85rem}
+  .intro{font-size:1rem}
+  .presets button{font-size:.9rem}
+}
+@media print{.mast{box-shadow:none;border:1px solid}.front,.desk{display:block}}

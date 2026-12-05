@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 80" fill="none" stroke="#142e50" stroke-width="3">
+ <circle cx="103" cy="40" r="34"/><circle cx="103" cy="40" r="27" stroke-width="1.5"/>
+ <path id="wave" d="M0 16c23-12 40 12 61 0"/>
+ <use href="#wave" y="12"/><use href="#wave" y="24"/><use href="#wave" y="36"/><use href="#wave" y="48"/>
+ <path d="M82 31h42M82 48h42" stroke-width="1.6"/>
+ <text x="103" y="45" fill="#142e50" stroke="none" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold">1874</text>
+ <path d="M102 19h2m-2 40h2" stroke-linecap="round"/>
+</svg>

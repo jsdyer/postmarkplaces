@@ -80,7 +80,7 @@ def write_records(stage):
         extra_style = f'<link rel="stylesheet" href="{rel}{stylesheet}">' if stylesheet else ""
         content = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · Postmark Places</title><meta name="description" content="{escape(summary, quote=True)}"><link rel="canonical" href="{url}">
-<link rel="stylesheet" href="{rel}style.css">{extra_style}<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="postmarkplaces">
+<link rel="icon" type="image/svg+xml" href="{rel}stamp.svg"><meta name="theme-color" content="#142e50"><link rel="stylesheet" href="{rel}style.css">{extra_style}<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="postmarkplaces">
 <a href="#main" class="skip">Skip to record</a><header>{a("CoolCode","https://coolcode.ca/")}{a("Postmark finder",rel)}</header>
 <main id="main" class="postal-record"><div class="mast"><p class="kicker">{a("Postal histories",rel+"records/")}</p><h1>{escape(title)}</h1><p class="intro">{escape(summary)}</p></div>{body(rel)}</main>
 <footer>{footer} · {a("Report a correction","https://coolcode.ca/report/?tool=postmarkplaces")}</footer></body></html>'''

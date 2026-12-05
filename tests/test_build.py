@@ -39,6 +39,12 @@ class BuildTests(unittest.TestCase):
     def test_sitemap_covers_offices_and_preserves_the_two_name_histories(self):
         build(self.root)
         site = self.root / "dist"
+        import re
+        for html in site.rglob("*.html"):
+            icon = re.search(r'<link rel="icon" type="image/svg\+xml" href="([^"]+)"', html.read_text())
+            self.assertIsNotNone(icon, html)
+            self.assertEqual((html.parent / icon[1]).resolve(), site / "stamp.svg")
+        self.assertTrue((site / "stamp.svg").is_file())
         office_ids = {o["id"] for o in json.loads((site / "data/edition.json").read_text())["offices"]}
         ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
         pages = [e.text for e in ElementTree.parse(site / "sitemap.xml").iter(ns + "loc")]
