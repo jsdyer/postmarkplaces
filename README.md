@@ -14,7 +14,7 @@ Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a sec
 
 ## Postal money orders
 
-[Try the counter](https://coolcode.ca/postmarkplaces/postal-directory-1874/money-orders/). The domestic fee bands in scripts/money.py are a fixed historical transcription. For corrections check printed page 150 of the [1876 Year Book](https://publications.gc.ca/collections/collection_2017/statcan/11-202/CS11-202-1876-eng.pdf#page=153), reviewed 6 December 2026. Keep the inclusive cent boundaries and update tests with any correction. The directory counts rebuild from service marks in the separate 1874 edition. Neither historical source follows modern fee changes.
+[Try the counter](https://coolcode.ca/postmarkplaces/postal-directory-1874/money-orders/). The domestic fee bands in scripts/money.py are a fixed historical transcription. For corrections check printed page 150 of the [1876 Year Book](https://publications.gc.ca/collections/collection_2017/statcan/11-202/CS11-202-1876-eng.pdf#page=153), reviewed 6 December 2026. The first limit has a faint crossbar in the scan. Check the $4 reading against the [1875 almanac, printed page 33](https://electriccanadian.com/pioneering/peterboroughrevi00unse.pdf#page=59). Keep the inclusive cent boundaries and update tests with any correction. The directory counts rebuild from service marks in the separate 1874 edition. Neither historical source follows modern fee changes.
 
 [Trace both Langley Prairie post offices](https://coolcode.ca/postmarkplaces/records/names/langley-prairie/).
 

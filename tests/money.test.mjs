@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {receipt} from "../web/postal-directory-1874/money.mjs";
-const bands = [[100,2],[1000,5],[2000,10],[4000,20],[6000,30],[8000,40],[10000,50]];
+const bands = [[400,2],[1000,5],[2000,10],[4000,20],[6000,30],[8000,40],[10000,50]];
 test("domestic commissions use inclusive boundaries and charge per order", () => {
   for (const [i,[cap, fee]] of bands.entries()) {
     assert.equal(receipt(String(cap/100), bands).commission, fee);
