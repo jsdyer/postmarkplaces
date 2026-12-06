@@ -185,6 +185,7 @@ def write_records(stage):
     def directory(rel):
         return ('<section><h2>Archival office cards</h2><p>' + a("Compare three Atlantic and Yukon office histories",rel+"records/archival-office-cards/") + '</p></section><section><h2>Canada in 1874</h2><p>'
                 + a("Search all seven provinces in the July postal directory", rel + DIRECTORY_1874)
+                + " · " + a("Price a money order at 1876 rates", rel + DIRECTORY_1874 + "money-orders/")
                 + " · " + a("Sort offices with the same printed name", rel + DIRECTORY_1874 + "shared-names/")
                 + '</p></section><section><h2>When a name changed hands</h2>' + item_list(name_link(n, rel) for n in sorted(shared))
                 + '</section><section><h2>Office histories by area</h2>' + "".join('<h3>' + area_link(region, rel) + '</h3>' + item_list(office_link(o,rel) for o in members)

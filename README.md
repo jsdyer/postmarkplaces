@@ -9,7 +9,12 @@ Search the 1874 book by place or surname from the front page. For a dated envelo
 Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards.
 Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches.
 Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster.
+Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory.
 <!-- /coolcode:guide -->
+
+## Postal money orders
+
+[Try the counter](https://coolcode.ca/postmarkplaces/postal-directory-1874/money-orders/). The domestic fee bands in scripts/money.py are a fixed historical transcription. For corrections check printed page 150 of the [1876 Year Book](https://publications.gc.ca/collections/collection_2017/statcan/11-202/CS11-202-1876-eng.pdf#page=153), reviewed 6 December 2026. Keep the inclusive cent boundaries and update tests with any correction. The directory counts rebuild from service marks in the separate 1874 edition. Neither historical source follows modern fee changes.
 
 [Trace both Langley Prairie post offices](https://coolcode.ca/postmarkplaces/records/names/langley-prairie/).
 

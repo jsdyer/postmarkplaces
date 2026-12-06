@@ -4,6 +4,7 @@ import json
 from collections import Counter
 
 from import_1874 import PAGE_SOURCE, SOURCE
+from money import render_money
 from shared_names import render_shared_names
 
 LAC_GUIDE = "https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html"
@@ -50,6 +51,7 @@ def render_1874(stage, render):
     credit = (f'Canada Post Office Department, <a href="{SOURCE}#POST_OFFICES">List of Post Offices in Canada, '
               '1 July 1874</a>. Digital edition from Project Gutenberg. Source-page links open its XMission mirror.')
 
+    render_money(render, catalog, REGIONS, PATH, credit)
     render_shared_names(render, catalog, REGIONS, data["pageSource"], PATH, credit)
 
     for region in ("", *REGIONS):
@@ -80,7 +82,7 @@ def render_1874(stage, render):
 <label>Marked service<select id="office-service"><option value="">Any service</option><option value="money">Money orders</option><option value="savings">Savings bank</option></select></label></div>
 <p id="office-count" role="status">{len(preview)} examples from the directory. Each page number opens the digitized book.</p>"""
             details = f"""<p id="office-pages" hidden><button type="button" id="previous">Previous</button> <button type="button" id="next">Next</button></p>
-<p><a href="{base}shared-names/">Compare offices that share a printed name</a>.</p>
+<p><a href="{base}money-orders/">Price a money order at 1876 rates</a> · <a href="{base}shared-names/">Compare offices that share a printed name</a>.</p>
 <p>W. O. means way office. Money-order and savings-bank labels follow the type and symbols in the book. A dash marks a blank or unmarked field.</p>
 <p><a href="{base}changes/">See the 17 reported closures and 34 name changes, 1873–1874</a> · <a href="{base}edition.json" download>Download the searchable edition (JSON)</a></p>
 </section><section>{archive}</section><script defer src="{base}directory.js" data-region="{region}" data-file="{base}edition.json"></script>"""

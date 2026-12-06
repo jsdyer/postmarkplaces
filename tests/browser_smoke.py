@@ -15,6 +15,20 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_counter(page, base):
+    page.goto(base + "postal-directory-1874/money-orders/")
+    page.locator("#receipt strong").wait_for()
+    assert "$101.52" in page.locator("#receipt").inner_text()
+    page.locator('[data-send="20.01"]').click()
+    assert "Save 8¢" in page.locator("#receipt").inner_text()
+    page.locator("#amount").fill("-1")
+    assert "$20" not in page.locator("#receipt").inner_text()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator('a[href="../nova-scotia/?service=money"]').click()
+    page.wait_for_function("document.querySelector('#office-service')?.value === 'money'")
+    assert "79 matching" in page.locator("#office-count").inner_text()
+
+
 def main():
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
@@ -113,6 +127,7 @@ def main():
                 page.select_option("#office-service", "savings")
                 assert "No matching listings" in page.locator("#office-count").inner_text()
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                check_counter(page, base)
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, filters, records and mobile layout")

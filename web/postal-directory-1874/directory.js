@@ -56,6 +56,8 @@ async function start() {
     .map(row => ({row, key: normalize(row.slice(0, 5).join(" "))}));
   const fragment = new URLSearchParams(location.hash.slice(1));
   input.value = fragment.get("office") ?? new URLSearchParams(location.search).get("office") ?? "";
+  const filter = new URLSearchParams(location.search).get("service");
+  if (["money", "savings"].includes(filter)) service.value = filter;
   input.addEventListener("input", search);
   service.addEventListener("change", search);
   previous.addEventListener("click", () => { page--; showPage(); });

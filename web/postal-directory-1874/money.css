@@ -1,0 +1,18 @@
+.counter:not([hidden]), .ledgers {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(22rem,100%),1fr));
+  gap:clamp(1rem,4vw,3rem); align-items:start;
+}
+.counter h2,.ledgers h2 {font-size:clamp(1.8rem,4vw,2.5rem);margin:0 0 1rem}
+.counter input {display:block;width:100%;font:1.45rem Georgia,serif;padding:.6rem;border:1px solid var(--ink)}
+.counter .presets {display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem}
+.counter .stub {
+  border:4px double #205746; border-left:5px dashed #205746; padding:clamp(1rem,3vw,2rem);
+  background:#fff6db;color:#163e35;font-variant-numeric:tabular-nums;
+}
+.stub strong {display:block;font:clamp(1.7rem,4vw,2.7rem)/1.1 Georgia,serif;margin-top:1rem}
+.stub b {display:block;border-top:1px dashed #806e49;padding-top:1rem}
+.ledgers table {width:100%;min-width:0;font-variant-numeric:tabular-nums}
+.ledgers :is(td,th) {padding:.55rem .3rem;white-space:normal;text-align:right}
+.ledgers th:first-child,.ledgers caption {text-align:left}
+.ledgers caption {font-weight:bold;color:var(--ink);padding:.5rem 0}
+.ledgers a {text-underline-offset:.2rem}
