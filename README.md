@@ -2,7 +2,7 @@
 
 [Open the postmark finder](https://coolcode.ca/postmarkplaces/)
 
-Look up the name and date on an envelope. Trace documented office names, see when a name changed hands, or browse all histories from the Township of Langley, Dartmouth, New Brunswick, Cape Breton and Yukon Territory.
+Look up the name and date on an envelope. Trace documented office names, see when a name changed hands, or browse all histories from the Township of Langley, other BC locations, Manitoba, Dartmouth, New Brunswick, Cape Breton and Yukon Territory.
 
 <!-- coolcode:guide -->
 Search the 1874 book by place or surname from the front page. For a dated envelope, choose a recorded office name and a date. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory.
@@ -10,7 +10,16 @@ Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office 
 Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches.
 Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster.
 Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory.
+Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day.
 <!-- /coolcode:guide -->
+
+## Provincial office histories
+
+[Manitoba opening and closure chart](https://coolcode.ca/postmarkplaces/records/areas/manitoba/) · [Five BC office histories](https://coolcode.ca/postmarkplaces/records/areas/other-bc-offices/).
+
+The December 6, 2026 addition uses the provincial [Geographical Names of Manitoba](https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf) and individual BC Geographical Names records. The Manitoba extract contains 292 selected entries with explicit opening and closing years, including 17 separately transcribed name sequences. It omits many entries, including complex reopenings. The indexed place heading may differ from a postmark. Each record links to its PDF page. Nearby place descriptions and map sheets refer to dictionary entries and may cover multiple postal sites. A year of change admits either name throughout that year.
+
+To reproduce the Manitoba input, download the linked PDF and run `python3 scripts/import_manitoba.py /path/to/cdgnm.pdf` with Poppler’s pdftotext installed. Review source changes, spelling, office continuity and page anchors before updating the pinned hash, selected name sequences or edition. The monthly refresh combines the saved provincial facts with the existing records after checking the two local heritage reports. Its retrieval date only describes those checks. Provincial sources require separate review.
 
 ## Postal money orders
 
@@ -45,11 +54,11 @@ The [postal sorting case](https://coolcode.ca/postmarkplaces/postal-directory-18
 - The Township of Langley’s [Our Shared History](https://web-docs.tol.ca/docs/tol-our-shared-history-1793224170890.pdf#page=65), printed p. 64 (PDF p. 65), lists eleven offices. Local office identifiers preserve the two separate Langley Prairie offices and link each name to its own sequence. The earlier Langley office opened before 1872. A date earlier than 1872 yields a possible match.
 - [Halifax’s heritage research on 53 Queen Street](https://www.halifax.ca/sites/default/files/documents/business/planning-development/applications/24619-h-2020.07.24-heritageregistrationstaffreport.pdf#page=23), PDF p. 23, documents Dartmouth’s official post-office status in 1870, its postmaster, site changes and the 1894 brick building. Only years are known for these entries. A date within the opening year is marked possible.
 - [Parks Canada’s postal service commemoration](https://www.pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?i=50422&id=1061) provides the separate Halifax mail-service context. [Library and Archives Canada](https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html) supplies a national collection for further research.
-- The finder uses a new name from the effective renaming date. It removes the office from date matches on the recorded closure date. Where the source omits a later event, matches remain candidates. The selected period ends in 1968, the latest explicit event in this extract. The records do not authenticate a cancellation or establish contemporary operations.
+- The finder uses a new name from the effective renaming date. It removes the office from date matches on the recorded closure date. Where the source omits a later event, matches remain candidates. The selected period ends in 1981, the latest explicit event in this extract. The records do not authenticate a cancellation or establish contemporary operations.
 
 ## Refresh and development
 
-`sources/records.json` contains the reviewed histories. The monthly workflow checks the two complete source reports against their recorded fingerprints. Changed documents require reviewing the transcriptions before updating the edition. The displayed retrieval date describes the source check.
+`sources/records.json` and `sources/manitoba.json` contain the histories. The monthly workflow checks the two complete source reports against their recorded fingerprints. Changed documents require reviewing the transcriptions before updating the edition. The displayed retrieval date describes the source check.
 
 Searches and dates stay in the browser. Run `python3 scripts/refresh.py` to retrieve and verify, `node --test tests/*.test.mjs` and `python3 -m unittest discover -s tests` to check the application, and `python3 scripts/build.py` for an offline build. Serve `dist/`. With Playwright Chromium installed, run `python3 tests/browser_smoke.py` to exercise it.
 

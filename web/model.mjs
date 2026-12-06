@@ -1,19 +1,26 @@
+// A partial date is an interval. Either neighbouring name may fit
+// during the change month or year. An exact change day uses the new name.
 function stateAt(office, date) {
-  // A year- or month-only closure leaves dates within that period uncertain.
-  const closureUncertain = office.closed?.length < 10 && date.startsWith(office.closed);
-  if (office.closed && date >= office.closed && !closureUncertain) return null;
-  const name = [...office.names].reverse().find(n => !n.from || n.from <= date);
-  if (!name) return null;
-  const uncertain = closureUncertain || (!name.from && date < (office.documentedBy || office.before)) || (name.from?.length < 10 && date.startsWith(name.from));
-  return {name: name.name, uncertain};
+  const partial = value => Boolean(value && value.length < 10 && date.startsWith(value));
+  if (office.closed && date >= office.closed && !partial(office.closed)) return null;
+  const possible = office.names.filter((row, i) => {
+    const next = office.names[i+1]?.from;
+    return (!row.from || row.from <= date) && (!next || date < next || partial(next));
+  });
+  if (!possible.length) return null;
+  const names = possible.map(row => row.name);
+  const start = possible[0].from;
+  const uncertain = names.length > 1 || partial(office.closed) || partial(start)
+    || (!start && date < (office.documentedBy || office.before));
+  return {name:names.join(' or '), names, uncertain};
 }
-const normalize = value => value.toLowerCase().replace(/[’‘']/g, "");
+const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’‘'.]/g, "");
 export function matches(offices, query, date, area) {
   const text = normalize(query.trim());
   return offices.flatMap(office => {
     if (area !== 'All areas' && area !== office.region) return [];
     const state = date ? stateAt(office, date) : null;
-    if (date && (!state || !normalize(state.name).includes(text))) return [];
+    if (date && (!state || !state.names.some(name => normalize(name).includes(text)))) return [];
     if (!date && !office.names.some(n => normalize(n.name).includes(text))) return [];
     return [{office, state}];
   });

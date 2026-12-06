@@ -100,6 +100,13 @@ def write_records(stage):
         html = '<section><h2>Office history</h2>' + item_list(f'<strong>{escape(when)}</strong> · {escape(what)}' for when, what in history.items())
         if not o.get("closed"):
             html += "<p>This source gives no closure date.</p>"
+        if o.get("location"):
+            html += '<p>'+escape(o["location"])+'</p>'
+            if o.get("place"):
+                html += ('<p>Look under '+escape(o["place"])+' in the provincial dictionary. '
+                         'The place heading is the search name unless a separate postal name is given here. '
+                         'Spellings on envelopes may vary. The source gives years. Exact days within those years are unknown.</p>')
+            html += '<p>Provincial source edition added '+escape(edition["geographyReview"])+'.</p>'
         html += '<p>' + report(o) + '</p>'
         if o.get("note"):
             html += '<p>'+escape(o["note"])+'</p>' + item_list(a(label,url) for label,url in o["references"])
@@ -108,7 +115,8 @@ def write_records(stage):
         related = [a("Open this office in the postmark finder", rel + "?" + urlencode({"office":o["id"]}))]
         related.extend(name_link(row["name"], rel) for row in o["names"] if row["name"] in shared)
         if o.get("closed"):
-            related.extend("Closed on the same date · " + office_link(other, rel) for other in areas[o["region"]]
+            label = "Same closure year" if len(o["closed"]) == 4 else "Closed on the same date"
+            related.extend(label + " · " + office_link(other, rel) for other in areas[o["region"]]
                            if other["id"] != o["id"] and other.get("closed") == o["closed"])
         # Dated local openings give even single-name offices a route into other histories.
         first_date = o["names"][0]["from"]
@@ -140,8 +148,10 @@ def write_records(stage):
         start = start_date(o, initial)
         desc = f'{o["region"]}. Recorded as {initial["name"]} {start[0].lower() + start[1:] if not initial["from"] else "from " + start}.'
         if len(o["names"]) > 1:
-            desc += f' Renamed {o["names"][-1]["name"]} on {o["names"][-1]["from"]}.'
-        elif o.get("closed"):
+            for change in o["names"][1:]:
+                prep = "in" if len(change["from"]) < 10 else "on"
+                desc += f' Renamed {change["name"]} {prep} {change["from"]}.'
+        if o.get("closed"):
             desc += f' Its recorded closure was {o["closed"]}.'
         render(office_index(o), name_of(o) + " post office", desc, lambda rel: office_body(o, rel))
 
@@ -173,22 +183,51 @@ def write_records(stage):
         render("records/names/" + slug(name) + "/", name + " on Canadian postmarks",
                f"{len(entries)} documented office histories use the name {name}. Compare when each used it and follow the individual office records.", handovers)
 
+    def manitoba_chart(rel, members):
+        first = min(int(o["names"][0]["from"]) for o in members)
+        last = max(int(o["closed"]) for o in members)
+        width = last - first + 1
+        groups = defaultdict(list)
+        for o in sorted(members, key=lambda row: row["place"].casefold()):
+            groups[o["place"][0].upper()].append(o)
+        jumps = " ".join(a(letter, "#mb-"+letter) for letter in groups)
+        html = ('<section><h2>When each office operated</h2>'
+                '<p>Each bar spans the reported opening and closing years on the same scale. '
+                'The exact days are unknown. Select a history for earlier names, its map sheet and the source page.</p>'
+                '<p>This selection comes from <cite>Geographical Names of Manitoba</cite>. '
+                'The dictionary heading identifies the place. A postal marking may use another spelling. '
+                'Coverage is partial and excludes many complicated histories.</p><p>'
+                + a("Try the 1925 change from Ruth to Bede", rel+"?name=Ruth&date=1925-06-01")
+                + " · " + a("Look up Manitoba postmasters in 1874", rel+DIRECTORY_1874+"manitoba/")
+                + '</p><nav class="letters" aria-label="Jump to dictionary heading">'+jumps+'</nav></section>')
+        for letter, rows in groups.items():
+            html += f'<section id="mb-{letter}"><h2>{letter}</h2><div class="span-axis"><span>{first}</span><span>{last}</span></div><ul class="office-spans">'
+            for o in rows:
+                begin, end = int(o["names"][0]["from"]), int(o["closed"])
+                left, size = 100*(begin-first)/width, 100*(end-begin+1)/width
+                html += ('<li><div>'+office_link(o,rel)+f' · {begin}–{end}<small>'+escape(o["location"])+'</small></div>'
+                         f'<div class="span-track" aria-hidden="true"><i style="margin-left:{left:.3f}%;width:{size:.3f}%"></i></div></li>')
+            html += '</ul><a href="#main">Back to the alphabet</a></section>'
+        return html
+
     for region, members in sorted(areas.items()):
         def chronology(rel):
+            if region == "Manitoba":
+                return manitoba_chart(rel, members)
             lines = sorted((date, o["id"], what, o) for o in members for date, what in events(o).items())
             lines.sort(key=lambda line: line[0].removeprefix("Before ").removeprefix("By ") + ("!" if line[0].startswith("Before ") else ""))
             return ('<section><h2>Documented changes</h2>' + item_list(f'<strong>{escape(d)}</strong> · {escape(w)} {office_link(o,rel)}' for d, _, w, o in lines)
-                    + '<p>' + report(members[0]) + '</p></section>')
-        render("records/areas/" + slug(region) + "/", region + " postal timeline",
+                    + ('<p>' + report(members[0]) + '</p>' if len({o["source"] for o in members}) == 1 else '<p>Each office history links to its provincial source.</p>') + '</section>')
+        render("records/areas/" + slug(region) + "/", "Manitoba post offices by opening and closing year" if region == "Manitoba" else region + " postal timeline",
                f"Follow the dates and places in {len(members)} documented post-office {'history' if len(members)==1 else 'histories'} from {region}.", chronology)
 
     def directory(rel):
-        return ('<section><h2>Archival office cards</h2><p>' + a("Compare three Atlantic and Yukon office histories",rel+"records/archival-office-cards/") + '</p></section><section><h2>Canada in 1874</h2><p>'
+        return ('<section><h2>Western postal histories</h2><p>' + a("Compare 292 Manitoba offices by year",rel+"records/areas/manitoba/") + " · " + a("Five more BC offices",rel+"records/areas/other-bc-offices/") + '</p></section><section><h2>Archival office cards</h2><p>' + a("Compare three Atlantic and Yukon office histories",rel+"records/archival-office-cards/") + '</p></section><section><h2>Canada in 1874</h2><p>'
                 + a("Search all seven provinces in the July postal directory", rel + DIRECTORY_1874)
                 + " · " + a("Price a money order at 1876 rates", rel + DIRECTORY_1874 + "money-orders/")
                 + " · " + a("Sort offices with the same printed name", rel + DIRECTORY_1874 + "shared-names/")
                 + '</p></section><section><h2>When a name changed hands</h2>' + item_list(name_link(n, rel) for n in sorted(shared))
-                + '</section><section><h2>Office histories by area</h2>' + "".join('<h3>' + area_link(region, rel) + '</h3>' + item_list(office_link(o,rel) for o in members)
+                + '</section><section><h2>Office histories by area</h2>' + "".join('<h3>' + area_link(region, rel) + '</h3>' + (a('Browse all Manitoba offices by letter and year',rel+'records/areas/manitoba/') if region == 'Manitoba' else item_list(office_link(o,rel) for o in members))
                 for region, members in sorted(areas.items())) + '</section>')
     historical = [o for o in offices if o.get("references")]
     def archival(rel):
@@ -201,7 +240,7 @@ def write_records(stage):
         return body+'</ul><p>'+a('Read the national archive’s guide to historical names and electoral districts',LAC)+'</p></section>'
     render("records/archival-office-cards/","Post-office cards from Atlantic Canada and Yukon Territory",
            "Trace Pelly to Fort Selkirk, Cow Bay to Port Morien and the opening and closure of O’Neill’s, with dates and references for each office.",archival)
-    render("records/", "Canadian post-office histories", "Look up an office, follow a reused postmark name or read postal timelines from British Columbia, Atlantic Canada and Yukon Territory.", directory)
+    render("records/", "Canadian post-office histories", "Look up an office, follow a reused postmark name or read postal timelines from British Columbia, Manitoba, Atlantic Canada and Yukon Territory.", directory)
     render_1874(stage, render)
     root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for path in sorted(pages):

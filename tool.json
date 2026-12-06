@@ -15,7 +15,12 @@
     "postal money orders",
     "Yukon",
     "New Brunswick",
-    "Cape Breton"
+    "Cape Breton",
+    "Manitoba",
+    "British Columbia",
+    "postmarks",
+    "Osprey Lake",
+    "Bede"
   ],
   "icon": "map",
   "url": "/postmarkplaces/",
@@ -24,7 +29,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "The 1874 Canadian directory spans seven provinces. Local heritage reports and three archival card histories cover selected openings, renamings and closures.",
+    "detail": "The 1874 directory covers seven provinces. The separate date finder includes 292 Manitoba offices, BC place records, local heritage reports and three archival histories.",
     "cadence": "Monthly",
     "probes": [
       {
@@ -83,6 +88,14 @@
     {
       "path": "postal-directory-1874/shared-names/",
       "title": "Sort 1874 post offices with the same printed name"
+    },
+    {
+      "path": "records/areas/manitoba/",
+      "title": "Manitoba post offices by opening and closing year"
+    },
+    {
+      "path": "records/offices/osprey-lake/",
+      "title": "Princeton Crossing, Mazama and Osprey Lake postmarks"
     }
   ]
 }

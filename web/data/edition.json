@@ -1,5 +1,5 @@
 {
-  "coverage": "British Columbia, Atlantic Canada and Yukon Territory · selected historical office records",
+  "coverage": "Selected offices in BC, Manitoba, Atlantic Canada and Yukon Territory",
   "offices": [
     {
       "id": "aldergrove",
@@ -256,9 +256,4544 @@
           "https://www.gutenberg.org/files/60516/60516-h/60516-h.htm#Page_35"
         ]
       ]
+    },
+    {
+      "id": "bon-accord",
+      "region": "Other BC offices",
+      "names": [
+        {
+          "name": "Bon Accord",
+          "from": "1907-10-01"
+        }
+      ],
+      "closed": "1909-12-31",
+      "source": "https://apps.gov.bc.ca/pub/bcgnws/names/53400.html",
+      "sourceLabel": "BC Geographical Names · 53400",
+      "location": "The railway station had a different operating period."
+    },
+    {
+      "id": "mineola",
+      "region": "Other BC offices",
+      "names": [
+        {
+          "name": "Mineola",
+          "from": "1916-03-01"
+        }
+      ],
+      "closed": "1923-04-30",
+      "source": "https://apps.gov.bc.ca/pub/bcgnws/names/57600.html",
+      "sourceLabel": "BC Geographical Names · 57600",
+      "location": "Meadow Valley, Osoyoos District"
+    },
+    {
+      "id": "osprey-lake",
+      "region": "Other BC offices",
+      "names": [
+        {
+          "name": "Princeton Crossing",
+          "from": "1914-07-01"
+        },
+        {
+          "name": "Mazama",
+          "from": "1917-02-01"
+        },
+        {
+          "name": "Osprey Lake",
+          "from": "1950-04-03"
+        }
+      ],
+      "closed": "1951-10-31",
+      "source": "https://apps.gov.bc.ca/pub/bcgnws/names/47415.html",
+      "sourceLabel": "BC Geographical Names · 47415",
+      "location": "The postal move took effect on April 3, 1950. The map name changed a month earlier."
+    },
+    {
+      "id": "donald-station",
+      "region": "Other BC offices",
+      "names": [
+        {
+          "name": "Donald Station",
+          "from": "1930-06-15"
+        }
+      ],
+      "closed": "1981-04-15",
+      "source": "https://apps.gov.bc.ca/pub/bcgnws/names/52185.html",
+      "sourceLabel": "BC Geographical Names · 52185",
+      "location": "The community was called Donald. The post office used Donald Station."
+    },
+    {
+      "id": "bramham-island",
+      "region": "Other BC offices",
+      "names": [
+        {
+          "name": "Bramham Island",
+          "from": "1917-09-01"
+        }
+      ],
+      "closed": "1919-06-01",
+      "source": "https://apps.gov.bc.ca/pub/bcgnws/names/54363.html",
+      "sourceLabel": "BC Geographical Names · 54363",
+      "location": "Lot 1216, northeast quarter"
+    },
+    {
+      "id": "mb-abbotshall",
+      "region": "Manitoba",
+      "place": "Abbotshall",
+      "location": "Northeast of Dauphin · Map sheet 62 O/6",
+      "names": [
+        {
+          "name": "Abbotshall",
+          "from": "1916"
+        }
+      ],
+      "closed": "1920",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=17",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 17"
+    },
+    {
+      "id": "mb-addingham",
+      "region": "Manitoba",
+      "place": "Addingham",
+      "location": "Northwest of Portage la Prairie · Map sheet 62 J/7",
+      "names": [
+        {
+          "name": "Addingham",
+          "from": "1899"
+        }
+      ],
+      "closed": "1919",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=18",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 18"
+    },
+    {
+      "id": "mb-adelpha",
+      "region": "Manitoba",
+      "place": "Adelpha",
+      "location": "Southwest of Killarney · Map sheet 62 G/4",
+      "names": [
+        {
+          "name": "Adelpha",
+          "from": "1884"
+        }
+      ],
+      "closed": "1892",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=18",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 18"
+    },
+    {
+      "id": "mb-agardsley",
+      "region": "Manitoba",
+      "place": "Agardsley",
+      "location": "Southeast of McCreary · Map sheet 62 J/10",
+      "names": [
+        {
+          "name": "Agardsley",
+          "from": "1913"
+        }
+      ],
+      "closed": "1934",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=19",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 19"
+    },
+    {
+      "id": "mb-alcester",
+      "region": "Manitoba",
+      "place": "Alcester",
+      "location": "Northeast of Deloraine · Map sheet 62 F/8",
+      "names": [
+        {
+          "name": "Alcester",
+          "from": "1884"
+        }
+      ],
+      "closed": "1907",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=22",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 22"
+    },
+    {
+      "id": "mb-allanlea",
+      "region": "Manitoba",
+      "place": "Allanlea",
+      "location": "Southeast of McCreary · Map sheet 62 J/11",
+      "names": [
+        {
+          "name": "Allanlea",
+          "from": "1899"
+        }
+      ],
+      "closed": "1924",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=23",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 23"
+    },
+    {
+      "id": "mb-almasippi",
+      "region": "Manitoba",
+      "place": "Almasippi",
+      "location": "South of Portage la Prairie · Map sheet 62 G/9",
+      "names": [
+        {
+          "name": "Almasippi",
+          "from": "1885"
+        }
+      ],
+      "closed": "1925",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=25",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 25"
+    },
+    {
+      "id": "mb-amery",
+      "region": "Manitoba",
+      "place": "Amery",
+      "location": "Northeast of Gillam · Map sheet 54 D/9",
+      "names": [
+        {
+          "name": "Amery",
+          "from": "1928"
+        }
+      ],
+      "closed": "1929",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=26",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 26"
+    },
+    {
+      "id": "mb-arbakka",
+      "region": "Manitoba",
+      "place": "Arbakka",
+      "location": "Southeast of Steinbach · Map sheet 62 H/1",
+      "names": [
+        {
+          "name": "Arbakka",
+          "from": "1904"
+        }
+      ],
+      "closed": "1977",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=31",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 31"
+    },
+    {
+      "id": "mb-ardpatrick",
+      "region": "Manitoba",
+      "place": "Ardpatrick",
+      "location": "Northwest of Roblin · Map sheet 62 N/5",
+      "names": [
+        {
+          "name": "Ardpatrick",
+          "from": "1885"
+        }
+      ],
+      "closed": "1890",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=32",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 32"
+    },
+    {
+      "id": "mb-arizona",
+      "region": "Manitoba",
+      "place": "Arizona",
+      "location": "East of Brandon · Map sheet 62 G/14",
+      "names": [
+        {
+          "name": "Arizona",
+          "from": "1892"
+        }
+      ],
+      "closed": "1904",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=33",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 33"
+    },
+    {
+      "id": "mb-arrow-river",
+      "region": "Manitoba",
+      "place": "Arrow River",
+      "location": "North of Virden · Map sheet 62 K/2",
+      "names": [
+        {
+          "name": "Arrow River",
+          "from": "1883"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=34",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 34"
+    },
+    {
+      "id": "mb-asessippi",
+      "region": "Manitoba",
+      "place": "Asessippi",
+      "location": "North of Russell · Map sheet 62 K/14",
+      "names": [
+        {
+          "name": "Asessippi",
+          "from": "1883"
+        }
+      ],
+      "closed": "1917",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=35",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 35"
+    },
+    {
+      "id": "mb-ash-creek",
+      "region": "Manitoba",
+      "place": "Ash Creek",
+      "location": "South of Glenboro · Map sheet 62 G/6",
+      "names": [
+        {
+          "name": "Ash Creek",
+          "from": "1887"
+        }
+      ],
+      "closed": "1892",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=36",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 36"
+    },
+    {
+      "id": "mb-atwell",
+      "region": "Manitoba",
+      "place": "Atwell",
+      "location": "Northwest of Winnipeg · Map sheet 62 I/4",
+      "names": [
+        {
+          "name": "Atwell",
+          "from": "1891"
+        }
+      ],
+      "closed": "1916",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=42",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 42"
+    },
+    {
+      "id": "mb-aweme",
+      "region": "Manitoba",
+      "place": "Aweme",
+      "location": "Southeast of Brandon · Map sheet 62 G/12",
+      "names": [
+        {
+          "name": "Aweme",
+          "from": "1884"
+        }
+      ],
+      "closed": "1917",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=43",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 43"
+    },
+    {
+      "id": "mb-badger",
+      "region": "Manitoba",
+      "place": "Badger",
+      "location": "Southwest of Whitemouth Lake · Map sheet 52 E/4",
+      "names": [
+        {
+          "name": "Badger",
+          "from": "1904"
+        }
+      ],
+      "closed": "1961",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=44",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 44"
+    },
+    {
+      "id": "mb-balsam-bay",
+      "region": "Manitoba",
+      "place": "Balsam Bay",
+      "location": "Map sheet 62 I/7",
+      "names": [
+        {
+          "name": "Balsam Bay",
+          "from": "1877"
+        }
+      ],
+      "closed": "1959",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=48",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 48"
+    },
+    {
+      "id": "mb-bannerman",
+      "region": "Manitoba",
+      "place": "Bannerman",
+      "location": "Southwest of Killarney · Map sheet 62 G/4",
+      "names": [
+        {
+          "name": "Bannerman",
+          "from": "1908"
+        }
+      ],
+      "closed": "1956",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=48",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 48"
+    },
+    {
+      "id": "mb-banting",
+      "region": "Manitoba",
+      "place": "Banting",
+      "location": "Southeast of Brandon · Map sheet 62 G/12",
+      "names": [
+        {
+          "name": "Banting",
+          "from": "1895"
+        }
+      ],
+      "closed": "1898",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=49",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 49"
+    },
+    {
+      "id": "mb-bardal",
+      "region": "Manitoba",
+      "place": "Bardal",
+      "location": "Southwest of Virden · Map sheet 62 F/11",
+      "names": [
+        {
+          "name": "Bardal",
+          "from": "1894"
+        }
+      ],
+      "closed": "1918",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=49",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 49"
+    },
+    {
+      "id": "mb-bayend",
+      "region": "Manitoba",
+      "place": "Bayend",
+      "location": "Northeast of McCreary · Map sheet 62 O/3",
+      "names": [
+        {
+          "name": "Bayend",
+          "from": "1925"
+        }
+      ],
+      "closed": "1954",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=54",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 54"
+    },
+    {
+      "id": "mb-bayton",
+      "region": "Manitoba",
+      "place": "Bayton",
+      "location": "Southeast of Gypsumville · Map sheet 62 O/7",
+      "names": [
+        {
+          "name": "Bayton",
+          "from": "1913"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=55",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 55"
+    },
+    {
+      "id": "mb-beaman",
+      "region": "Manitoba",
+      "place": "Beaman",
+      "location": "East of Winnipeg · Map sheet 62 H/14",
+      "names": [
+        {
+          "name": "Beaman",
+          "from": "1914"
+        }
+      ],
+      "closed": "1931",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=55",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 55"
+    },
+    {
+      "id": "mb-bear-creek",
+      "region": "Manitoba",
+      "place": "Bear Creek",
+      "location": "Southeast of Neepawa · Map sheet 62 J/3",
+      "names": [
+        {
+          "name": "Bear Creek",
+          "from": "1897"
+        }
+      ],
+      "closed": "1905",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=55",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 55"
+    },
+    {
+      "id": "mb-bede",
+      "region": "Manitoba",
+      "place": "Bede",
+      "location": "South of Virden · Map sheet 62 F/7",
+      "names": [
+        {
+          "name": "Shilson",
+          "from": "1897"
+        },
+        {
+          "name": "Ruth",
+          "from": "1908"
+        },
+        {
+          "name": "Bede",
+          "from": "1925"
+        }
+      ],
+      "closed": "1954",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=58",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 58"
+    },
+    {
+      "id": "mb-bellhampton",
+      "region": "Manitoba",
+      "place": "Bellhampton",
+      "location": "Southeast of McCreary · Map sheet 62 J/11",
+      "names": [
+        {
+          "name": "Bellhampton",
+          "from": "1907"
+        }
+      ],
+      "closed": "1957",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=60",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 60"
+    },
+    {
+      "id": "mb-bellsite",
+      "region": "Manitoba",
+      "place": "Bellsite",
+      "location": "Northeast of Swan River · Map sheet 63 C/11",
+      "names": [
+        {
+          "name": "Bellsite",
+          "from": "1928"
+        }
+      ],
+      "closed": "1969",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=60",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 60"
+    },
+    {
+      "id": "mb-belses",
+      "region": "Manitoba",
+      "place": "Belses",
+      "location": "South of Virden · Map sheet 62 F/7",
+      "names": [
+        {
+          "name": "Belses",
+          "from": "1890"
+        }
+      ],
+      "closed": "1897",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=60",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 60"
+    },
+    {
+      "id": "mb-benard",
+      "region": "Manitoba",
+      "place": "Bénard",
+      "location": "West of Winnipeg · Map sheet 62 H/13",
+      "names": [
+        {
+          "name": "Beaudryville",
+          "from": "1908"
+        },
+        {
+          "name": "Bénard",
+          "from": "1912"
+        }
+      ],
+      "closed": "1958",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=61",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 61"
+    },
+    {
+      "id": "mb-bernice",
+      "region": "Manitoba",
+      "place": "Bernice",
+      "location": "South of Virden · Map sheet 62 F/7",
+      "names": [
+        {
+          "name": "Bernice",
+          "from": "1910"
+        }
+      ],
+      "closed": "1916",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=64",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 64"
+    },
+    {
+      "id": "mb-bertha",
+      "region": "Manitoba",
+      "place": "Bertha",
+      "location": "Southeast of Brandon · Map sheet 62 G/12",
+      "names": [
+        {
+          "name": "Bertha",
+          "from": "1890"
+        }
+      ],
+      "closed": "1901",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=65",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 65"
+    },
+    {
+      "id": "mb-bethel",
+      "region": "Manitoba",
+      "place": "Bethel",
+      "location": "North of Erickson · Map sheet 62 J/12",
+      "names": [
+        {
+          "name": "Bethel",
+          "from": "1923"
+        }
+      ],
+      "closed": "1953",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=65",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 65"
+    },
+    {
+      "id": "mb-bield",
+      "region": "Manitoba",
+      "place": "Bield",
+      "location": "Southeast of Roblin · Map sheet 62 N/3",
+      "names": [
+        {
+          "name": "Bield",
+          "from": "1913"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=67",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 67"
+    },
+    {
+      "id": "mb-bifrost",
+      "region": "Manitoba",
+      "place": "Bifrost",
+      "location": "Northwest of Gimli · Map sheet 62 I/14",
+      "names": [
+        {
+          "name": "Bifrost",
+          "from": "1913"
+        }
+      ],
+      "closed": "1928",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=67",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 67"
+    },
+    {
+      "id": "mb-birch-bay",
+      "region": "Manitoba",
+      "place": "Birch Bay",
+      "location": "Southeast of Gypsumville · Map sheet 62 O/7",
+      "names": [
+        {
+          "name": "Birch Bay",
+          "from": "1919"
+        }
+      ],
+      "closed": "1967",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=69",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 69"
+    },
+    {
+      "id": "mb-birchview",
+      "region": "Manitoba",
+      "place": "Birchview",
+      "location": "Southwest of Dauphin · Map sheet 62 K/15",
+      "names": [
+        {
+          "name": "Oatseed",
+          "from": "1936"
+        },
+        {
+          "name": "Birchview",
+          "from": "1947"
+        }
+      ],
+      "closed": "1967",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=70",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 70"
+    },
+    {
+      "id": "mb-birdtail",
+      "region": "Manitoba",
+      "place": "Birdtail",
+      "location": "Southeast of Russell · Map sheet 62 K/10",
+      "names": [
+        {
+          "name": "Birdtail",
+          "from": "1915"
+        }
+      ],
+      "closed": "1971",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=71",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 71"
+    },
+    {
+      "id": "mb-bluff-creek",
+      "region": "Manitoba",
+      "place": "Bluff Creek",
+      "location": "Northeast of McCreary · Map sheet 62 J/15",
+      "names": [
+        {
+          "name": "Bluff Creek",
+          "from": "1910"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=77",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 77"
+    },
+    {
+      "id": "mb-blythfield",
+      "region": "Manitoba",
+      "place": "Blythfield",
+      "location": "Southwest of Winnipeg · Map sheet 62 H/11",
+      "names": [
+        {
+          "name": "Blythfield",
+          "from": "1879"
+        }
+      ],
+      "closed": "1911",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=77",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 77"
+    },
+    {
+      "id": "mb-bouville",
+      "region": "Manitoba",
+      "place": "Bouville",
+      "location": "South of Hodgson · Map sheet 62 P/4",
+      "names": [
+        {
+          "name": "Bouville",
+          "from": "1913"
+        }
+      ],
+      "closed": "1923",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=82",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 82"
+    },
+    {
+      "id": "mb-bridge-creek",
+      "region": "Manitoba",
+      "place": "Bridge Creek",
+      "location": "Northwest of Neepawa · Map sheet 62 J/5",
+      "names": [
+        {
+          "name": "Bridge Creek",
+          "from": "1879"
+        }
+      ],
+      "closed": "1917",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=89",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 89"
+    },
+    {
+      "id": "mb-brierwood",
+      "region": "Manitoba",
+      "place": "Brierwood",
+      "location": "Northeast of Virden · Map sheet 62 F/15",
+      "names": [
+        {
+          "name": "Brierwood",
+          "from": "1884"
+        }
+      ],
+      "closed": "1917",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=89",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 89"
+    },
+    {
+      "id": "mb-broomhill",
+      "region": "Manitoba",
+      "place": "Broomhill",
+      "location": "Southwest of Virden · Map sheet 62 F/6",
+      "names": [
+        {
+          "name": "Broomhill",
+          "from": "1892"
+        }
+      ],
+      "closed": "1964",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=91",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 91"
+    },
+    {
+      "id": "mb-brown",
+      "region": "Manitoba",
+      "place": "Brown",
+      "location": "South of Morden · Map sheet 62 G/1",
+      "names": [
+        {
+          "name": "Brown",
+          "from": "1901"
+        }
+      ],
+      "closed": "1944",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=92",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 92"
+    },
+    {
+      "id": "mb-bru",
+      "region": "Manitoba",
+      "place": "Bru",
+      "location": "Southeast of Glenboro · Map sheet 62 G/6",
+      "names": [
+        {
+          "name": "Bru",
+          "from": "1890"
+        }
+      ],
+      "closed": "1916",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=92",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 92"
+    },
+    {
+      "id": "mb-bunclody",
+      "region": "Manitoba",
+      "place": "Bunclody",
+      "location": "Southwest of Brandon · Map sheet 62 F/9",
+      "names": [
+        {
+          "name": "Bunclody",
+          "from": "1905"
+        }
+      ],
+      "closed": "1956",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=96",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 96"
+    },
+    {
+      "id": "mb-burnbank",
+      "region": "Manitoba",
+      "place": "Burnbank",
+      "location": "Northwest of Virden · Map sheet 62 K/3",
+      "names": [
+        {
+          "name": "Burnbank",
+          "from": "1887"
+        }
+      ],
+      "closed": "1930",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=97",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 97"
+    },
+    {
+      "id": "mb-carnegie",
+      "region": "Manitoba",
+      "place": "Carnegie",
+      "location": "Northwest of Brandon · Map sheet 62 F/16",
+      "names": [
+        {
+          "name": "Carnegie",
+          "from": "1903"
+        }
+      ],
+      "closed": "1960",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=108",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 108"
+    },
+    {
+      "id": "mb-cedar-park",
+      "region": "Manitoba",
+      "place": "Cedar Park",
+      "location": "Northeast of Winnipeg · Map sheet 62 I/2",
+      "names": [
+        {
+          "name": "Cedar Park",
+          "from": "1895"
+        }
+      ],
+      "closed": "1899",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=114",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 114"
+    },
+    {
+      "id": "mb-chumah",
+      "region": "Manitoba",
+      "place": "Chumah",
+      "location": "Southwest of Shoal Lake · Map sheet 62 K/2",
+      "names": [
+        {
+          "name": "Chumah",
+          "from": "1884"
+        }
+      ],
+      "closed": "1903",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=121",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 121"
+    },
+    {
+      "id": "mb-clear-springs",
+      "region": "Manitoba",
+      "place": "Clear Springs",
+      "location": "North of Steinbach · Map sheet 62 H/10",
+      "names": [
+        {
+          "name": "Clear Springs",
+          "from": "1879"
+        }
+      ],
+      "closed": "1916",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=126",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 126"
+    },
+    {
+      "id": "mb-clematis",
+      "region": "Manitoba",
+      "place": "Clematis",
+      "location": "West of Gimli · Map sheet 62 I/12",
+      "names": [
+        {
+          "name": "Clematis",
+          "from": "1916"
+        }
+      ],
+      "closed": "1944",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=127",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 127"
+    },
+    {
+      "id": "mb-cloverleaf",
+      "region": "Manitoba",
+      "place": "Cloverleaf",
+      "location": "Northeast of Winnipeg · Map sheet 62 H/15",
+      "names": [
+        {
+          "name": "Cloverleaf",
+          "from": "1912"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=127",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 127"
+    },
+    {
+      "id": "mb-cooks-creek",
+      "region": "Manitoba",
+      "place": "Cooks Creek",
+      "location": "Southeast of Selkirk · Map sheet 62 I/2",
+      "names": [
+        {
+          "name": "Cooks Creek",
+          "from": "1873"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=133",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 133"
+    },
+    {
+      "id": "mb-cowdery",
+      "region": "Manitoba",
+      "place": "Cowdery",
+      "location": "Southeast of Ashern · Map sheet 62 J/16",
+      "names": [
+        {
+          "name": "Cowdery",
+          "from": "1909"
+        }
+      ],
+      "closed": "1919",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=138",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 138"
+    },
+    {
+      "id": "mb-craigsford",
+      "region": "Manitoba",
+      "place": "Craigsford",
+      "location": "Northeast of Swan River · Map sheet 63 C/3",
+      "names": [
+        {
+          "name": "Craigsford",
+          "from": "1914"
+        }
+      ],
+      "closed": "1916",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=139",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 139"
+    },
+    {
+      "id": "mb-crawford-park",
+      "region": "Manitoba",
+      "place": "Crawford Park",
+      "location": "Northeast of Shoal Lake · Map sheet 62 K/9",
+      "names": [
+        {
+          "name": "Crawford Park",
+          "from": "1923"
+        }
+      ],
+      "closed": "1958",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=141",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 141"
+    },
+    {
+      "id": "mb-crescent",
+      "region": "Manitoba",
+      "place": "Crescent",
+      "location": "Northwest of Melita · Map sheet 62 F/6",
+      "names": [
+        {
+          "name": "Sinclair",
+          "from": "1893"
+        },
+        {
+          "name": "Crescent",
+          "from": "1905"
+        }
+      ],
+      "closed": "1921",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=142",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 142"
+    },
+    {
+      "id": "mb-crocus",
+      "region": "Manitoba",
+      "place": "Crocus",
+      "location": "Northwest of Neepawa · Map sheet 62 J/5",
+      "names": [
+        {
+          "name": "Crocus",
+          "from": "1923"
+        }
+      ],
+      "closed": "1943",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=142",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 142"
+    },
+    {
+      "id": "mb-croll",
+      "region": "Manitoba",
+      "place": "Croll",
+      "location": "Northeast of Deloraine · Map sheet 62 F/8",
+      "names": [
+        {
+          "name": "Croll",
+          "from": "1923"
+        }
+      ],
+      "closed": "1964",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=143",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 143"
+    },
+    {
+      "id": "mb-cromwell",
+      "region": "Manitoba",
+      "place": "Cromwell",
+      "location": "East of Selkirk · Map sheet 62 I/1",
+      "names": [
+        {
+          "name": "Cromwell",
+          "from": "1890"
+        }
+      ],
+      "closed": "1940",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=143",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 143"
+    },
+    {
+      "id": "mb-davis-point",
+      "region": "Manitoba",
+      "place": "Davis Point",
+      "location": "Southwest of Gypsumville · Map sheet 62 O/10",
+      "names": [
+        {
+          "name": "Davis Point",
+          "from": "1914"
+        }
+      ],
+      "closed": "1959",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=152",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 152"
+    },
+    {
+      "id": "mb-dawson-bay",
+      "region": "Manitoba",
+      "place": "Dawson Bay",
+      "location": "Map sheet 63 C/15",
+      "names": [
+        {
+          "name": "Dawson Bay",
+          "from": "1939"
+        }
+      ],
+      "closed": "1966",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=152",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 152"
+    },
+    {
+      "id": "mb-deepdale",
+      "region": "Manitoba",
+      "place": "Deepdale",
+      "location": "Northwest of Dauphin · Map sheet 62 N/6",
+      "names": [
+        {
+          "name": "Deepdale",
+          "from": "1907"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=155",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 155"
+    },
+    {
+      "id": "mb-deerwood",
+      "region": "Manitoba",
+      "place": "Deerwood",
+      "location": "Northwest of Morden · Map sheet 62 G/8",
+      "names": [
+        {
+          "name": "Deerwood",
+          "from": "1895"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=156",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 156"
+    },
+    {
+      "id": "mb-delta-beach",
+      "region": "Manitoba",
+      "place": "Delta Beach",
+      "location": "Map sheet 62 J/1",
+      "names": [
+        {
+          "name": "Delta Station",
+          "from": "1914"
+        },
+        {
+          "name": "Delta Beach",
+          "from": "1958"
+        }
+      ],
+      "closed": "1967",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=156",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 156"
+    },
+    {
+      "id": "mb-duck-river",
+      "region": "Manitoba",
+      "place": "Duck River",
+      "location": "Northwest of Winnipegosis · Map sheet 62 N/16",
+      "names": [
+        {
+          "name": "Duck River",
+          "from": "1918"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=170",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 170"
+    },
+    {
+      "id": "mb-dunara",
+      "region": "Manitoba",
+      "place": "Dunara",
+      "location": "Northwest of Selkirk · Map sheet 62 I/6",
+      "names": [
+        {
+          "name": "Dunara",
+          "from": "1891"
+        }
+      ],
+      "closed": "1912",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=172",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 172"
+    },
+    {
+      "id": "mb-east-bay",
+      "region": "Manitoba",
+      "place": "East Bay",
+      "location": "Northeast of Dauphin · Map sheet 62 O/5",
+      "names": [
+        {
+          "name": "East Bay",
+          "from": "1899"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=176",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 176"
+    },
+    {
+      "id": "mb-edillen",
+      "region": "Manitoba",
+      "place": "Edillen",
+      "location": "Northeast of Dauphin · Map sheet 62 O/5",
+      "names": [
+        {
+          "name": "Edillen",
+          "from": "1917"
+        }
+      ],
+      "closed": "1921",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=180",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 180"
+    },
+    {
+      "id": "mb-edrans",
+      "region": "Manitoba",
+      "place": "Edrans",
+      "location": "Southeast of Neepawa · Map sheet 62 J/3",
+      "names": [
+        {
+          "name": "Edrans",
+          "from": "1902"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=181",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 181"
+    },
+    {
+      "id": "mb-edwards-point",
+      "region": "Manitoba",
+      "place": "Edwards Point",
+      "location": "East of Winnipeg · Map sheet 62 H/16",
+      "names": [
+        {
+          "name": "Edwards Point",
+          "from": "1908"
+        }
+      ],
+      "closed": "1918",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=182",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 182"
+    },
+    {
+      "id": "mb-elk-ranch",
+      "region": "Manitoba",
+      "place": "Elk Ranch",
+      "location": "Northwest of Neepawa · Map sheet 62 J/5",
+      "names": [
+        {
+          "name": "Elk Ranch",
+          "from": "1913"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=184",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 184"
+    },
+    {
+      "id": "mb-findlay",
+      "region": "Manitoba",
+      "place": "Findlay",
+      "location": "Southeast of Virden · Map sheet 62 F/10",
+      "names": [
+        {
+          "name": "Findlay",
+          "from": "1893"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=200",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 200"
+    },
+    {
+      "id": "mb-fisherton",
+      "region": "Manitoba",
+      "place": "Fisherton",
+      "location": "Southwest of Hodgson · Map sheet 62 P/4",
+      "names": [
+        {
+          "name": "Fisherton",
+          "from": "1911"
+        }
+      ],
+      "closed": "1961",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=202",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 202"
+    },
+    {
+      "id": "mb-florenta",
+      "region": "Manitoba",
+      "place": "Florenta",
+      "location": "Northeast of Neepawa · Map sheet 62 J/6",
+      "names": [
+        {
+          "name": "Florenta",
+          "from": "1884"
+        }
+      ],
+      "closed": "1907",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=204",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 204"
+    },
+    {
+      "id": "mb-foley",
+      "region": "Manitoba",
+      "place": "Foley",
+      "location": "Southwest of Gimli · Map sheet 62 I/11",
+      "names": [
+        {
+          "name": "Foley",
+          "from": "1904"
+        }
+      ],
+      "closed": "1965",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=204",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 204"
+    },
+    {
+      "id": "mb-freedale",
+      "region": "Manitoba",
+      "place": "Freedale",
+      "location": "Northeast of Dauphin · Map sheet 62 O/5",
+      "names": [
+        {
+          "name": "Freedale",
+          "from": "1912"
+        }
+      ],
+      "closed": "1930",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=217",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 217"
+    },
+    {
+      "id": "mb-geyser",
+      "region": "Manitoba",
+      "place": "Geyser",
+      "location": "North of Gimli · Map sheet 62 I/14",
+      "names": [
+        {
+          "name": "Geyser",
+          "from": "1890"
+        }
+      ],
+      "closed": "1955",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=226",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 226"
+    },
+    {
+      "id": "mb-glencairn",
+      "region": "Manitoba",
+      "place": "Glencairn",
+      "location": "Southeast of McCreary · Map sheet 62 J/11",
+      "names": [
+        {
+          "name": "Glencairn",
+          "from": "1898"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=232",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 232"
+    },
+    {
+      "id": "mb-glen-elmo",
+      "region": "Manitoba",
+      "place": "Glen Elmo",
+      "location": "East of Russell · Map sheet 62 K/15",
+      "names": [
+        {
+          "name": "Glen Elmo",
+          "from": "1911"
+        }
+      ],
+      "closed": "1967",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=232",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 232"
+    },
+    {
+      "id": "mb-glenmoor",
+      "region": "Manitoba",
+      "place": "Glenmoor",
+      "location": "Northeast of Selkirk · Map sheet 62 I/8",
+      "names": [
+        {
+          "name": "Glenmoor",
+          "from": "1945"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=233",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 233"
+    },
+    {
+      "id": "mb-gnadenthal",
+      "region": "Manitoba",
+      "place": "Gnadenthal",
+      "location": "Southeast of Morden · Map sheet 62 H/4",
+      "names": [
+        {
+          "name": "Gnadenthal",
+          "from": "1945"
+        }
+      ],
+      "closed": "1963",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=235",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 235"
+    },
+    {
+      "id": "mb-grahamville",
+      "region": "Manitoba",
+      "place": "Grahamville",
+      "location": "Northeast of Swan River · Map sheet 63 C/2",
+      "names": [
+        {
+          "name": "Grahamville",
+          "from": "1931"
+        }
+      ],
+      "closed": "1941",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=242",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 242"
+    },
+    {
+      "id": "mb-grande-clairiere",
+      "region": "Manitoba",
+      "place": "Grande-Clairière",
+      "location": "Southeast of Virden · Map sheet 62 F/10",
+      "names": [
+        {
+          "name": "Grande-Clairière",
+          "from": "1890"
+        }
+      ],
+      "closed": "1967",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=242",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 242"
+    },
+    {
+      "id": "mb-grass-river",
+      "region": "Manitoba",
+      "place": "Grass River",
+      "location": "Southeast of McCreary · Map sheet 62 J/10",
+      "names": [
+        {
+          "name": "Grass River",
+          "from": "1899"
+        }
+      ],
+      "closed": "1966",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=246",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 246"
+    },
+    {
+      "id": "mb-greenland",
+      "region": "Manitoba",
+      "place": "Greenland",
+      "location": "Southeast of Winnipeg · Map sheet 62 H/10",
+      "names": [
+        {
+          "name": "Greenland",
+          "from": "1900"
+        }
+      ],
+      "closed": "1929",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=248",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 248"
+    },
+    {
+      "id": "mb-green-oak",
+      "region": "Manitoba",
+      "place": "Green Oak",
+      "location": "East of Selkirk · Map sheet 62 I/1",
+      "names": [
+        {
+          "name": "Green Oak",
+          "from": "1949"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=248",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 248"
+    },
+    {
+      "id": "mb-greenway",
+      "region": "Manitoba",
+      "place": "Greenway",
+      "location": "Southeast of Glenboro · Map sheet 62 G/6",
+      "names": [
+        {
+          "name": "Greenway",
+          "from": "1891"
+        }
+      ],
+      "closed": "1971",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=249",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 249"
+    },
+    {
+      "id": "mb-greenwood",
+      "region": "Manitoba",
+      "place": "Greenwood",
+      "location": "Northwest of Selkirk · Map sheet 62 I/6",
+      "names": [
+        {
+          "name": "Greenwood",
+          "from": "1875"
+        }
+      ],
+      "closed": "1911",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=249",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 249"
+    },
+    {
+      "id": "mb-gruber",
+      "region": "Manitoba",
+      "place": "Gruber",
+      "location": "South of Winnipegosis · Map sheet 62 O/12",
+      "names": [
+        {
+          "name": "Gruber",
+          "from": "1899"
+        }
+      ],
+      "closed": "1907",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=252",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 252"
+    },
+    {
+      "id": "mb-hallboro",
+      "region": "Manitoba",
+      "place": "Hallboro",
+      "location": "South of Neepawa · Map sheet 62 J/3",
+      "names": [
+        {
+          "name": "Hallboro",
+          "from": "1913"
+        }
+      ],
+      "closed": "1961",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=258",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 258"
+    },
+    {
+      "id": "mb-harlington",
+      "region": "Manitoba",
+      "place": "Harlington",
+      "location": "Southwest of Swan River · Map sheet 63 C/3",
+      "names": [
+        {
+          "name": "Harlington",
+          "from": "1903"
+        }
+      ],
+      "closed": "1944",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=263",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 263"
+    },
+    {
+      "id": "mb-harwill",
+      "region": "Manitoba",
+      "place": "Harwill",
+      "location": "Northwest of Hodgson · Map sheet 62 P/5",
+      "names": [
+        {
+          "name": "Harwill",
+          "from": "1916"
+        }
+      ],
+      "closed": "1964",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=267",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 267"
+    },
+    {
+      "id": "mb-haskett",
+      "region": "Manitoba",
+      "place": "Haskett",
+      "location": "Southeast of Morden · Map sheet 62 H/4",
+      "names": [
+        {
+          "name": "Haskett",
+          "from": "1908"
+        }
+      ],
+      "closed": "1971",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=267",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 267"
+    },
+    {
+      "id": "mb-hazelglen",
+      "region": "Manitoba",
+      "place": "Hazelglen",
+      "location": "Southeast of Selkirk · Map sheet 62 I/2",
+      "names": [
+        {
+          "name": "Hazelglen",
+          "from": "1936"
+        }
+      ],
+      "closed": "1967",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=270",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 270"
+    },
+    {
+      "id": "mb-herb-lake",
+      "region": "Manitoba",
+      "place": "Herb Lake",
+      "location": "Map sheet 63 J/13",
+      "names": [
+        {
+          "name": "Herb Lake",
+          "from": "1920"
+        }
+      ],
+      "closed": "1961",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=275",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 275"
+    },
+    {
+      "id": "mb-hernefield",
+      "region": "Manitoba",
+      "place": "Hernefield",
+      "location": "Southwest of Deloraine · Map sheet 62 F/2",
+      "names": [
+        {
+          "name": "Hernefield",
+          "from": "1884"
+        }
+      ],
+      "closed": "1902",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=275",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 275"
+    },
+    {
+      "id": "mb-highland-glen",
+      "region": "Manitoba",
+      "place": "Highland Glen",
+      "location": "Southeast of Selkirk · Map sheet 62 I/2",
+      "names": [
+        {
+          "name": "Highland Glen",
+          "from": "1931"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=277",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 277"
+    },
+    {
+      "id": "mb-hilltop",
+      "region": "Manitoba",
+      "place": "Hilltop",
+      "location": "Northwest of Neepawa · Map sheet 62 J/5",
+      "names": [
+        {
+          "name": "Hilltop",
+          "from": "1900"
+        }
+      ],
+      "closed": "1952",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=278",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 278"
+    },
+    {
+      "id": "mb-hnausa",
+      "region": "Manitoba",
+      "place": "Hnausa",
+      "location": "North of Gimli · Map sheet 62 I/15",
+      "names": [
+        {
+          "name": "Hnausa",
+          "from": "1890"
+        }
+      ],
+      "closed": "1977",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=280",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 280"
+    },
+    {
+      "id": "mb-hochfeld",
+      "region": "Manitoba",
+      "place": "Hochfeld",
+      "location": "Northwest of Steinbach · Map sheet 62 H/10",
+      "names": [
+        {
+          "name": "Hochfeld",
+          "from": "1909"
+        }
+      ],
+      "closed": "1918",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=281",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 281"
+    },
+    {
+      "id": "mb-hochstadt",
+      "region": "Manitoba",
+      "place": "Hochstadt",
+      "location": "Southwest of Steinbach · Map sheet 62 H/7",
+      "names": [
+        {
+          "name": "Hochstadt",
+          "from": "1884"
+        }
+      ],
+      "closed": "1948",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=281",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 281"
+    },
+    {
+      "id": "mb-hollywood",
+      "region": "Manitoba",
+      "place": "Hollywood",
+      "location": "Northeast of Neepawa · Map sheet 62 J/7",
+      "names": [
+        {
+          "name": "Hollywood",
+          "from": "1906"
+        }
+      ],
+      "closed": "1916",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=283",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 283"
+    },
+    {
+      "id": "mb-homebrook",
+      "region": "Manitoba",
+      "place": "Homebrook",
+      "location": "Southwest of Gypsumville · Map sheet 62 O/10",
+      "names": [
+        {
+          "name": "Homebrook",
+          "from": "1921"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=284",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 284"
+    },
+    {
+      "id": "mb-howard",
+      "region": "Manitoba",
+      "place": "Howard",
+      "location": "Northwest of Dauphin · Map sheet 62 N/2",
+      "names": [
+        {
+          "name": "Valley River",
+          "from": "1896"
+        },
+        {
+          "name": "Howard",
+          "from": "1898"
+        }
+      ],
+      "closed": "1901",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=287",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 287"
+    },
+    {
+      "id": "mb-howardville",
+      "region": "Manitoba",
+      "place": "Howardville",
+      "location": "Southeast of Hodgson · Map sheet 62 P/2",
+      "names": [
+        {
+          "name": "Howardville",
+          "from": "1913"
+        }
+      ],
+      "closed": "1928",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=287",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 287"
+    },
+    {
+      "id": "mb-idylwild",
+      "region": "Manitoba",
+      "place": "Idylwild",
+      "location": "East of Ashern · Map sheet 62 O/1",
+      "names": [
+        {
+          "name": "Idylwild",
+          "from": "1915"
+        }
+      ],
+      "closed": "1921",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=294",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 294"
+    },
+    {
+      "id": "mb-indian-ford",
+      "region": "Manitoba",
+      "place": "Indian Ford",
+      "location": "Southwest of Portage la Prairie · Map sheet 62 G/10",
+      "names": [
+        {
+          "name": "Indian Ford",
+          "from": "1880"
+        }
+      ],
+      "closed": "1916",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=294",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 294"
+    },
+    {
+      "id": "mb-isafold",
+      "region": "Manitoba",
+      "place": "Isafold",
+      "location": "Map sheet 62 P/2",
+      "names": [
+        {
+          "name": "Isafold",
+          "from": "1893"
+        }
+      ],
+      "closed": "1903",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=298",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 298"
+    },
+    {
+      "id": "mb-jaroslaw",
+      "region": "Manitoba",
+      "place": "Jaroslaw",
+      "location": "North of Gimli · Map sheet 62 I/14",
+      "names": [
+        {
+          "name": "Jaroslaw",
+          "from": "1923"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=303",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 303"
+    },
+    {
+      "id": "mb-kaleida",
+      "region": "Manitoba",
+      "place": "Kaleida",
+      "location": "Southwest of Morden · Map sheet 62 G/1",
+      "names": [
+        {
+          "name": "Kaleida",
+          "from": "1889"
+        }
+      ],
+      "closed": "1969",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=313",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 313"
+    },
+    {
+      "id": "mb-keld",
+      "region": "Manitoba",
+      "place": "Keld",
+      "location": "Southwest of Dauphin · Map sheet 62 N/1",
+      "names": [
+        {
+          "name": "Keld",
+          "from": "1911"
+        }
+      ],
+      "closed": "1924",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=326",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 326"
+    },
+    {
+      "id": "mb-kergwenan",
+      "region": "Manitoba",
+      "place": "Kergwenan",
+      "location": "North of McCreary · Map sheet 62 J/13",
+      "names": [
+        {
+          "name": "Kergwenan",
+          "from": "1927"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=330",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 330"
+    },
+    {
+      "id": "mb-keyes",
+      "region": "Manitoba",
+      "place": "Keyes",
+      "location": "East of Neepawa · Map sheet 62 J/3",
+      "names": [
+        {
+          "name": "Midway",
+          "from": "1893"
+        },
+        {
+          "name": "Keyes",
+          "from": "1900"
+        }
+      ],
+      "closed": "1967",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=333",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 333"
+    },
+    {
+      "id": "mb-kirkness",
+      "region": "Manitoba",
+      "place": "Kirkness",
+      "location": "South of Selkirk · Map sheet 62 I/2",
+      "names": [
+        {
+          "name": "Kirkness",
+          "from": "1911"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=338",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 338"
+    },
+    {
+      "id": "mb-ladywood",
+      "region": "Manitoba",
+      "place": "Ladywood",
+      "location": "East of Selkirk · Map sheet 62 I/1",
+      "names": [
+        {
+          "name": "Ladywood",
+          "from": "1905"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=350",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 350"
+    },
+    {
+      "id": "mb-landmark",
+      "region": "Manitoba",
+      "place": "Landmark",
+      "location": "Northwest of Steinbach · Map sheet 62 H/10",
+      "names": [
+        {
+          "name": "Landmark",
+          "from": "1923"
+        }
+      ],
+      "closed": "1935",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=353",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 353"
+    },
+    {
+      "id": "mb-lansburn",
+      "region": "Manitoba",
+      "place": "Lansburn",
+      "location": "Southeast of Russell · Map sheet 62 K/11",
+      "names": [
+        {
+          "name": "Lansburn",
+          "from": "1884"
+        }
+      ],
+      "closed": "1891",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=355",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 355"
+    },
+    {
+      "id": "mb-lavinia",
+      "region": "Manitoba",
+      "place": "Lavinia",
+      "location": "South of Shoal Lake · Map sheet 62 K/7",
+      "names": [
+        {
+          "name": "Lavinia",
+          "from": "1904"
+        }
+      ],
+      "closed": "1965",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=359",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 359"
+    },
+    {
+      "id": "mb-ledwyn",
+      "region": "Manitoba",
+      "place": "Ledwyn",
+      "location": "Southeast of Hodgson · Map sheet 62 I/14",
+      "names": [
+        {
+          "name": "Ledwyn",
+          "from": "1914"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=361",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 361"
+    },
+    {
+      "id": "mb-lena",
+      "region": "Manitoba",
+      "place": "Lena",
+      "location": "South of Killarney · Map sheet 62 G/4",
+      "names": [
+        {
+          "name": "Lena",
+          "from": "1872"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=363",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 363"
+    },
+    {
+      "id": "mb-lettonia",
+      "region": "Manitoba",
+      "place": "Lettonia",
+      "location": "Map sheet 52 L/5",
+      "names": [
+        {
+          "name": "Lettonia",
+          "from": "1914"
+        }
+      ],
+      "closed": "1953",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=365",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 365"
+    },
+    {
+      "id": "mb-lidstone",
+      "region": "Manitoba",
+      "place": "Lidstone",
+      "location": "Southeast of Swan River · Map sheet 63 C/3",
+      "names": [
+        {
+          "name": "Lidstone",
+          "from": "1900"
+        }
+      ],
+      "closed": "1929",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=367",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 367"
+    },
+    {
+      "id": "mb-lillesve",
+      "region": "Manitoba",
+      "place": "Lillesve",
+      "location": "Northeast of Lundar · Map sheet 62 I/12",
+      "names": [
+        {
+          "name": "Lillesve",
+          "from": "1910"
+        }
+      ],
+      "closed": "1954",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=367",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 367"
+    },
+    {
+      "id": "mb-logoch",
+      "region": "Manitoba",
+      "place": "Logoch",
+      "location": "South of Shoal Lake · Map sheet 62 K/2",
+      "names": [
+        {
+          "name": "Logoch",
+          "from": "1884"
+        }
+      ],
+      "closed": "1932",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=375",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 375"
+    },
+    {
+      "id": "mb-lonely-lake",
+      "region": "Manitoba",
+      "place": "Lonely Lake",
+      "location": "Northeast of McCreary · Map sheet 62 O/3",
+      "names": [
+        {
+          "name": "Lonely Lake",
+          "from": "1915"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=376",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 376"
+    },
+    {
+      "id": "mb-lyonshall",
+      "region": "Manitoba",
+      "place": "Lyonshall",
+      "location": "West of Killarney · Map sheet 62 G/4",
+      "names": [
+        {
+          "name": "Ninga",
+          "from": "1884"
+        },
+        {
+          "name": "Lyonshall",
+          "from": "1889"
+        }
+      ],
+      "closed": "1906",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=384",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 384"
+    },
+    {
+      "id": "mb-madford",
+      "region": "Manitoba",
+      "place": "Madford",
+      "location": "Northeast of Brandon · Map sheet 62 G/13",
+      "names": [
+        {
+          "name": "Madford",
+          "from": "1890"
+        }
+      ],
+      "closed": "1919",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=388",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 388"
+    },
+    {
+      "id": "mb-magnet",
+      "region": "Manitoba",
+      "place": "Magnet",
+      "location": "Northeast of Dauphin · Map sheet 62 O/5",
+      "names": [
+        {
+          "name": "Magnet",
+          "from": "1910"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=389",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 389"
+    },
+    {
+      "id": "mb-marney",
+      "region": "Manitoba",
+      "place": "Marney",
+      "location": "Southeast of Shoal Lake · Map sheet 62 K/8",
+      "names": [
+        {
+          "name": "Marney",
+          "from": "1882"
+        }
+      ],
+      "closed": "1927",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=399",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 399"
+    },
+    {
+      "id": "mb-maygrove",
+      "region": "Manitoba",
+      "place": "Maygrove",
+      "location": "Southeast of McCreary · Map sheet 62 J/10",
+      "names": [
+        {
+          "name": "Maygrove",
+          "from": "1918"
+        }
+      ],
+      "closed": "1926",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=406",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 406"
+    },
+    {
+      "id": "mb-mayne",
+      "region": "Manitoba",
+      "place": "Mayne",
+      "location": "Northwest of Brandon · Map sheet 62 F/16",
+      "names": [
+        {
+          "name": "Mayne",
+          "from": "1892"
+        }
+      ],
+      "closed": "1915",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=406",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 406"
+    },
+    {
+      "id": "mb-mcmunn",
+      "region": "Manitoba",
+      "place": "McMunn",
+      "location": "Southwest of Brereton Lake · Map sheet 52 E/12",
+      "names": [
+        {
+          "name": "McMunn",
+          "from": "1918"
+        }
+      ],
+      "closed": "1949",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=417",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 417"
+    },
+    {
+      "id": "mb-mctavish",
+      "region": "Manitoba",
+      "place": "McTavish",
+      "location": "North of Morris · Map sheet 62 H/6",
+      "names": [
+        {
+          "name": "McTavish",
+          "from": "1907"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=419",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 419"
+    },
+    {
+      "id": "mb-meadow-portage",
+      "region": "Manitoba",
+      "place": "Meadow Portage",
+      "location": "East of Winnipegosis · Map sheet 62 O/12",
+      "names": [
+        {
+          "name": "Meadow Portage",
+          "from": "1918"
+        }
+      ],
+      "closed": "1976",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=420",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 420"
+    },
+    {
+      "id": "mb-meadows",
+      "region": "Manitoba",
+      "place": "Meadows",
+      "location": "Northeast of Portage la Prairie · Map sheet 62 I/4",
+      "names": [
+        {
+          "name": "Meadows",
+          "from": "1906"
+        }
+      ],
+      "closed": "1973",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=420",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 420"
+    },
+    {
+      "id": "mb-meadowvale",
+      "region": "Manitoba",
+      "place": "Meadowvale",
+      "location": "Southeast of Winnipeg · Map sheet 62 H/15",
+      "names": [
+        {
+          "name": "Meadowvale",
+          "from": "1895"
+        }
+      ],
+      "closed": "1933",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=420",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 420"
+    },
+    {
+      "id": "mb-mears",
+      "region": "Manitoba",
+      "place": "Mears",
+      "location": "East of Russell · Map sheet 62 K/15",
+      "names": [
+        {
+          "name": "Mears",
+          "from": "1925"
+        }
+      ],
+      "closed": "1967",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=421",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 421"
+    },
+    {
+      "id": "mb-medika",
+      "region": "Manitoba",
+      "place": "Medika",
+      "location": "Southwest of Brereton Lake · Map sheet 52 E/12",
+      "names": [
+        {
+          "name": "Medika",
+          "from": "1918"
+        }
+      ],
+      "closed": "1969",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=421",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 421"
+    },
+    {
+      "id": "mb-mellonville",
+      "region": "Manitoba",
+      "place": "Mellonville",
+      "location": "East of McCreary · Map sheet 62 J/14",
+      "names": [
+        {
+          "name": "Mellonville",
+          "from": "1918"
+        }
+      ],
+      "closed": "1925",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=423",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 423"
+    },
+    {
+      "id": "mb-melnice",
+      "region": "Manitoba",
+      "place": "Melnice",
+      "location": "Southwest of Gimli · Map sheet 62 I/6",
+      "names": [
+        {
+          "name": "Melnice",
+          "from": "1938"
+        }
+      ],
+      "closed": "1956",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=423",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 423"
+    },
+    {
+      "id": "mb-melton",
+      "region": "Manitoba",
+      "place": "Melton",
+      "location": "Northeast of Dauphin · Map sheet 62 O/5",
+      "names": [
+        {
+          "name": "Melton",
+          "from": "1899"
+        }
+      ],
+      "closed": "1918",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=424",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 424"
+    },
+    {
+      "id": "mb-menteith",
+      "region": "Manitoba",
+      "place": "Menteith",
+      "location": "Southwest of Souris · Map sheet 62 F/9",
+      "names": [
+        {
+          "name": "Menteith",
+          "from": "1884"
+        }
+      ],
+      "closed": "1951",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=424",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 424"
+    },
+    {
+      "id": "mb-merridale",
+      "region": "Manitoba",
+      "place": "Merridale",
+      "location": "Northeast of Roblin · Map sheet 62 N/6",
+      "names": [
+        {
+          "name": "Merridale",
+          "from": "1909"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=425",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 425"
+    },
+    {
+      "id": "mb-mezieres",
+      "region": "Manitoba",
+      "place": "Mézières",
+      "location": "Southwest of Portage la Prairie · Map sheet 62 G/16",
+      "names": [
+        {
+          "name": "Mézières",
+          "from": "1912"
+        }
+      ],
+      "closed": "1933",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=427",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 427"
+    },
+    {
+      "id": "mb-mill-creek",
+      "region": "Manitoba",
+      "place": "Mill Creek",
+      "location": "East of Portage la Prairie · Map sheet 62 H/13",
+      "names": [
+        {
+          "name": "Mill Creek",
+          "from": "1900"
+        }
+      ],
+      "closed": "1922",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=429",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 429"
+    },
+    {
+      "id": "mb-million",
+      "region": "Manitoba",
+      "place": "Million",
+      "location": "Map sheet 62 O/5",
+      "names": [
+        {
+          "name": "Million",
+          "from": "1907"
+        }
+      ],
+      "closed": "1969",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=430",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 430"
+    },
+    {
+      "id": "mb-mill-park",
+      "region": "Manitoba",
+      "place": "Mill Park",
+      "location": "West of McCreary · Map sheet 62 J/12",
+      "names": [
+        {
+          "name": "Mill Park",
+          "from": "1939"
+        }
+      ],
+      "closed": "1945",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=431",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 431"
+    },
+    {
+      "id": "mb-millwood",
+      "region": "Manitoba",
+      "place": "Millwood",
+      "location": "Southwest of Russell · Map sheet 62 K/11",
+      "names": [
+        {
+          "name": "Millwood",
+          "from": "1887"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=431",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 431"
+    },
+    {
+      "id": "mb-minnewakan",
+      "region": "Manitoba",
+      "place": "Minnewakan",
+      "location": "Northwest of Lundar · Map sheet 62 J/9",
+      "names": [
+        {
+          "name": "Minnewakan",
+          "from": "1887"
+        }
+      ],
+      "closed": "1951",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=434",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 434"
+    },
+    {
+      "id": "mb-minnewashta",
+      "region": "Manitoba",
+      "place": "Minnewashta",
+      "location": "Map sheet 62 G/1",
+      "names": [
+        {
+          "name": "Minnewashta",
+          "from": "1879"
+        }
+      ],
+      "closed": "1884",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=434",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 434"
+    },
+    {
+      "id": "mb-minnewawa",
+      "region": "Manitoba",
+      "place": "Minnewawa",
+      "location": "South of Brandon · Map sheet 62 G/12",
+      "names": [
+        {
+          "name": "Minnewawa",
+          "from": "1886"
+        }
+      ],
+      "closed": "1892",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=434",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 434"
+    },
+    {
+      "id": "mb-minniska",
+      "region": "Manitoba",
+      "place": "Minniska",
+      "location": "Northeast of Russell · Map sheet 62 K/14",
+      "names": [
+        {
+          "name": "Minniska",
+          "from": "1884"
+        }
+      ],
+      "closed": "1897",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=434",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 434"
+    },
+    {
+      "id": "mb-monominto",
+      "region": "Manitoba",
+      "place": "Monominto",
+      "location": "East of Winnipeg · Map sheet 62 H/15",
+      "names": [
+        {
+          "name": "Monominto",
+          "from": "1907"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=440",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 440"
+    },
+    {
+      "id": "mb-monta-vista",
+      "region": "Manitoba",
+      "place": "Monta Vista",
+      "location": "East of Winnipeg · Map sheet 62 H/15",
+      "names": [
+        {
+          "name": "Monta Vista",
+          "from": "1888"
+        }
+      ],
+      "closed": "1898",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=441",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 441"
+    },
+    {
+      "id": "mb-moore-dale",
+      "region": "Manitoba",
+      "place": "Moore Dale",
+      "location": "Northeast of Dauphin near Lake Manitoba · Map sheet 62 O/3",
+      "names": [
+        {
+          "name": "Moore Dale",
+          "from": "1930"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=442",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 442"
+    },
+    {
+      "id": "mb-moose-bay",
+      "region": "Manitoba",
+      "place": "Moose Bay",
+      "location": "Northeast of Dauphin · Map sheet 62 O/5",
+      "names": [
+        {
+          "name": "Moose Bay",
+          "from": "1914"
+        }
+      ],
+      "closed": "1969",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=443",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 443"
+    },
+    {
+      "id": "mb-moropano",
+      "region": "Manitoba",
+      "place": "Moropano",
+      "location": "South of Glenboro · Map sheet 62 G/6",
+      "names": [
+        {
+          "name": "Moropano",
+          "from": "1884"
+        }
+      ],
+      "closed": "1906",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=446",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 446"
+    },
+    {
+      "id": "mb-morweena",
+      "region": "Manitoba",
+      "place": "Morweena",
+      "location": "Southeast of Hodgson · Map sheet 62 I/14",
+      "names": [
+        {
+          "name": "Morweena",
+          "from": "1915"
+        }
+      ],
+      "closed": "1931",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=448",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 448"
+    },
+    {
+      "id": "mb-mountain-gap",
+      "region": "Manitoba",
+      "place": "Mountain Gap",
+      "location": "Southeast of Roblin · Map sheet 62 N/2",
+      "names": [
+        {
+          "name": "Mountain Gap",
+          "from": "1899"
+        }
+      ],
+      "closed": "1914",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=450",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 450"
+    },
+    {
+      "id": "mb-mount-royal",
+      "region": "Manitoba",
+      "place": "Mount Royal",
+      "location": "North of Winnipeg · Map sheet 62 H/14",
+      "names": [
+        {
+          "name": "Mount Royal",
+          "from": "1902"
+        }
+      ],
+      "closed": "1920",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=450",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 450"
+    },
+    {
+      "id": "mb-murchison",
+      "region": "Manitoba",
+      "place": "Murchison",
+      "location": "Northwest of Neepawa · Map sheet 62 J/5",
+      "names": [
+        {
+          "name": "Murchison",
+          "from": "1884"
+        }
+      ],
+      "closed": "1926",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=454",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 454"
+    },
+    {
+      "id": "mb-murray-park",
+      "region": "Manitoba",
+      "place": "Murray Park",
+      "location": "West of Winnipeg · Map sheet 62 H/14",
+      "names": [
+        {
+          "name": "Murray Park",
+          "from": "1904"
+        }
+      ],
+      "closed": "1920",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=455",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 455"
+    },
+    {
+      "id": "mb-narol",
+      "region": "Manitoba",
+      "place": "Narol",
+      "location": "Southwest of Selkirk · Map sheet 62 I/2",
+      "names": [
+        {
+          "name": "Narol",
+          "from": "1912"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=460",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 460"
+    },
+    {
+      "id": "mb-netley",
+      "region": "Manitoba",
+      "place": "Netley",
+      "location": "North of Selkirk · Map sheet 62 I/7",
+      "names": [
+        {
+          "name": "Netley Lake",
+          "from": "1890"
+        },
+        {
+          "name": "Netley",
+          "from": "1949"
+        }
+      ],
+      "closed": "1969",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=467",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 467"
+    },
+    {
+      "id": "mb-new-sydenham",
+      "region": "Manitoba",
+      "place": "New Sydenham",
+      "location": "Southeast of Portage la Prairie · Map sheet 62 G/16",
+      "names": [
+        {
+          "name": "New Sydenham",
+          "from": "1906"
+        }
+      ],
+      "closed": "1915",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=470",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 470"
+    },
+    {
+      "id": "mb-north-star",
+      "region": "Manitoba",
+      "place": "North Star",
+      "location": "South of Morden · Map sheet 62 G/1",
+      "names": [
+        {
+          "name": "North Star",
+          "from": "1908"
+        }
+      ],
+      "closed": "1923",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=477",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 477"
+    },
+    {
+      "id": "mb-north-transcona",
+      "region": "Manitoba",
+      "place": "North Transcona",
+      "location": "Map sheet 62 H/14",
+      "names": [
+        {
+          "name": "North Transcona",
+          "from": "1913"
+        }
+      ],
+      "closed": "1932",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=477",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 477"
+    },
+    {
+      "id": "mb-oaknook",
+      "region": "Manitoba",
+      "place": "Oaknook",
+      "location": "Northwest of Dauphin · Map sheet 62 N/1",
+      "names": [
+        {
+          "name": "Oaknook",
+          "from": "1894"
+        }
+      ],
+      "closed": "1925",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=484",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 484"
+    },
+    {
+      "id": "mb-oatfield",
+      "region": "Manitoba",
+      "place": "Oatfield",
+      "location": "South of Ashern · Map sheet 62 J/16",
+      "names": [
+        {
+          "name": "Oatfield",
+          "from": "1912"
+        }
+      ],
+      "closed": "1969",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=485",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 485"
+    },
+    {
+      "id": "mb-odanah",
+      "region": "Manitoba",
+      "place": "Odanah",
+      "location": "West of Neepawa · Map sheet 62 J/4",
+      "names": [
+        {
+          "name": "Odanah",
+          "from": "1880"
+        }
+      ],
+      "closed": "1886",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=486",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 486"
+    },
+    {
+      "id": "mb-old-kildonan",
+      "region": "Manitoba",
+      "place": "Old Kildonan",
+      "location": "Map sheet 62 H/14",
+      "names": [
+        {
+          "name": "Old Kildonan",
+          "from": "1922"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=490",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 490"
+    },
+    {
+      "id": "mb-olivedale",
+      "region": "Manitoba",
+      "place": "Olivedale",
+      "location": "Southeast of Brandon near Glen Souris · Map sheet 62 G/12",
+      "names": [
+        {
+          "name": "Olivedale",
+          "from": "1889"
+        }
+      ],
+      "closed": "1893",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=491",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 491"
+    },
+    {
+      "id": "mb-opawaka",
+      "region": "Manitoba",
+      "place": "Opawaka",
+      "location": "Northwest of Morden · Map sheet 62 G/8",
+      "names": [
+        {
+          "name": "Opawaka",
+          "from": "1884"
+        }
+      ],
+      "closed": "1910",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=495",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 495"
+    },
+    {
+      "id": "mb-orrwold",
+      "region": "Manitoba",
+      "place": "Orrwold",
+      "location": "Southwest of Shoal Lake · Map sheet 62 K/7",
+      "names": [
+        {
+          "name": "Orrwold",
+          "from": "1883"
+        }
+      ],
+      "closed": "1922",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=497",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 497"
+    },
+    {
+      "id": "mb-oswald",
+      "region": "Manitoba",
+      "place": "Oswald",
+      "location": "Northwest of Stonewall · Map sheet 62 I/4",
+      "names": [
+        {
+          "name": "Oswald",
+          "from": "1895"
+        }
+      ],
+      "closed": "1932",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=500",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 500"
+    },
+    {
+      "id": "mb-otenaw",
+      "region": "Manitoba",
+      "place": "Otenaw",
+      "location": "Southeast of Glenboro · Map sheet 62 G/6",
+      "names": [
+        {
+          "name": "Otenaw",
+          "from": "1883"
+        }
+      ],
+      "closed": "1892",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=500",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 500"
+    },
+    {
+      "id": "mb-otto",
+      "region": "Manitoba",
+      "place": "Otto",
+      "location": "East of Lundar · Map sheet 62 I/12",
+      "names": [
+        {
+          "name": "Otto",
+          "from": "1894"
+        }
+      ],
+      "closed": "1959",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=501",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 501"
+    },
+    {
+      "id": "mb-overton",
+      "region": "Manitoba",
+      "place": "Overton",
+      "location": "Northwest of Lundar · Map sheet 62 J/16",
+      "names": [
+        {
+          "name": "Overton",
+          "from": "1923"
+        }
+      ],
+      "closed": "1969",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=501",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 501"
+    },
+    {
+      "id": "mb-owoju",
+      "region": "Manitoba",
+      "place": "Owoju",
+      "location": "East of Virden · Map sheet 62 F/15",
+      "names": [
+        {
+          "name": "Owoju",
+          "from": "1909"
+        }
+      ],
+      "closed": "1918",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=502",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 502"
+    },
+    {
+      "id": "mb-parkdale",
+      "region": "Manitoba",
+      "place": "Parkdale",
+      "location": "Southwest of Selkirk · Map sheet 62 I/3",
+      "names": [
+        {
+          "name": "Parkdale",
+          "from": "1882"
+        }
+      ],
+      "closed": "1929",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=507",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 507"
+    },
+    {
+      "id": "mb-pasadena",
+      "region": "Manitoba",
+      "place": "Pasadena",
+      "location": "Northwest of Pilot Mound · Map sheet 62 G/6",
+      "names": [
+        {
+          "name": "Pasadena",
+          "from": "1890"
+        }
+      ],
+      "closed": "1896",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=509",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 509"
+    },
+    {
+      "id": "mb-pembina-crossing",
+      "region": "Manitoba",
+      "place": "Pembina Crossing",
+      "location": "Southeast of Pilot Mound · Map sheet 62 G/2",
+      "names": [
+        {
+          "name": "Pembina Crossing",
+          "from": "1879"
+        }
+      ],
+      "closed": "1885",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=516",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 516"
+    },
+    {
+      "id": "mb-pendennis",
+      "region": "Manitoba",
+      "place": "Pendennis",
+      "location": "Northwest of Brandon · Map sheet 62 F/16",
+      "names": [
+        {
+          "name": "Pendennis",
+          "from": "1884"
+        }
+      ],
+      "closed": "1937",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=517",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 517"
+    },
+    {
+      "id": "mb-penrith",
+      "region": "Manitoba",
+      "place": "Penrith",
+      "location": "Southeast of Russell · Map sheet 62 K/11",
+      "names": [
+        {
+          "name": "Penrith",
+          "from": "1884"
+        }
+      ],
+      "closed": "1914",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=518",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 518"
+    },
+    {
+      "id": "mb-petlura",
+      "region": "Manitoba",
+      "place": "Petlura",
+      "location": "Southeast of Roblin · Map sheet 62 N/3",
+      "names": [
+        {
+          "name": "Petlura",
+          "from": "1930"
+        }
+      ],
+      "closed": "1951",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=520",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 520"
+    },
+    {
+      "id": "mb-pettapiece",
+      "region": "Manitoba",
+      "place": "Pettapiece",
+      "location": "Northwest of Brandon · Map sheet 62 K/1",
+      "names": [
+        {
+          "name": "Pettapiece",
+          "from": "1899"
+        }
+      ],
+      "closed": "1955",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=521",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 521"
+    },
+    {
+      "id": "mb-pigeon-bluff",
+      "region": "Manitoba",
+      "place": "Pigeon Bluff",
+      "location": "West of Selkirk · Map sheet 62 I/3",
+      "names": [
+        {
+          "name": "Pigeon Bluff",
+          "from": "1891"
+        }
+      ],
+      "closed": "1947",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=522",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 522"
+    },
+    {
+      "id": "mb-pigeon-lake",
+      "region": "Manitoba",
+      "place": "Pigeon Lake",
+      "location": "West of Winnipeg · Map sheet 62 H/13",
+      "names": [
+        {
+          "name": "Pigeon Lake",
+          "from": "1871"
+        }
+      ],
+      "closed": "1963",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=522",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 522"
+    },
+    {
+      "id": "mb-pine-ridge",
+      "region": "Manitoba",
+      "place": "Pine Ridge",
+      "location": "South of Selkirk · Map sheet 62 I/2",
+      "names": [
+        {
+          "name": "Pine Ridge",
+          "from": "1903"
+        }
+      ],
+      "closed": "1962",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=526",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 526"
+    },
+    {
+      "id": "mb-pope",
+      "region": "Manitoba",
+      "place": "Pope",
+      "location": "Southwest of Shoal Lake · Map sheet 62 K/2",
+      "names": [
+        {
+          "name": "Pope",
+          "from": "1909"
+        }
+      ],
+      "closed": "1977",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=534",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 534"
+    },
+    {
+      "id": "mb-portia",
+      "region": "Manitoba",
+      "place": "Portia",
+      "location": "Northeast of McCreary · Map sheet 62 J/14",
+      "names": [
+        {
+          "name": "Portia",
+          "from": "1950"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=538",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 538"
+    },
+    {
+      "id": "mb-prawda",
+      "region": "Manitoba",
+      "place": "Prawda",
+      "location": "Southwest of Brereton Lake · Map sheet 52 E/12",
+      "names": [
+        {
+          "name": "Prawda",
+          "from": "1932"
+        }
+      ],
+      "closed": "1969",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=540",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 540"
+    },
+    {
+      "id": "mb-preston",
+      "region": "Manitoba",
+      "place": "Preston",
+      "location": "West of Pilot Mound · Map sheet 62 G/2",
+      "names": [
+        {
+          "name": "Preston",
+          "from": "1879"
+        }
+      ],
+      "closed": "1887",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=541",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 541"
+    },
+    {
+      "id": "mb-pretoria",
+      "region": "Manitoba",
+      "place": "Pretoria",
+      "location": "Southwest of Swan River · Map sheet 62 N/14",
+      "names": [
+        {
+          "name": "Pretoria",
+          "from": "1903"
+        }
+      ],
+      "closed": "1910",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=541",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 541"
+    },
+    {
+      "id": "mb-providence",
+      "region": "Manitoba",
+      "place": "Providence",
+      "location": "Northeast of Shoal Lake · Map sheet 62 K/9",
+      "names": [
+        {
+          "name": "Providence",
+          "from": "1947"
+        }
+      ],
+      "closed": "1950",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=544",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 544"
+    },
+    {
+      "id": "mb-pumpkin-plains",
+      "region": "Manitoba",
+      "place": "Pumpkin Plains",
+      "location": "Southwest of Russell · Map sheet 62 K/6",
+      "names": [
+        {
+          "name": "Pumpkin Plains",
+          "from": "1895"
+        }
+      ],
+      "closed": "1897",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=545",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 545"
+    },
+    {
+      "id": "mb-purple-ridge",
+      "region": "Manitoba",
+      "place": "Purple Ridge",
+      "location": "Northeast of Neepawa · Map sheet 62 J/6",
+      "names": [
+        {
+          "name": "Purple Ridge",
+          "from": "1896"
+        }
+      ],
+      "closed": "1924",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=546",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 546"
+    },
+    {
+      "id": "mb-purves",
+      "region": "Manitoba",
+      "place": "Purves",
+      "location": "Southeast of Pilot Mound · Map sheet 62 G/2",
+      "names": [
+        {
+          "name": "Purves",
+          "from": "1903"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=546",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 546"
+    },
+    {
+      "id": "mb-queens-valley",
+      "region": "Manitoba",
+      "place": "Queens Valley",
+      "location": "East of Winnipeg · Map sheet 62 H/15",
+      "names": [
+        {
+          "name": "Queens Valley",
+          "from": "1888"
+        }
+      ],
+      "closed": "1935",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=547",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 547"
+    },
+    {
+      "id": "mb-rabbit-point",
+      "region": "Manitoba",
+      "place": "Rabbit Point",
+      "location": "West of Lundar · Map sheet 62 J/9",
+      "names": [
+        {
+          "name": "Rabbit Point",
+          "from": "1896"
+        }
+      ],
+      "closed": "1916",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=548",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 548"
+    },
+    {
+      "id": "mb-ranchvale",
+      "region": "Manitoba",
+      "place": "Ranchvale",
+      "location": "East of Russell · Map sheet 62 K/15",
+      "names": [
+        {
+          "name": "Ranchvale",
+          "from": "1900"
+        }
+      ],
+      "closed": "1921",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=550",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 550"
+    },
+    {
+      "id": "mb-ravens-glen",
+      "region": "Manitoba",
+      "place": "Ravens Glen",
+      "location": "Southeast of Shoal Lake · Map sheet 62 K/8",
+      "names": [
+        {
+          "name": "Ravens Glen",
+          "from": "1886"
+        }
+      ],
+      "closed": "1897",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=552",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 552"
+    },
+    {
+      "id": "mb-rayfield",
+      "region": "Manitoba",
+      "place": "Rayfield",
+      "location": "Northwest of Killarney · Map sheet 62 F/8",
+      "names": [
+        {
+          "name": "Rayfield",
+          "from": "1884"
+        }
+      ],
+      "closed": "1888",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=553",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 553"
+    },
+    {
+      "id": "mb-red-rose",
+      "region": "Manitoba",
+      "place": "Red Rose",
+      "location": "North of Hodgson · Map sheet 62 P/5",
+      "names": [
+        {
+          "name": "Red Rose",
+          "from": "1921"
+        }
+      ],
+      "closed": "1969",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=556",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 556"
+    },
+    {
+      "id": "mb-reeve",
+      "region": "Manitoba",
+      "place": "Reeve",
+      "location": "Southeast of McCreary · Map sheet 62 J/11",
+      "names": [
+        {
+          "name": "Reeve",
+          "from": "1945"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=557",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 557"
+    },
+    {
+      "id": "mb-rembrandt",
+      "region": "Manitoba",
+      "place": "Rembrandt",
+      "location": "Northwest of Gimli · Map sheet 62 I/14",
+      "names": [
+        {
+          "name": "Broadlight",
+          "from": "1910"
+        },
+        {
+          "name": "Rembrandt",
+          "from": "1911"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=559",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 559"
+    },
+    {
+      "id": "mb-ridgely",
+      "region": "Manitoba",
+      "place": "Ridgely",
+      "location": "Northwest of Selkirk · Map sheet 62 I/3",
+      "names": [
+        {
+          "name": "Ridgely",
+          "from": "1908"
+        }
+      ],
+      "closed": "1947",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=562",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 562"
+    },
+    {
+      "id": "mb-riding-park",
+      "region": "Manitoba",
+      "place": "Riding Park",
+      "location": "Northeast of Russell · Map sheet 62 N/2",
+      "names": [
+        {
+          "name": "Riding Park",
+          "from": "1931"
+        }
+      ],
+      "closed": "1963",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=564",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 564"
+    },
+    {
+      "id": "mb-rigby",
+      "region": "Manitoba",
+      "place": "Rigby",
+      "location": "Northwest of Dauphin · Map sheet 62 N/1",
+      "names": [
+        {
+          "name": "Rigby",
+          "from": "1893"
+        }
+      ],
+      "closed": "1898",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=564",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 564"
+    },
+    {
+      "id": "mb-ritchot",
+      "region": "Manitoba",
+      "place": "Ritchot",
+      "location": "Map sheet 62 H/14",
+      "names": [
+        {
+          "name": "Ritchot",
+          "from": "1891"
+        }
+      ],
+      "closed": "1932",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=565",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 565"
+    },
+    {
+      "id": "mb-rivercrest",
+      "region": "Manitoba",
+      "place": "Rivercrest",
+      "location": "Southwest of Selkirk · Map sheet 62 I/3",
+      "names": [
+        {
+          "name": "Rivercrest",
+          "from": "1947"
+        }
+      ],
+      "closed": "1956",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=566",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 566"
+    },
+    {
+      "id": "mb-roblin-park",
+      "region": "Manitoba",
+      "place": "Roblin Park",
+      "location": "Map sheet 62 H/14",
+      "names": [
+        {
+          "name": "Roblin Park",
+          "from": "1952"
+        }
+      ],
+      "closed": "1958",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=570",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 570"
+    },
+    {
+      "id": "mb-roden",
+      "region": "Manitoba",
+      "place": "Roden",
+      "location": "Northwest of Brandon · Map sheet 62 F/16",
+      "names": [
+        {
+          "name": "Roden",
+          "from": "1887"
+        }
+      ],
+      "closed": "1918",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=571",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 571"
+    },
+    {
+      "id": "mb-rofton",
+      "region": "Manitoba",
+      "place": "Rofton",
+      "location": "East of Emerson · Map sheet 62 H/2",
+      "names": [
+        {
+          "name": "Rofton",
+          "from": "1921"
+        }
+      ],
+      "closed": "1924",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=572",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 572"
+    },
+    {
+      "id": "mb-rogers",
+      "region": "Manitoba",
+      "place": "Rogers",
+      "location": "Northeast of Shoal Lake · Map sheet 62 K/9",
+      "names": [
+        {
+          "name": "Rogers",
+          "from": "1945"
+        }
+      ],
+      "closed": "1957",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=572",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 572"
+    },
+    {
+      "id": "mb-rolling-river",
+      "region": "Manitoba",
+      "place": "Rolling River",
+      "location": "Southwest of Erickson · Map sheet 62 J/5",
+      "names": [
+        {
+          "name": "Rolling River",
+          "from": "1896"
+        }
+      ],
+      "closed": "1917",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=573",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 573"
+    },
+    {
+      "id": "mb-roseau",
+      "region": "Manitoba",
+      "place": "Roseau",
+      "location": "Northeast of Emerson · Map sheet 62 H/3",
+      "names": [
+        {
+          "name": "Roseau",
+          "from": "1895"
+        }
+      ],
+      "closed": "1903",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=574",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 574"
+    },
+    {
+      "id": "mb-rosebank",
+      "region": "Manitoba",
+      "place": "Rosebank",
+      "location": "North of Morden · Map sheet 62 G/8",
+      "names": [
+        {
+          "name": "Rosebank",
+          "from": "1893"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=574",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 574"
+    },
+    {
+      "id": "mb-roseberry",
+      "region": "Manitoba",
+      "place": "Roseberry",
+      "location": "Northeast of Killarney · Map sheet 62 G/3",
+      "names": [
+        {
+          "name": "Roseberry",
+          "from": "1882"
+        }
+      ],
+      "closed": "1906",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=574",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 574"
+    },
+    {
+      "id": "mb-roseland",
+      "region": "Manitoba",
+      "place": "Roseland",
+      "location": "Southwest of Brandon · Map sheet 62 F/16",
+      "names": [
+        {
+          "name": "Roseland",
+          "from": "1884"
+        }
+      ],
+      "closed": "1913",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=575",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 575"
+    },
+    {
+      "id": "mb-rosenburg",
+      "region": "Manitoba",
+      "place": "Rosenburg",
+      "location": "Southeast of Hodgson · Map sheet 62 P/3",
+      "names": [
+        {
+          "name": "Rosenburg",
+          "from": "1915"
+        }
+      ],
+      "closed": "1948",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=575",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 575"
+    },
+    {
+      "id": "mb-roskeen",
+      "region": "Manitoba",
+      "place": "Roskeen",
+      "location": "Southeast of McCreary · Map sheet 62 J/11",
+      "names": [
+        {
+          "name": "Roskeen",
+          "from": "1901"
+        }
+      ],
+      "closed": "1912",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=576",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 576"
+    },
+    {
+      "id": "mb-ross",
+      "region": "Manitoba",
+      "place": "Ross",
+      "location": "Northeast of Steinbach · Map sheet 62 H/16",
+      "names": [
+        {
+          "name": "Ross",
+          "from": "1923"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=577",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 577"
+    },
+    {
+      "id": "mb-royal",
+      "region": "Manitoba",
+      "place": "Royal",
+      "location": "South of Winnipeg · Map sheet 62 H/11",
+      "names": [
+        {
+          "name": "Delorme",
+          "from": "1880"
+        },
+        {
+          "name": "Naas",
+          "from": "1882"
+        },
+        {
+          "name": "Royal",
+          "from": "1883"
+        }
+      ],
+      "closed": "1911",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=579",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 579"
+    },
+    {
+      "id": "mb-ste-amelie",
+      "region": "Manitoba",
+      "place": "Ste. Amélie",
+      "location": "Northeast of McCreary · Map sheet 62 J/14",
+      "names": [
+        {
+          "name": "Ste. Amélie",
+          "from": "1904"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=587",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 587"
+    },
+    {
+      "id": "mb-ste-elizabeth",
+      "region": "Manitoba",
+      "place": "Ste. Elizabeth",
+      "location": "East of Morris · Map sheet 62 H/6",
+      "names": [
+        {
+          "name": "Jérôme",
+          "from": "1900"
+        },
+        {
+          "name": "Ste. Elizabeth",
+          "from": "1904"
+        }
+      ],
+      "closed": "1966",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=587",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 587"
+    },
+    {
+      "id": "mb-st-felix",
+      "region": "Manitoba",
+      "place": "St. Felix",
+      "location": "Northwest of Killarney · Map sheet 62 G/5",
+      "names": [
+        {
+          "name": "St. Felix",
+          "from": "1894"
+        }
+      ],
+      "closed": "1907",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=588",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 588"
+    },
+    {
+      "id": "mb-st-labre",
+      "region": "Manitoba",
+      "place": "St. Labre",
+      "location": "Southeast of Steinbach · Map sheet 62 H/8",
+      "names": [
+        {
+          "name": "St. Labre",
+          "from": "1912"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=590",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 590"
+    },
+    {
+      "id": "mb-st-ouens",
+      "region": "Manitoba",
+      "place": "St. Ouens",
+      "location": "Southeast of Selkirk · Map sheet 62 I/1",
+      "names": [
+        {
+          "name": "St. Ouens",
+          "from": "1895"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=592",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 592"
+    },
+    {
+      "id": "mb-st-raymond",
+      "region": "Manitoba",
+      "place": "St. Raymond",
+      "location": "Northeast of Steinbach · Map sheet 62 H/10",
+      "names": [
+        {
+          "name": "St. Raymond",
+          "from": "1905"
+        }
+      ],
+      "closed": "1932",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=593",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 593"
+    },
+    {
+      "id": "mb-salt-point",
+      "region": "Manitoba",
+      "place": "Salt Point",
+      "location": "Northeast of Winnipegosis · Map sheet 62 O/13",
+      "names": [
+        {
+          "name": "Salt Point",
+          "from": "1946"
+        }
+      ],
+      "closed": "1953",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=595",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 595"
+    },
+    {
+      "id": "mb-scandinavia",
+      "region": "Manitoba",
+      "place": "Scandinavia",
+      "location": "Northwest of Neepawa · Map sheet 62 J/12",
+      "names": [
+        {
+          "name": "Scandinavia",
+          "from": "1886"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=601",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 601"
+    },
+    {
+      "id": "mb-scotch-bay",
+      "region": "Manitoba",
+      "place": "Scotch Bay",
+      "location": "Northwest of Lundar · Map sheet 62 J/16",
+      "names": [
+        {
+          "name": "Scotch Bay",
+          "from": "1896"
+        }
+      ],
+      "closed": "1969",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=604",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 604"
+    },
+    {
+      "id": "mb-scotland-farm",
+      "region": "Manitoba",
+      "place": "Scotland Farm",
+      "location": "Southwest of Hodgson · Map sheet 62 P/4",
+      "names": [
+        {
+          "name": "Scotland Farm",
+          "from": "1913"
+        }
+      ],
+      "closed": "1936",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=604",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 604"
+    },
+    {
+      "id": "mb-seamo",
+      "region": "Manitoba",
+      "place": "Seamo",
+      "location": "Southeast of Lundar · Map sheet 62 I/12",
+      "names": [
+        {
+          "name": "Seamo",
+          "from": "1887"
+        }
+      ],
+      "closed": "1918",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=606",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 606"
+    },
+    {
+      "id": "mb-seeburn",
+      "region": "Manitoba",
+      "place": "Seeburn",
+      "location": "Southeast of Russell · Map sheet 62 K/11",
+      "names": [
+        {
+          "name": "Seeburn",
+          "from": "1884"
+        }
+      ],
+      "closed": "1916",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=607",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 607"
+    },
+    {
+      "id": "mb-seech",
+      "region": "Manitoba",
+      "place": "Seech",
+      "location": "Northeast of Shoal Lake · Map sheet 62 K/9",
+      "names": [
+        {
+          "name": "Seech",
+          "from": "1911"
+        }
+      ],
+      "closed": "1969",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=607",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 607"
+    },
+    {
+      "id": "mb-senkiw",
+      "region": "Manitoba",
+      "place": "Senkiw",
+      "location": "Northeast of Emerson · Map sheet 62 H/2",
+      "names": [
+        {
+          "name": "Senkiw",
+          "from": "1913"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=609",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 609"
+    },
+    {
+      "id": "mb-shadeland",
+      "region": "Manitoba",
+      "place": "Shadeland",
+      "location": "Southwest of Morden · Map sheet 62 G/1",
+      "names": [
+        {
+          "name": "Alexandria",
+          "from": "1877"
+        },
+        {
+          "name": "Shadeland",
+          "from": "1885"
+        }
+      ],
+      "closed": "1916",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=611",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 611"
+    },
+    {
+      "id": "mb-sharpewood",
+      "region": "Manitoba",
+      "place": "Sharpewood",
+      "location": "Northeast of Lundar · Map sheet 62 I/13",
+      "names": [
+        {
+          "name": "Sharpewood",
+          "from": "1916"
+        }
+      ],
+      "closed": "1955",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=613",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 613"
+    },
+    {
+      "id": "mb-shergrove",
+      "region": "Manitoba",
+      "place": "Shergrove",
+      "location": "Northeast of McCreary · Map sheet 62 O/3",
+      "names": [
+        {
+          "name": "Shergrove",
+          "from": "1914"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=615",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 615"
+    },
+    {
+      "id": "mb-shiperlay",
+      "region": "Manitoba",
+      "place": "Shiperlay",
+      "location": "West of Winnipeg · Map sheet 62 H/13",
+      "names": [
+        {
+          "name": "Shiperlay",
+          "from": "1899"
+        }
+      ],
+      "closed": "1915",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=617",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 617"
+    },
+    {
+      "id": "mb-shorncliffe",
+      "region": "Manitoba",
+      "place": "Shorncliffe",
+      "location": "Southeast of Hodgson · Map sheet 62 P/3",
+      "names": [
+        {
+          "name": "Shorncliffe",
+          "from": "1923"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=618",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 618"
+    },
+    {
+      "id": "mb-shrubland",
+      "region": "Manitoba",
+      "place": "Shrubland",
+      "location": "Southwest of Brandon · Map sheet 62 F/16",
+      "names": [
+        {
+          "name": "Shrubland",
+          "from": "1891"
+        }
+      ],
+      "closed": "1906",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=618",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 618"
+    },
+    {
+      "id": "mb-siglunes",
+      "region": "Manitoba",
+      "place": "Siglunes",
+      "location": "Map sheet 62 J/15",
+      "names": [
+        {
+          "name": "Siglunes",
+          "from": "1900"
+        }
+      ],
+      "closed": "1963",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=621",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 621"
+    },
+    {
+      "id": "mb-silver-bay",
+      "region": "Manitoba",
+      "place": "Silver Bay",
+      "location": "Northwest of Ashern on Lake Manitoba · Map sheet 62 O/2",
+      "names": [
+        {
+          "name": "Moose Horn Bay",
+          "from": "1904"
+        },
+        {
+          "name": "Silver Bay",
+          "from": "1913"
+        }
+      ],
+      "closed": "1955",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=621",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 621"
+    },
+    {
+      "id": "mb-silver-springs",
+      "region": "Manitoba",
+      "place": "Silver Springs",
+      "location": "Northeast of Pilot Mound · Map sheet 62 G/2",
+      "names": [
+        {
+          "name": "Silver Springs",
+          "from": "1879"
+        }
+      ],
+      "closed": "1898",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=622",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 622"
+    },
+    {
+      "id": "mb-sitakaw",
+      "region": "Manitoba",
+      "place": "Sitakaw",
+      "location": "Northeast of Glenboro · Map sheet 62 G/11",
+      "names": [
+        {
+          "name": "Sitakaw",
+          "from": "1885"
+        }
+      ],
+      "closed": "1888",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=626",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 626"
+    },
+    {
+      "id": "mb-skalholt",
+      "region": "Manitoba",
+      "place": "Skalholt",
+      "location": "Northeast of Glenboro · Map sheet 62 G/11",
+      "names": [
+        {
+          "name": "Skalholt",
+          "from": "1899"
+        }
+      ],
+      "closed": "1917",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=626",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 626"
+    },
+    {
+      "id": "mb-skylake",
+      "region": "Manitoba",
+      "place": "Skylake",
+      "location": "Northwest of Gimli · Map sheet 62 I/14",
+      "names": [
+        {
+          "name": "Skylake",
+          "from": "1914"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=627",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 627"
+    },
+    {
+      "id": "mb-slave-falls",
+      "region": "Manitoba",
+      "place": "Slave Falls",
+      "location": "East of Lac du Bonnet · Map sheet 52 L/4",
+      "names": [
+        {
+          "name": "Slave Falls",
+          "from": "1929"
+        }
+      ],
+      "closed": "1931",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=627",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 627"
+    },
+    {
+      "id": "mb-sourisford",
+      "region": "Manitoba",
+      "place": "Sourisford",
+      "location": "South of Melita · Map sheet 62 F/3",
+      "names": [
+        {
+          "name": "Sourisford",
+          "from": "1884"
+        }
+      ],
+      "closed": "1920",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=634",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 634"
+    },
+    {
+      "id": "mb-spearhill",
+      "region": "Manitoba",
+      "place": "Spearhill",
+      "location": "North of Ashern · Map sheet 62 O/8",
+      "names": [
+        {
+          "name": "Spearhill",
+          "from": "1915"
+        }
+      ],
+      "closed": "1966",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=636",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 636"
+    },
+    {
+      "id": "mb-spring-well",
+      "region": "Manitoba",
+      "place": "Spring Well",
+      "location": "Northwest of Lac du Bonnet · Map sheet 62 I/8",
+      "names": [
+        {
+          "name": "Taras",
+          "from": "1930"
+        },
+        {
+          "name": "Spring Well",
+          "from": "1931"
+        }
+      ],
+      "closed": "1966",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=640",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 640"
+    },
+    {
+      "id": "mb-spurgrave",
+      "region": "Manitoba",
+      "place": "Spurgrave",
+      "location": "West of Whitemouth Lake · Map sheet 62 H/1",
+      "names": [
+        {
+          "name": "Spurgrave",
+          "from": "1908"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=641",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 641"
+    },
+    {
+      "id": "mb-stewart-lake",
+      "region": "Manitoba",
+      "place": "Stewart Lake",
+      "location": "Southeast of Ashern · Map sheet 62 O/1",
+      "names": [
+        {
+          "name": "Stewart Lake",
+          "from": "1914"
+        }
+      ],
+      "closed": "1933",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=647",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 647"
+    },
+    {
+      "id": "mb-stratherne",
+      "region": "Manitoba",
+      "place": "Stratherne",
+      "location": "Southeast of Brandon · Map sheet 62 G/12",
+      "names": [
+        {
+          "name": "Stratherne",
+          "from": "1884"
+        }
+      ],
+      "closed": "1891",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=652",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 652"
+    },
+    {
+      "id": "mb-sunville",
+      "region": "Manitoba",
+      "place": "Sunville",
+      "location": "Southeast of McCreary · Map sheet 62 J/11",
+      "names": [
+        {
+          "name": "Sunville",
+          "from": "1911"
+        }
+      ],
+      "closed": "1933",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=656",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 656"
+    },
+    {
+      "id": "mb-terence",
+      "region": "Manitoba",
+      "place": "Terence",
+      "location": "Northwest of Souris · Map sheet 62 F/9",
+      "names": [
+        {
+          "name": "Terence",
+          "from": "1910"
+        }
+      ],
+      "closed": "1957",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=666",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 666"
+    },
+    {
+      "id": "mb-thalberg",
+      "region": "Manitoba",
+      "place": "Thalberg",
+      "location": "Southwest of Pine Falls · Map sheet 62 I/8",
+      "names": [
+        {
+          "name": "Thalberg",
+          "from": "1907"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=667",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 667"
+    },
+    {
+      "id": "mb-the-halfway",
+      "region": "Manitoba",
+      "place": "The Halfway",
+      "location": "North of Hodgson · Map sheet 62 P/5",
+      "names": [
+        {
+          "name": "The Halfway",
+          "from": "1915"
+        }
+      ],
+      "closed": "1928",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=667",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 667"
+    },
+    {
+      "id": "mb-the-narrows",
+      "region": "Manitoba",
+      "place": "The Narrows",
+      "location": "Southwest of Ashern · Map sheet 62 O/2",
+      "names": [
+        {
+          "name": "The Narrows",
+          "from": "1896"
+        }
+      ],
+      "closed": "1958",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=667",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 667"
+    },
+    {
+      "id": "mb-tod",
+      "region": "Manitoba",
+      "place": "Tod",
+      "location": "South of Winnipeg · Map sheet 62 H/14",
+      "names": [
+        {
+          "name": "Tod",
+          "from": "1948"
+        }
+      ],
+      "closed": "1968",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=677",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 677"
+    },
+    {
+      "id": "mb-toddburn",
+      "region": "Manitoba",
+      "place": "Toddburn",
+      "location": "Northwest of Shoal Lake · Map sheet 62 K/10",
+      "names": [
+        {
+          "name": "Toddburn",
+          "from": "1882"
+        }
+      ],
+      "closed": "1899",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=677",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 677"
+    },
+    {
+      "id": "mb-totonka",
+      "region": "Manitoba",
+      "place": "Totonka",
+      "location": "Southeast of Shoal Lake · Map sheet 62 K/1",
+      "names": [
+        {
+          "name": "Totonka",
+          "from": "1884"
+        }
+      ],
+      "closed": "1923",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=679",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 679"
+    },
+    {
+      "id": "mb-tummel",
+      "region": "Manitoba",
+      "place": "Tummel",
+      "location": "South of Roblin · Map sheet 62 N/3",
+      "names": [
+        {
+          "name": "Tumbell",
+          "from": "1886"
+        },
+        {
+          "name": "Tummel",
+          "from": "1922"
+        }
+      ],
+      "closed": "1938",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=683",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 683"
+    },
+    {
+      "id": "mb-tupper",
+      "region": "Manitoba",
+      "place": "Tupper",
+      "location": "Northeast of Neepawa · Map sheet 62 J/6",
+      "names": [
+        {
+          "name": "Tupper",
+          "from": "1890"
+        }
+      ],
+      "closed": "1910",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=683",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 683"
+    },
+    {
+      "id": "mb-turtle-mountain",
+      "region": "Manitoba",
+      "place": "Turtle Mountain",
+      "location": "Southeast of Deloraine · Map sheet 62 F/1",
+      "names": [
+        {
+          "name": "Turtle Mountain",
+          "from": "1882"
+        }
+      ],
+      "closed": "1909",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=684",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 684"
+    },
+    {
+      "id": "mb-turtle-river",
+      "region": "Manitoba",
+      "place": "Turtle River",
+      "location": "Southeast of Dauphin · Map sheet 62 O/4",
+      "names": [
+        {
+          "name": "Turtle River",
+          "from": "1899"
+        }
+      ],
+      "closed": "1918",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=685",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 685"
+    },
+    {
+      "id": "mb-two-creeks",
+      "region": "Manitoba",
+      "place": "Two Creeks",
+      "location": "Northwest of Virden · Map sheet 62 K/3",
+      "names": [
+        {
+          "name": "Two Creeks",
+          "from": "1890"
+        }
+      ],
+      "closed": "1961",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=685",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 685"
+    },
+    {
+      "id": "mb-two-rivers",
+      "region": "Manitoba",
+      "place": "Two Rivers",
+      "location": "Southeast of Brandon · Map sheet 62 G/12",
+      "names": [
+        {
+          "name": "Souris Mouth",
+          "from": "1880"
+        },
+        {
+          "name": "Two Rivers",
+          "from": "1883"
+        }
+      ],
+      "closed": "1897",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=686",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 686"
+    },
+    {
+      "id": "mb-underhill",
+      "region": "Manitoba",
+      "place": "Underhill",
+      "location": "South of Souris · Map sheet 62 F/8",
+      "names": [
+        {
+          "name": "Underhill",
+          "from": "1900"
+        }
+      ],
+      "closed": "1966",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=687",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 687"
+    },
+    {
+      "id": "mb-valpoy",
+      "region": "Manitoba",
+      "place": "Valpoy",
+      "location": "Southeast of Dauphin · Map sheet 62 O/3",
+      "names": [
+        {
+          "name": "Valpoy",
+          "from": "1914"
+        }
+      ],
+      "closed": "1948",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=690",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 690"
+    },
+    {
+      "id": "mb-vidir",
+      "region": "Manitoba",
+      "place": "Vidir",
+      "location": "Southeast of Hodgson · Map sheet 62 P/3",
+      "names": [
+        {
+          "name": "Vidir",
+          "from": "1906"
+        }
+      ],
+      "closed": "1966",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=694",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 694"
+    },
+    {
+      "id": "mb-wakeham",
+      "region": "Manitoba",
+      "place": "Wakeham",
+      "location": "Southeast of Morden · Map sheet 62 G/1",
+      "names": [
+        {
+          "name": "Wakeham",
+          "from": "1898"
+        }
+      ],
+      "closed": "1908",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=698",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 698"
+    },
+    {
+      "id": "mb-walkleyburg",
+      "region": "Manitoba",
+      "place": "Walkleyburg",
+      "location": "Northeast of Selkirk · Map sheet 62 I/2",
+      "names": [
+        {
+          "name": "Walkleyburg",
+          "from": "1912"
+        }
+      ],
+      "closed": "1962",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=700",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 700"
+    },
+    {
+      "id": "mb-wapah",
+      "region": "Manitoba",
+      "place": "Wapah",
+      "location": "Southwest of Ashern · Map sheet 62 O/2",
+      "names": [
+        {
+          "name": "Wapah",
+          "from": "1924"
+        }
+      ],
+      "closed": "1966",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=704",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 704"
+    },
+    {
+      "id": "mb-waskada",
+      "region": "Manitoba",
+      "place": "Waskada",
+      "location": "Southwest of Deloraine · Map sheet 62 F/2",
+      "names": [
+        {
+          "name": "Waskada",
+          "from": "1884"
+        }
+      ],
+      "closed": "1901",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=709",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 709"
+    },
+    {
+      "id": "mb-wellington",
+      "region": "Manitoba",
+      "place": "Wellington",
+      "location": "Map sheet 62 J/2",
+      "names": [
+        {
+          "name": "Wellington",
+          "from": "1877"
+        }
+      ],
+      "closed": "1900",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=719",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 719"
+    },
+    {
+      "id": "mb-west-brenda",
+      "region": "Manitoba",
+      "place": "West Brenda",
+      "location": "Northeast of Melita · Map sheet 62 F/7",
+      "names": [
+        {
+          "name": "West Brenda",
+          "from": "1888"
+        }
+      ],
+      "closed": "1897",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=720",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 720"
+    },
+    {
+      "id": "mb-wilford",
+      "region": "Manitoba",
+      "place": "Wilford",
+      "location": "Southwest of Dauphin · Map sheet 62 N/1",
+      "names": [
+        {
+          "name": "Wilford",
+          "from": "1903"
+        }
+      ],
+      "closed": "1914",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=731",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 731"
+    },
+    {
+      "id": "mb-willen",
+      "region": "Manitoba",
+      "place": "Willen",
+      "location": "Northwest of Virden · Map sheet 62 K/3",
+      "names": [
+        {
+          "name": "Willen",
+          "from": "1915"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=731",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 731"
+    },
+    {
+      "id": "mb-windygates",
+      "region": "Manitoba",
+      "place": "Windygates",
+      "location": "Map sheet 62 G/1",
+      "names": [
+        {
+          "name": "Windygates",
+          "from": "1889"
+        }
+      ],
+      "closed": "1969",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=735",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 735"
+    },
+    {
+      "id": "mb-wisla",
+      "region": "Manitoba",
+      "place": "Wisla",
+      "location": "Northeast of Shoal Lake · Map sheet 62 K/9",
+      "names": [
+        {
+          "name": "Wisla",
+          "from": "1916"
+        }
+      ],
+      "closed": "1954",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=742",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 742"
+    },
+    {
+      "id": "mb-wood-bay",
+      "region": "Manitoba",
+      "place": "Wood Bay",
+      "location": "Northeast of Pilot Mound · Map sheet 62 G/7",
+      "names": [
+        {
+          "name": "Wood Bay",
+          "from": "1887"
+        }
+      ],
+      "closed": "1977",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=744",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 744"
+    },
+    {
+      "id": "mb-zalicia",
+      "region": "Manitoba",
+      "place": "Zalicia",
+      "location": "Northwest of Winnipegosis · Map sheet 62 N/9",
+      "names": [
+        {
+          "name": "Zalicia",
+          "from": "1915"
+        }
+      ],
+      "closed": "1946",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=754",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 754"
+    },
+    {
+      "id": "mb-zbaraz",
+      "region": "Manitoba",
+      "place": "Zbaraz",
+      "location": "Northwest of Gimli · Map sheet 62 I/14",
+      "names": [
+        {
+          "name": "Zbaraz",
+          "from": "1913"
+        }
+      ],
+      "closed": "1955",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=755",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 755"
+    },
+    {
+      "id": "mb-zelena",
+      "region": "Manitoba",
+      "place": "Zelena",
+      "location": "North of Roblin · Map sheet 62 N/6",
+      "names": [
+        {
+          "name": "Zelena",
+          "from": "1925"
+        }
+      ],
+      "closed": "1970",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=755",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 755"
+    },
+    {
+      "id": "mb-zoria",
+      "region": "Manitoba",
+      "place": "Zoria",
+      "location": "Northwest of Dauphin · Map sheet 62 N/8",
+      "names": [
+        {
+          "name": "Zoria",
+          "from": "1912"
+        }
+      ],
+      "closed": "1936",
+      "source": "https://www.gov.mb.ca/nrnd/forest/pubs/forest_lands/cdgnm.pdf#page=756",
+      "sourceLabel": "Geographical Names of Manitoba · PDF p. 756"
     }
   ],
-  "count": 15,
+  "count": 312,
   "archivalReview": "2026-12-02",
+  "geographyReview": "2026-12-06",
   "retrieved": "2026-12-04"
 }

@@ -74,7 +74,14 @@ def main():
                 page.locator('#dart').click()
                 assert 'Ochterloney' in page.locator('#cards').inner_text()
                 page.locator('#all').click()
-                assert page.locator('#cards article').count() == 15
+                assert page.locator('#cards article').count() == 12
+                assert '312 matching' in page.locator('#summary').inner_text()
+                page.locator('#more').click()
+                assert page.locator('#cards article').count() == 24
+                page.locator('#prairie').click()
+                assert 'Ruth or Bede' in page.locator('#cards').inner_text()
+                page.locator('#osprey').click()
+                assert 'Osprey Lake' in page.locator('#cards').inner_text()
                 page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
@@ -97,6 +104,11 @@ def main():
                 assert "1927-12-15" in view.locator("main").inner_text()
                 assert view.get_by_text("Previous recorded opening", exact=False).count() == 1
                 assert view.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                view.goto(base + "records/areas/manitoba/")
+                assert view.locator(".span-track").count() == 292
+                assert view.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                view.get_by_role("link", name="Shilson → Ruth → Bede", exact=True).click()
+                assert view.locator('a[href$="cdgnm.pdf#page=58"]').count() == 1
                 view.goto(base + "records/archival-office-cards/")
                 assert "Port Morien" in view.locator("main").inner_text()
                 view.get_by_role("link", name="Pelly → Fort Selkirk", exact=True).click()

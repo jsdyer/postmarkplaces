@@ -29,3 +29,20 @@ test('Pelly and Cow Bay rename days and partial Atlantic dates',()=>{
   assert.equal(lookup('oneills','1932-11-01')[0].state.uncertain,true);
   assert.equal(lookup('oneills','1933-01-01').length,0);
 });
+
+test('Manitoba year boundaries keep both names searchable without inventing a day',()=>{
+  const find=(name,date)=>matches(offices,name,date,'Manitoba').find(r=>r.office.id==='mb-bede');
+  assert.equal(find('Shilson','1907-12-31').state.name,'Shilson');
+  assert.equal(find('Ruth','1925-01-01').state.name,'Ruth or Bede');
+  assert.equal(find('Bede','1925-12-31').state.uncertain,true);
+  assert.equal(find('Ruth','1926-01-01'),undefined);
+  assert.equal(find('Bede','1954-12-31').state.uncertain,true);
+  assert.equal(find('Bede','1955-01-01'),undefined);
+  assert.equal(lookup('benard','1920-06-01')[0].state.name,'Bénard');
+});
+test('Osprey Lake uses the postal move rather than the earlier map decision',()=>{
+  assert.equal(lookup('Mazama','1950-04-02').length,1);
+  assert.equal(lookup('Mazama','1950-04-03').length,0);
+  assert.equal(lookup('Osprey Lake','1950-04-03')[0].state.uncertain,false);
+  assert.equal(lookup('Donald Station','1981-04-15').length,0);
+});

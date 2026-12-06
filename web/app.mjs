@@ -20,14 +20,18 @@ load(data => {
     const date = params.get('date') || '';
     $('date').value = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : '';
   }
-  function render() {
+  const pageSize = 12;
+  let limit = pageSize;
+  function render(append = false) {
+    if (append !== true) limit = pageSize;
+    $('more').hidden = true;
     const current = data.offices.find(o => o.id === officeId);
     $('selected-office').hidden = !current;
     if (current) $('selected-office').textContent = 'Viewing the ' + current.names.map(row => row.name).join(' → ') + ' office history. Change the date to check this office, or browse all histories.';
     $('try-book').hidden = true;
     if (!$('date').validity.valid) {
       $('cards').replaceChildren();
-      $('summary').textContent = 'Choose a valid date from 1700 to 1968, or clear the date to browse the histories.';
+      $('summary').textContent = 'Choose a valid date from 1700 to 1981, or clear the date to browse the histories.';
       return;
     }
     const date = $('date').value;
@@ -36,9 +40,14 @@ load(data => {
     $('summary').textContent = selected.length ? selected.length+' matching office '+(selected.length===1?'history':'histories')+(date?' · '+date:' · all dates') : 'No matching office in these sources. Try another spelling, change the date or browse all histories.';
     $('try-book').hidden = selected.length > 0 || !$('search').value.trim();
     $('try-book').href = directoryLink($('search').value);
-    $('cards').replaceChildren(...selected.map(({office,state}) => {
+    $('more').hidden = selected.length <= limit;
+    $('more').textContent = 'Show '+Math.min(pageSize,Math.max(0,selected.length-limit))+' more offices';
+    if (selected.length > limit) $('summary').textContent += ' · showing '+limit;
+    $('cards').replaceChildren(...selected.slice(0,limit).map(({office,state}) => {
       const card = node('article',undefined,'card');
       card.append(node('p',office.region,'minitag'),node('h3',state?.name || office.names.map(n=>n.name).join(' → ')));
+      if (office.location) card.append(node('p', office.location, 'minor'));
+      if (office.place) card.append(node('p','Manitoba dictionary entry · '+office.place+'. Check the source for postal spelling variants.','minor'));
       if (state?.uncertain) card.append(node('p','Possible match. The source gives a partial date or an upper bound for this period.','callout'));
       const list = node('ul',undefined,'history');
       for (const [when,what] of historyLines(office)) {
@@ -57,6 +66,15 @@ load(data => {
   $('earlier').onclick=()=>preset('Langley Prairie','1910-05-16');
   $('later').onclick=()=>preset('Langley Prairie','1912-05-16');
   $('dart').onclick=()=>preset('Dartmouth','1894-01-01');
+  $('prairie').onclick=()=>preset('Bede','1925-06-01');
+  $('osprey').onclick=()=>preset('Osprey Lake','1950-04-03');
+  $('more').onclick=()=>{
+    const first = limit;
+    limit += pageSize;
+    render(true);
+    const next = $('cards').children[first]?.querySelector('h3');
+    if (next) { next.tabIndex=-1; next.focus(); }
+  };
   $('all').onclick=()=>preset('','');
   $('any-date').onclick=()=>{ $('date').value=''; render(); };
   $('search').onkeydown=event=>{

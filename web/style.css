@@ -76,3 +76,15 @@ ul.history{list-style:none;padding:0;margin:.7rem 0}
   .presets button{font-size:.9rem}
 }
 @media print{.mast{box-shadow:none;border:1px solid}.front,.desk{display:block}}
+
+#more{margin-top:1rem;padding:.65rem 1rem;font:inherit;cursor:pointer}
+#more[hidden]{display:none}
+.letters{display:flex;flex-wrap:wrap;gap:.25rem}
+.letters a{padding:.55rem .8rem;background:#e5eff6;font-weight:700}
+.office-spans{padding:0;list-style:none}
+.office-spans li{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:center;border-top:1px solid #c7d2db;padding:.65rem 0}
+.office-spans small{display:block}
+.span-axis{margin-left:calc(50% + .5rem);display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.span-track{background:#dbe6ed repeating-linear-gradient(to right,#aabecb 0 1px,transparent 1px 25%);height:.8rem}
+.span-track i{display:block;background:#184c71;height:100%}
+@media(max-width:600px){.office-spans li{grid-template-columns:1fr;gap:.35rem}.span-axis{margin-left:0}}

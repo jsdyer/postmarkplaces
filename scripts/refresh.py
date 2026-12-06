@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import json
 from pathlib import Path
-import re
+from import_manitoba import offices as manitoba_offices
 from time import sleep
 from urllib.request import Request, urlopen
 
@@ -35,10 +35,20 @@ def refresh():
         list(pool.map(verify, documents))
     edition = json.loads((SOURCES / "records.json").read_text())
     update(edition)
+    add_manitoba(edition)
     edition["retrieved"] = datetime.now(timezone.utc).date().isoformat()
     temp = EDITION.with_suffix(".tmp")
     temp.write_text(json.dumps(edition, ensure_ascii=False, indent=2) + "\n")
     temp.replace(EDITION)
+
+
+def add_manitoba(edition):
+    edition["offices"].extend(manitoba_offices())
+    edition["count"] = len(edition["offices"])
+    if len({row["id"] for row in edition["offices"]}) != edition["count"]:
+        raise ValueError("Duplicate postal office ID")
+
+
 def update(edition):
     rows = edition["offices"]
     if not rows or len(rows) != edition["count"]:

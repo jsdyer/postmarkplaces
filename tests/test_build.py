@@ -60,6 +60,27 @@ class BuildTests(unittest.TestCase):
         self.assertIn("date=1911-05-15", timeline)
         self.assertIn("date=1911-05-16", timeline)
 
+    def test_provincial_histories_rebuild_and_link_to_source_pages(self):
+        from refresh import add_manitoba
+        edition = json.loads((ROOT / "sources/records.json").read_text())
+        add_manitoba(edition)
+        actual = json.loads((ROOT / "web/data/edition.json").read_text())
+        actual.pop("retrieved")
+        self.assertEqual(edition, actual)
+        self.assertEqual(edition["count"], 312)
+        mb = [o for o in edition["offices"] if o["region"] == "Manitoba"]
+        self.assertEqual(len(mb), 292)
+        for office in mb:
+            years = [n["from"] for n in office["names"]] + [office["closed"]]
+            self.assertEqual(years, sorted(set(years)))
+            self.assertRegex(office["source"], r"cdgnm[.]pdf#page=[0-9]+$")
+        build(self.root)
+        records = self.root / "dist/records"
+        chart = (records / "areas/manitoba/index.html").read_text()
+        self.assertEqual(chart.count('class="span-track"'), 292)
+        self.assertIn("records/offices/mb-bede/", chart)
+        self.assertIn("cdgnm.pdf#page=58", (records / "offices/mb-bede/index.html").read_text())
+
     def test_1874_pages_preserve_dates_and_regional_coverage(self):
         build(self.root)
         base = self.root / "dist/postal-directory-1874"

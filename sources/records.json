@@ -1,5 +1,5 @@
 {
-  "coverage": "British Columbia, Atlantic Canada and Yukon Territory · selected historical office records",
+  "coverage": "Selected offices in BC, Manitoba, Atlantic Canada and Yukon Territory",
   "offices": [
     {
       "id": "aldergrove",
@@ -256,8 +256,87 @@
           "https://www.gutenberg.org/files/60516/60516-h/60516-h.htm#Page_35"
         ]
       ]
+    },
+    {
+      "id": "bon-accord",
+      "region": "Other BC offices",
+      "names": [
+        {
+          "name": "Bon Accord",
+          "from": "1907-10-01"
+        }
+      ],
+      "closed": "1909-12-31",
+      "source": "https://apps.gov.bc.ca/pub/bcgnws/names/53400.html",
+      "sourceLabel": "BC Geographical Names · 53400",
+      "location": "The railway station had a different operating period."
+    },
+    {
+      "id": "mineola",
+      "region": "Other BC offices",
+      "names": [
+        {
+          "name": "Mineola",
+          "from": "1916-03-01"
+        }
+      ],
+      "closed": "1923-04-30",
+      "source": "https://apps.gov.bc.ca/pub/bcgnws/names/57600.html",
+      "sourceLabel": "BC Geographical Names · 57600",
+      "location": "Meadow Valley, Osoyoos District"
+    },
+    {
+      "id": "osprey-lake",
+      "region": "Other BC offices",
+      "names": [
+        {
+          "name": "Princeton Crossing",
+          "from": "1914-07-01"
+        },
+        {
+          "name": "Mazama",
+          "from": "1917-02-01"
+        },
+        {
+          "name": "Osprey Lake",
+          "from": "1950-04-03"
+        }
+      ],
+      "closed": "1951-10-31",
+      "source": "https://apps.gov.bc.ca/pub/bcgnws/names/47415.html",
+      "sourceLabel": "BC Geographical Names · 47415",
+      "location": "The postal move took effect on April 3, 1950. The map name changed a month earlier."
+    },
+    {
+      "id": "donald-station",
+      "region": "Other BC offices",
+      "names": [
+        {
+          "name": "Donald Station",
+          "from": "1930-06-15"
+        }
+      ],
+      "closed": "1981-04-15",
+      "source": "https://apps.gov.bc.ca/pub/bcgnws/names/52185.html",
+      "sourceLabel": "BC Geographical Names · 52185",
+      "location": "The community was called Donald. The post office used Donald Station."
+    },
+    {
+      "id": "bramham-island",
+      "region": "Other BC offices",
+      "names": [
+        {
+          "name": "Bramham Island",
+          "from": "1917-09-01"
+        }
+      ],
+      "closed": "1919-06-01",
+      "source": "https://apps.gov.bc.ca/pub/bcgnws/names/54363.html",
+      "sourceLabel": "BC Geographical Names · 54363",
+      "location": "Lot 1216, northeast quarter"
     }
   ],
-  "count": 15,
-  "archivalReview": "2026-12-02"
+  "count": 20,
+  "archivalReview": "2026-12-02",
+  "geographyReview": "2026-12-06"
 }
