@@ -11,6 +11,7 @@ Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a mont
 Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster.
 Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory.
 Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day.
+[Search the national postal cards](https://coolcode.ca/postmarkplaces/#national) or trace the two Langley Prairie records through a change of name in 1911.
 <!-- /coolcode:guide -->
 
 ## Provincial office histories
@@ -69,3 +70,5 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+The national GET form sends only the manually entered terms and collection settings to LAC. Regression check the Langley query against the two distinct Langley Prairie IDs, 20374 and 4224. No national bulk copy is implied.
