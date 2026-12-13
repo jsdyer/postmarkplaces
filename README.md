@@ -12,7 +12,14 @@ Search Canada’s 1 July 1874 directory by office, district or postmaster in sev
 Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory.
 Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day.
 Search the national postal cards or trace the two Langley Prairie records through a change of name in 1911.
+In BC names through time, step from May 15 to May 16, 1911. The stamp Langley Prairie moved to a different office. Try Mazama next to compare its March 1950 map decision with its April postal change.
 <!-- /coolcode:guide -->
+
+## [BC names through time](https://coolcode.ca/postmarkplaces/#names)
+
+Select two of 14 reviewed BC histories and a date. A day-level comparison keeps the first date of each name, any documented closing date and the dated geographical name decision separate. The last known postal name is carried forward when the excerpt gives no closure. Decisions may reflect a rescission or formal status change. A regional match identifies the surrounding place only. The linked Township of Langley historic communities map and federal New Westminster and Mission sheets provide context. The 2009 New Westminster sheet does not reconstruct the former office site.
+
+The fixed index in web/data/bc-places.json cites BC Geographical Names, © Province of British Columbia. Each entry links to the corresponding provincial record and BC Place Names Explorer. No original narratives or map images are copied. Review PAIRS in scripts/place_records.py against office histories, confirm record ID, feature type and area, run python3 scripts/place_records.py, inspect the diff and follow the build steps below when the edition changes. The existing postal refresh is independent. Neither names nor dates are sent to the province by the comparison. Opening an external link visits its publisher.
 
 ## Provincial office histories
 

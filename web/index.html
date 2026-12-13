@@ -10,6 +10,7 @@
     <div class="kicker">Canadian postal history</div>
     <h1>{{TITLE}}</h1>
     <p class="intro">{{DESCRIPTION}}</p>
+    <nav class="post-tabs"><a href="#finder">Match a postmark</a> <a href="#names">BC names through time</a></nav>
   </div>
   <div class="book">
     <h2>Search the 1874 directory</h2>
@@ -23,6 +24,20 @@
 </div>
 <noscript><a href="./records/">Read the dated office records without using the filters</a>.</noscript>
 <p id="error" role="alert"></p>
+<section class="finder" id="names" hidden>
+  <div class="finder-head"><h2>BC names through time</h2><a href="#finder">Back to the finder</a></div>
+  <p>When a name moved, which office stamped the envelope? Compare two postal histories with the names recorded on BC maps. Slide through time or inspect the day a change took effect.</p>
+  <div class="name-actions"><button id="nm-shift">Langley Prairie changes hands</button><button id="nm-move">Mazama and Donald Station</button><button id="nm-swap">Swap offices</button></div>
+  <div class="name-date"><label>On this date<input id="nm-date" type="date" min="1700-01-01" max="1981-12-31"></label>
+   <label>Move through the years<input id="nm-year" type="range" min="1700" max="1981"></label></div>
+  <div class="name-actions"><button id="nm-prev">Previous change</button><button id="nm-next">Next change</button><a id="nm-share">Link to this comparison</a></div>
+  <p id="nm-summary" role="status"></p>
+  <div class="name-columns"><div><label>First history<select id="nm-a"></select></label><article id="nm-left"></article></div>
+  <div><label>Second history<select id="nm-b"></select></label><article id="nm-right"></article></div></div>
+  <p class="minor" id="nm-note"></p>
+  <p>Map decisions can record a change in status long after an office opened. The map sheets locate the surrounding area. They do not establish a building’s position or the day a postal name changed.</p>
+  <p><a href="https://www.tol.ca/en/the-township/resources/plans-reports-strategies/Strategies-Policies/Township-of-Langley-Heritage-Strategy.pdf#page=9">Langley historic communities map · page 9</a> · <a href="/bcplacenames/">Explore other BC names</a></p>
+</section>
 <section class="finder" id="finder">
   <div class="finder-head"><h2>Match an old postmark</h2><a href="./records/">Browse postal histories</a> <a href="#national">Search all Canada at LAC</a></div>
   <p>Try the name and date on an envelope. Leave the date blank to see every recorded name for a matching office.</p>

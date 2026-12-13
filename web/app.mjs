@@ -20,6 +20,7 @@ load(data => {
     const date = params.get('date') || '';
     $('date').value = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : '';
   }
+  import('./name-compare.mjs').then(m=>m.connect(data.offices));
   const pageSize = 12;
   let limit = pageSize;
   function render(append = false) {

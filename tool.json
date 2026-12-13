@@ -1,7 +1,7 @@
 {
   "id": "postmarkplaces",
   "title": "Postmark Places",
-  "description": "Search Canada’s 1874 post-office directory by place or postmaster, and compare dated local histories to an old postmark.",
+  "description": "Search the 1874 postal directory, match an old postmark or trace a BC postal name alongside a geographical naming decision.",
   "category": "places",
   "tags": [
     "Langley",
@@ -20,7 +20,9 @@
     "British Columbia",
     "postmarks",
     "Osprey Lake",
-    "Bede"
+    "Bede",
+    "BC Geographical Names",
+    "historic communities"
   ],
   "icon": "map",
   "url": "/postmarkplaces/",

@@ -1,0 +1,131 @@
+{
+  "checked": "2026-12-13",
+  "places": {
+    "station-innes": {
+      "record": 8339,
+      "name": "Murrayville",
+      "feature": "Community",
+      "decision": "1977-12-31",
+      "status": "adopted",
+      "sheet": "92G/2",
+      "map": "9.583111"
+    },
+    "station-prairie": {
+      "record": 8845,
+      "name": "Langley",
+      "feature": "City",
+      "decision": "1955-07-07",
+      "status": "adopted",
+      "sheet": "92G/2",
+      "map": "9.583111"
+    },
+    "station-fort": {
+      "record": 3589,
+      "name": "Fort Langley",
+      "feature": "Community",
+      "decision": "1982-12-31",
+      "status": "adopted",
+      "sheet": "92G/2",
+      "map": "9.583111"
+    },
+    "aldergrove": {
+      "record": 724,
+      "name": "Aldergrove",
+      "feature": "Community",
+      "decision": "1982-12-15",
+      "status": "adopted",
+      "sheet": "92G/1",
+      "map": "9.583109"
+    },
+    "brookswood": {
+      "record": 1141,
+      "name": "Brookswood",
+      "feature": "Community",
+      "decision": "1951-05-03",
+      "status": "adopted",
+      "sheet": "92G/2",
+      "map": "9.583111"
+    },
+    "fern-ridge": {
+      "record": 11945,
+      "name": "Fern Ridge",
+      "feature": "Community",
+      "decision": "1952-07-03",
+      "status": "adopted",
+      "sheet": "92G/2",
+      "map": "9.583111"
+    },
+    "glen-valley": {
+      "record": 26325,
+      "name": "Glen Valley",
+      "feature": "Community",
+      "decision": "1989-11-10",
+      "status": "adopted",
+      "sheet": "92G/1",
+      "map": "9.583109"
+    },
+    "milner": {
+      "record": 24210,
+      "name": "Milner",
+      "feature": "Community",
+      "decision": "1983-02-15",
+      "status": "adopted",
+      "sheet": "92G/2",
+      "map": "9.583111"
+    },
+    "walnut-grove": {
+      "record": 15931,
+      "name": "Walnut Grove",
+      "feature": "Community",
+      "decision": "1977-12-31",
+      "status": "adopted",
+      "sheet": "92G/2",
+      "map": "9.583111"
+    },
+    "bon-accord": {
+      "record": 53400,
+      "name": "Bon Accord",
+      "feature": "Former Post Office",
+      "decision": null,
+      "status": "recorded",
+      "sheet": "92G/2",
+      "map": "9.583111"
+    },
+    "mineola": {
+      "record": 57600,
+      "name": "Mineola",
+      "feature": "Former Post Office",
+      "decision": null,
+      "status": "recorded",
+      "sheet": "82E/12",
+      "map": null
+    },
+    "osprey-lake": {
+      "record": 47415,
+      "name": "Mazama",
+      "feature": "Former Post Office",
+      "decision": "1950-03-02",
+      "status": "rescinded",
+      "sheet": "92H/9",
+      "map": null
+    },
+    "donald-station": {
+      "record": 52185,
+      "name": "Donald Station",
+      "feature": "Former Post Office",
+      "decision": "1995-05-26",
+      "status": "rescinded",
+      "sheet": "82N/6",
+      "map": null
+    },
+    "bramham-island": {
+      "record": 54363,
+      "name": "Bramham Island",
+      "feature": "Former Post Office",
+      "decision": null,
+      "status": "recorded",
+      "sheet": "92M/4",
+      "map": null
+    }
+  }
+}

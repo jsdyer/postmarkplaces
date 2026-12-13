@@ -145,6 +145,21 @@ def main():
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 check_counter(page, base)
                 assert not errors, errors
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/#names")
+                page.locator('#nm-shift').click()
+                assert 'Before first record' in page.locator('#nm-summary').inner_text()
+                page.locator('#nm-next').click()
+                assert 'Murrayville' in page.locator('#nm-summary').inner_text()
+                page.locator('#nm-move').click()
+                assert 'Mazama' in page.locator('#nm-left .stamp').text_content()
+                page.locator('#nm-next').click()
+                page.reload()
+                assert 'Osprey Lake' in page.locator('#nm-left .stamp').text_content()
+                page.set_viewport_size({"width":320,"height":720})
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.locator('#names a[href="#finder"]').click()
+                page.locator('#finder').wait_for(state='visible')
+                assert not errors,errors
                 browser.close()
             print("Browser checks passed: project subpath, filters, records and mobile layout")
         finally:
