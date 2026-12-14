@@ -50,6 +50,24 @@ def main():
                 page.wait_for_function("document.querySelector('#metadata').textContent.includes('Local heritage PDFs checked')")
                 page.set_viewport_size({"width": 320, "height": 800})
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.locator('#month-example').click()
+                assert page.locator('#cards article').count() == 2
+                assert 'changed offices on May 16, 1911' in page.locator('#span-note').inner_text()
+                assert page.locator('#cards .in-span').count() == 2
+                assert page.locator('#day').get_attribute('min') == '1911-05-01'
+                assert page.locator('#day').get_attribute('max') == '1911-05-31'
+                page.locator('#day').fill('1911-05-17')
+                page.locator('#narrow button').click()
+                assert page.locator('#cards article').count() == 1
+                assert 'Murrayville' not in page.locator('#cards').inner_text()
+                assert page.locator('#narrow').is_hidden()
+                page.locator('#widen').click()
+                assert page.locator('#cards article').count() == 2
+                page.locator('#date').fill('1911-02-29')
+                assert 'between 1700 and 1981' in page.locator('#summary').inner_text()
+                page.locator('#date').fill('1911')
+                assert page.locator('#cards article').count() == 2
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 page.locator('#book-query').fill('Luther Sterns')
                 page.locator('#book-query').press('Enter')
                 page.wait_for_function("document.querySelector('#office-query')?.value === 'Luther Sterns'")
@@ -64,6 +82,7 @@ def main():
                 assert 'John Macdougall' in page.locator('#office-rows').inner_text()
                 page.go_back()
                 page.set_viewport_size({"width": 1280, "height": 1000})
+                page.locator('#examples summary').click()
                 page.locator('#earlier').click()
                 page.locator('#any-date').click()
                 assert page.locator('#cards article').count() == 2

@@ -5,7 +5,7 @@
 Look up the name and date on an envelope. Trace documented office names, see when a name changed hands, or browse all histories from the Township of Langley, other BC locations, Manitoba, Dartmouth, New Brunswick, Cape Breton and Yukon Territory.
 
 <!-- coolcode:guide -->
-Search the 1874 book by place or surname from the front page. For a dated envelope, choose a recorded office name and a date. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory.
+Search the 1874 book by place or surname from the front page. For a partial stamp try Langley Prairie in May 1911. Compare the two date ranges, then check May 17 to see the later office alone. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory.
 Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards.
 Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches.
 Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster.
@@ -14,6 +14,10 @@ Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth 
 Search the national postal cards or trace the two Langley Prairie records through a change of name in 1911.
 In BC names through time, step from May 15 to May 16, 1911. The stamp Langley Prairie moved to a different office. Try Mazama next to compare its March 1950 map decision with its April postal change.
 <!-- /coolcode:guide -->
+
+## [Partial dates in the finder](https://coolcode.ca/postmarkplaces/?name=Langley+Prairie&date=1911-05#finder)
+
+Enter a year, a month (May 1911 or 1911-05), or an exact date (1911-05-17). A matching office needs at least one day of overlap with the requested name. The cards show the overlap, with a day check when narrowing could remove a possibility. An exact change takes effect on that day. Month-only and year-only source changes keep both neighbouring names possible throughout their uncertain interval. Missing opening dates and undocumented closures leave the bounds uncertain. A match alone cannot identify who handled the item.
 
 ## [BC names through time](https://coolcode.ca/postmarkplaces/#names)
 

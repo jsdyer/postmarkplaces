@@ -108,3 +108,16 @@ ul.history{list-style:none;padding:0;margin:.7rem 0}
 #nm-summary{font-weight:650;margin:1rem 0}
 #nm-note{margin-top:1.25rem}
 @media(max-width:740px){.name-columns{grid-template-columns:minmax(0,1fr)}}
+#date-tip{font-weight:400}
+#examples{margin-top:1rem}
+#examples summary{color:var(--ink);font-weight:650;cursor:pointer}
+#span-note{margin:.25rem 0 .8rem}
+#narrow{display:flex;flex-wrap:wrap;align-items:end;gap:.6rem;background:#e5eff6;padding:.85rem;margin-bottom:1rem}
+#narrow label{display:grid;min-width:0;font-weight:650;gap:.25rem}
+#narrow input,#narrow button,#widen{font:inherit;border:1px solid #66768c;border-radius:3px;min-height:44px;padding:.5rem .65rem;max-width:100%}
+#narrow input{min-width:0;background:white;color:var(--ink)}
+#narrow button,#widen{background:var(--ink);color:white}
+#widen{margin-bottom:.8rem}
+.cover-dates{font-weight:700;margin:.3rem 0;color:var(--ink)}
+.history li.in-span{background:#fff0bd;border-left:4px solid var(--accent);padding:.5rem}
+.in-span .minitag{display:block;font-size:.8rem}

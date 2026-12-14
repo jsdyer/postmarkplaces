@@ -40,19 +40,25 @@
 </section>
 <section class="finder" id="finder">
   <div class="finder-head"><h2>Match an old postmark</h2><a href="./records/">Browse postal histories</a> <a href="#national">Search all Canada at LAC</a></div>
-  <p>Try the name and date on an envelope. Leave the date blank to see every recorded name for a matching office.</p>
+  <p>Enter as much of the date as you can read. Leave it blank to see every recorded name for a matching office.</p>
   <div class="meta" id="metadata"></div>
   <div class="desk">
     <div class="inputs">
       <div class="controls">
         <label>Post-office name<input id="search" type="search" value="Langley Prairie" list="office-names"></label>
         <datalist id="office-names"></datalist>
-        <label>Date on the envelope<input type="date" id="date" value="1911-05-16" min="1700-01-01" max="1981-12-31"></label>
+        <label>Date on the envelope<input type="text" id="date" value="May 1911" aria-describedby="date-tip" autocomplete="off">
+          <small id="date-tip">Try 1911, May 1911 or 1911-05-17.</small>
+        </label>
         <label>Area<select id="region"></select></label>
       </div>
       <div class="presets">
         <button id="all">Show all histories</button><button id="any-date">Clear date</button>
-        <p>Two offices used the Langley Prairie name. Switch years to see which one fits.</p>
+        <button id="month-example">Langley Prairie · May 1911</button>
+      </div>
+      <details id="examples">
+        <summary>More examples and sources</summary>
+        <div class="presets">
         <button id="earlier">Langley Prairie · 1910</button>
         <button id="later">Langley Prairie · 1912</button>
         <button id="dart">Dartmouth · 1894</button>
@@ -60,11 +66,18 @@
         <button id="prairie">Ruth or Bede? · 1925</button>
         <button id="osprey">Osprey Lake · 1950</button>
         <a href="./records/names/langley-prairie/">Read about the 1911 name change</a>
-      </div>
+        </div>
+      </details>
     </div>
     <div class="matches">
       <p id="selected-office" hidden></p>
       <p role="status" id="summary" tabindex="-1"></p>
+      <p id="span-note" hidden></p>
+      <form id="narrow" hidden>
+        <label>Can you read the day?<input id="day" type="date" required></label>
+        <button>Check this day</button>
+      </form>
+      <button id="widen" hidden></button>
       <a id="try-book" hidden>Try this name in the 1874 directory</a>
       <div id="cards" class="results"></div>
       <button id="more" hidden>Show more offices</button>

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {historyLines,matches} from '../web/model.mjs';
+import {historyLines,matches,dateSpan,formatSpan,narrowingDay,transferAt} from '../web/model.mjs';
 const {offices}=JSON.parse(readFileSync(new URL('../web/data/edition.json',import.meta.url)));
 const lookup=(name,date)=>matches(offices,name,date,'All areas');
 test('Langley Prairie transfers from one office to another on the rename day',()=>{
@@ -45,4 +45,37 @@ test('Osprey Lake uses the postal move rather than the earlier map decision',()=
   assert.equal(lookup('Mazama','1950-04-03').length,0);
   assert.equal(lookup('Osprey Lake','1950-04-03')[0].state.uncertain,false);
   assert.equal(lookup('Donald Station','1981-04-15').length,0);
+});
+
+test('a partial stamp crosses the Langley Prairie hand-off',()=>{
+  const rows = lookup('Langley Prairie','May 1911');
+  assert.deepEqual(rows.map(r => r.office.id),['station-innes','station-prairie']);
+  assert.deepEqual(rows.map(r => formatSpan(r.state.periods[0])),['May 1–15, 1911','May 16–31, 1911']);
+  const day = narrowingDay(rows,dateSpan('1911-05'));
+  assert.equal(day,'1911-05-16');
+  assert.equal(transferAt(rows,day),'Langley Prairie');
+  assert.equal(lookup('Langley Prairie','1911').length,2);
+  assert.equal(lookup('Langley Prairie','May 17, 1911')[0].office.id,'station-prairie');
+  assert.equal(lookup('Langley Prairie','1911-05-17').length,1);
+  assert.equal(narrowingDay(lookup('Langley Prairie','1911-06'),dateSpan('1911-06')),undefined);
+});
+
+test('a year-only change cannot be resolved with a day check',()=>{
+  const rows = lookup('Bede','1925').filter(r=>r.office.id==='mb-bede');
+  assert.equal(rows[0].state.uncertain,true);
+  assert.equal(narrowingDay(rows,dateSpan('1925')),undefined);
+  assert.equal(lookup('Cow Bay','1874')[0].state.uncertain,true);
+  assert.equal(lookup('Otter','1917-10')[0].state.periods[0].last,'1917-10-30');
+  assert.equal(lookup('oneills','1932-12')[0].state.uncertain,true);
+});
+
+test('valid calendar dates, leap days and closed boundaries',()=>{
+  assert.deepEqual(dateSpan('FEB 1904'),{first:'1904-02-01',last:'1904-02-29'});
+  assert.deepEqual(dateSpan('1900-02'),{first:'1900-02-01',last:'1900-02-28'});
+  for (const invalid of ['1900-02-29','1911-13','1911-00','1911-09-31','Fake 1911','191']) {
+    assert.equal(dateSpan(invalid),null);
+    assert.equal(lookup('',invalid).length,0);
+  }
+  assert.equal(lookup('Osprey Lake','1950-03').length,0);
+  assert.equal(lookup('Mazama','1950-05').length,0);
 });
