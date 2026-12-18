@@ -10,6 +10,13 @@ export function link(text, href) {
   el.href = href;
   return el;
 }
+// A search can cross from the regional finder to the national index
+// without placing a surname in the HTTP request.
+export function nationalLink(mode, query) {
+  const params = new URLSearchParams({mode});
+  if (query.trim()) params.set('q', query.trim());
+  return './archive/#' + params;
+}
 export function options(id, values, selected) {
   const select = $(id);
   select.replaceChildren(...values.map(value => new Option(value, value)));

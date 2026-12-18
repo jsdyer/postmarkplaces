@@ -1,0 +1,135 @@
+.office-file {
+  --of-ink: #152f48;
+  --of-red: #a53424;
+  --of-green: #17675f;
+  --of-rule: #d1c8b6;
+  --of-pad: clamp(.85rem, 2.4vw, 1.65rem);
+  color: var(--of-ink);
+  background: #fffaf0;
+  border: 1px solid #b3aa9a;
+  box-shadow: 0 4px 0 #152f4815;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  scroll-margin-top: 1rem;
+}
+.office-file::before {
+  content: "";
+  display: block;
+  height: .35rem;
+  background: repeating-linear-gradient(120deg, var(--of-ink) 0 16px, transparent 16px 26px,
+    var(--of-red) 26px 42px, transparent 42px 52px);
+}
+.office-file :is(.of-heading, .of-notes, .of-history, .of-people, .of-end) {
+  padding: 1.1rem var(--of-pad);
+}
+.office-file :is(.of-notes, .of-history, .of-people, .of-end) { border-top: 1px solid var(--of-rule); }
+.office-file :is(.of-heading, .of-end, .of-tools, .of-lookup form) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem 1rem;
+  justify-content: space-between;
+}
+.office-file h2 {
+  color: var(--of-ink);
+  margin: .22rem 0 .3rem;
+  font: 500 clamp(1.8rem, 4.2vw, 3.2rem)/1.1 Georgia, serif;
+  letter-spacing: -.035em;
+}
+.office-file h3 {
+  margin: 0 0 .45rem;
+  font: 600 1.22rem/1.25 Georgia, serif;
+  color: var(--of-ink);
+}
+.office-file p { max-width: 84ch; margin: .22rem 0; }
+.office-file .of-muted { color: #455965; }
+.office-file p.of-muted { font-size: .9rem; margin-top: .5rem; }
+.office-file .of-label {
+  font: 600 .74rem/1.3 ui-monospace, Consolas, monospace;
+  letter-spacing: .04em;
+  color: #52646e;
+  text-transform: uppercase;
+}
+.office-file .of-heading .of-label, .office-file .of-flag { color: var(--of-red); font-weight: 700; }
+.office-file :is(.of-heading, .of-tools) { font-size: .94rem; }
+.office-file .of-tools { justify-content: start; }
+.office-file :is(.of-tools a, .of-return, .of-lookup button) {
+  display: inline-block;
+  font: 650 .91rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+  border-radius: 4px;
+  padding: .67rem .8rem;
+  background: var(--of-ink);
+  border: 1px solid var(--of-ink);
+  color: white;
+  text-decoration: none;
+  min-height: 2.7rem;
+}
+.office-file .of-return { background: transparent; color: var(--of-ink); }
+.office-file :is(.of-tools a, .of-return, .of-lookup button):hover { color: white; background: var(--of-green); }
+.office-file :is(button, a, summary, input, li):focus-visible { outline: 3px solid var(--of-red); outline-offset: 3px; }
+.office-file :is(.of-search, summary) {
+  padding: .5rem 0;
+  font: 650 .9rem/1.3 system-ui, sans-serif;
+  color: var(--of-green);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: .21em;
+  text-align: left;
+}
+.office-file :is(.of-search, summary):hover { color: var(--of-red); }
+.office-file :is(.of-history, .of-relation, .of-pair, .of-entries > li) {
+  display: grid;
+  align-items: start;
+  gap: .42rem 1rem;
+}
+.office-file .of-history { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.2rem 2rem; }
+.office-file .of-pair { grid-template-columns: 1fr 1fr; }
+.office-file .of-relation { grid-template-columns: 1.3fr 1fr auto; }
+.office-file :is(.of-pair, .of-relation) { padding: .5rem 0; }
+.office-file :is(.of-pair, .of-relation) + :is(.of-pair, .of-relation) { border-top: 1px dashed var(--of-rule); }
+.office-file :is(.of-field .of-label, .of-entries strong) { display: block; margin-bottom: .16rem; }
+.office-file .of-notes { background: #f7f0e0; }
+.office-file .of-notes ul { margin: .3rem 0 0; padding-left: 1.3rem; }
+.office-file .of-notes li { margin: .22rem 0; white-space: pre-line; }
+.office-file .of-notes li::marker { color: var(--of-red); }
+.office-file .of-entries { list-style: none; padding: 0; margin: .75rem 0; }
+.office-file .of-entries > li {
+  grid-template-columns: minmax(0, 2.1fr) 1.15fr 1.15fr 1.6fr 7rem;
+  padding: .66rem .7rem;
+  border-top: 1px solid var(--of-rule);
+  font-size: .94rem;
+}
+.office-file .of-entries > li:nth-child(odd) { background: #f5f0e6; }
+.office-file .of-entries > li[aria-current] {
+  background: #fcead9;
+  border-left: 4px solid var(--of-red);
+}
+.office-file .of-lookup[open] { grid-column: 1 / -1; }
+.office-file .of-lookup form { justify-content: start; align-items: end; padding-bottom: .35rem; }
+.office-file .of-lookup label { max-width: 100%; flex: 0 1 25rem; font-size: .87rem; }
+.office-file .of-lookup input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: .25rem;
+  padding: .5rem;
+  font: 1rem/1.35 system-ui, sans-serif;
+  border: 1px solid #52646e;
+  background: #fffefa;
+  color: var(--of-ink);
+  border-radius: 3px;
+}
+.office-file .of-end { font-size: .88rem; }
+@media (max-width: 860px) {
+  .office-file .of-entries > li { grid-template-columns: 1fr 1fr 1fr; }
+  .office-file .of-entries > li > :first-child, .office-file .of-lookup { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .office-file .of-relation, .office-file .of-entries > li { grid-template-columns: 1fr 1fr; }
+  .office-file .of-relation .of-search, .office-file .of-entries > li > :nth-child(4) { grid-column: 1 / -1; }
+  .office-file .of-relation .of-search { justify-self: start; }
+}

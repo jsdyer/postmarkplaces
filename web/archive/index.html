@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#152f48">
+<title>Canadian post offices and postmasters · Postmark Places</title>
+<meta name="description" content="Search 29,404 historical Canadian post office records by name, district or year. Trace postmaster entries, name changes, mail routes and recorded closures in Library and Archives Canada’s RG3-D-3 collection.">
+<link rel="canonical" href="https://coolcode.ca/postmarkplaces/archive/">
+<link rel="icon" type="image/svg+xml" href="../stamp.svg">
+<link rel="stylesheet" href="./archive.css">
+<link rel="stylesheet" href="./map.css">
+<link rel="stylesheet" href="./record.css">
+<script type="module" src="./archive.mjs"></script>
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body data-tool-id="postmarkplaces">
+<a class="skip" href="#desk">Skip to search</a>
+<header><div class="wrap"><a href="../">← Postmark Places</a><a href="../postal-directory-1874/">1874 directory</a><a href="https://coolcode.ca/">CoolCode.ca ↗</a></div></header>
+<main class="wrap">
+<section class="mast">
+<div><p class="rubric">Canada <span> / </span> Postal history <span> / </span> RG3-D-3</p>
+<h1>Post offices &amp; postmasters</h1>
+<p class="lead">Trace a family name, follow a mail route or see when a town changed its postmark.</p></div>
+<div class="seal" aria-hidden="true"><svg viewBox="0 0 194 112">
+<g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="127" cy="56" r="52"/><circle cx="127" cy="56" r="47"/><circle cx="127" cy="56" r="33"/>
+<path d="M8 32 Q25 22 44 32 T81 32 M5 43 Q25 33 44 43 T77 43 M2 54 Q25 44 44 54 T75 54 M5 65 Q25 55 44 65 T76 65 M8 76 Q25 66 44 76 T80 76 M95 45H159 M95 67H159"/></g>
+<g text-anchor="middle" fill="currentColor" font-family="monospace" font-weight="bold"><text x="127" y="20" font-size="10">CANADA</text><text x="127" y="61" font-size="16">DÉC 18</text><text x="127" y="41" font-size="13">2026</text><text x="127" y="80" font-size="11">★</text><text x="127" y="99" font-size="10">INDEX</text></g></svg></div>
+</section>
+<div class="strip"><strong>29,404 office records</strong><span>170,111 personnel entries</span><a href="#sources" id="about">LAC extract · Dec 18, 2026</a></div>
+<noscript><p>The searchable index runs in your browser. You can also <a href="../records/">browse the regional histories</a> or <a href="https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html">visit Library and Archives Canada</a>.</p></noscript>
+<section id="desk" aria-label="Search the collection" hidden>
+<nav id="modes" aria-label="Search sections">
+<a data-mode="offices" href="#mode=offices">Post offices</a>
+<a data-mode="people" href="#mode=people">Postmasters</a>
+<a data-mode="time" href="#mode=time">Time machine</a>
+<a data-mode="map" href="#mode=map">Openings map</a>
+<a data-mode="routes" href="#mode=routes">Routes &amp; notes</a>
+</nav>
+<div class="panel">
+<form id="filters" autocomplete="off">
+<div class="filters" id="inputs">
+<label class="wide"><span id="keyword">Office, district or record number</span><input id="q" type="search" maxlength="120" placeholder="Try Langley Prairie"></label>
+<label>Province or territory<select id="province"><option value="">All regions</option></select></label>
+<label data-show="offices">Office history<select id="category">
+<option value="">All records</option><option value="title">Exact office title</option><option value="closed">Recorded closures</option><option value="renamed">Former or subsequent names</option><option value="multiple">Multiple periods</option><option value="same">Same name in region</option><option value="undated">No usable opening year</option>
+</select></label>
+<label data-show="people">Recorded cause<select id="cause"><option value="">All entries</option></select></label>
+<label data-show="people">Date field<select id="when"><option value="appointment">Appointment</option><option value="vacancy">Vacancy</option></select></label>
+<label data-show="people">Year<input type="number" id="eventYear" placeholder="Any" step="1"></label>
+<label data-show="routes">Type of note<select id="note"><option value="route">Mail &amp; distribution</option><option value="location">Land descriptions</option><option value="premises">Premises</option></select></label>
+</div>
+<div data-show="time" id="clock">
+<div class="years"><button type="button" id="earlier" aria-label="Previous year">−</button>
+<input type="number" id="chosenYear" aria-label="Historical year" required>
+<button type="button" id="later" aria-label="Next year">+</button></div>
+<input type="range" id="slider" aria-label="Slide through the years">
+<label><input type="checkbox" id="uncertain"> Include possible matches</label>
+</div>
+<div id="map" data-show="map"></div>
+<div class="tools"><button id="apply" type="submit">Search</button><button id="clear" type="button">Reset</button>
+<button type="button" id="share">Copy link</button><span id="share-status" role="status"></span></div>
+<input id="url" type="text" hidden readonly aria-label="Select and copy this link">
+</form>
+<p id="hint"></p><p id="breakdown" hidden></p>
+<div id="examples"></div>
+</div>
+</section>
+<p role="status" id="loading">Opening the national index…</p>
+<div id="error" role="alert" hidden><p id="problem"></p><button id="retry">Try again</button></div>
+<section id="record" aria-label="Selected office" tabindex="-1" hidden class="office-file"></section>
+<section id="matches" aria-labelledby="resultCount" hidden>
+<div class="result-head"><div><h2 id="resultCount" aria-live="polite" tabindex="-1"></h2><p id="summary"></p></div>
+<label id="sort-label">Order by<select id="sort"></select></label></div>
+<div id="results"></div>
+<nav id="pages" aria-label="Result pages"></nav>
+</section>
+<details id="sources">
+<summary>About the records, dates &amp; privacy</summary>
+<h2>What does a match tell me?</h2>
+<p>Each office has its own Library and Archives Canada (LAC) ID. The same name occurs more than once in 1,292 groups within a province or territory. A former or subsequent office name is a lead. Check the dates and district before treating two records as a single place.</p>
+<p>The cards mainly cover 1851–1981. Some entries fall outside that period. A missing closure gives no evidence of present operation. The time machine considers the recorded periods of an office, regardless of the name used at the time. A reopening counts as another opening on the map. Across 29,668 dated openings, two cards for one community may describe the same historical event. Counts measure archive entries.</p>
+<p>There are 31,176 opening and closing periods. Of the 29,404 offices, 1,815 have no period row. The map counts only openings with a usable year. Year and month dates keep their precision. “Prior to” and seasonal descriptions remain notes. Conflicting ranges and malformed values, including a vacancy in 9172, are flagged for checking against LAC. Newfoundland’s source code error was resolved from the province name on all 826 records.</p>
+<h2>Names and entries</h2>
+<p>The personnel sheet has 170,658 rows. Removing 547 empty placeholders leaves 170,111 entries with IDs. Some describe administrative events. A single person may have several entries and different people can share a name. A label such as “Acting” in the vacancy field does not give an end date.</p>
+<p>Birth and military fields are excluded. The search uses name excerpts without parenthetical annotations. Selected cause labels and a screened subset of route, premises and location notes are shown. Only five exact vacancy labels are shown. Even capitalisation differences are excluded. A recorded reason is not proof of personal conduct or party affiliation. Check the original record for other remarks and spellings. Historical language reflects the source.</p>
+<p>The index loads in your browser. Search text stays in the part of the link after the # and in browser history. A copied link includes your filters. The postmaster directory loads on demand. Opening an external source takes you to its publisher.</p>
+<h2>Source &amp; credit</h2>
+<p><strong>Library and Archives Canada</strong> · <a href="https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html">Post offices and postmasters, 1851 to 1981</a> · Postal history record cards, RG3-D-3. Extract supplied December 18, 2026. The excerpts are copies of information in the linked LAC catalogue records. The filters, groupings, date flags and calculations are by CoolCode. <a href="https://www.canada.ca/en/library-archives/terms-conditions.html">LAC terms and conditions</a>.</p>
+<p><a href="./data/manifest.json">See the table counts and checksums</a> · <a href="https://github.com/jsdyer/postmarkplaces">Source code &amp; import notes</a></p>
+</details>
+<footer>By Jeffrey Dyer <span>·</span> <a href="../records/">Regional histories</a> <span>·</span> <a href="https://coolcode.ca/report/?tool=postmarkplaces">Report a correction</a></footer>
+</main></body></html>

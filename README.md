@@ -2,9 +2,10 @@
 
 [Open the postmark finder](https://coolcode.ca/postmarkplaces/)
 
-Look up the name and date on an envelope. Trace documented office names, see when a name changed hands, or browse all histories from the Township of Langley, other BC locations, Manitoba, Dartmouth, New Brunswick, Cape Breton and Yukon Territory.
+Search the [national index](https://coolcode.ca/postmarkplaces/archive/) or look up the name and date on an envelope. Trace documented office names, see when a name changed hands, or browse all histories from the Township of Langley, other BC locations, Manitoba, Dartmouth, New Brunswick, Cape Breton and Yukon Territory.
 
 <!-- coolcode:guide -->
+Search 29,404 Canadian office records and 170,111 personnel entries from Library and Archives Canada. Compare the two Langley Prairie titles, trace Mulligan across offices, or explore 4,619 recorded openings in the 1910s. Choose the time machine for a single year. A missing close leaves the office’s later status unknown.
 Search the 1874 book by place or surname from the front page. For a partial stamp try Langley Prairie in May 1911. Compare the two date ranges, then check May 17 to see the later office alone. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory.
 Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards.
 Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches.
@@ -15,6 +16,42 @@ Search the national postal cards or trace the two Langley Prairie records throug
 In BC names through time, step from May 15 to May 16, 1911. The stamp Langley Prairie moved to a different office. Try Mazama next to compare its March 1950 map decision with its April postal change.
 Find Mulligan on the six Langley-area postmaster cards. Two cards give different appointment years. Open the originals side by side to check each date.
 <!-- /coolcode:guide -->
+
+## National postal archive
+
+[Search offices](https://coolcode.ca/postmarkplaces/archive/) · [Postmaster entries](https://coolcode.ca/postmarkplaces/archive/#mode=people) · [Time machine](https://coolcode.ca/postmarkplaces/archive/#mode=time&year=1911) · [Map of openings](https://coolcode.ca/postmarkplaces/archive/#mode=map&decade=1910) · [Mail routes](https://coolcode.ca/postmarkplaces/archive/#mode=routes)
+
+**Source and credit** — Library and Archives Canada, [Post offices and postmasters, 1851 to 1981](https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html), Postal history record cards, RG3-D-3. Excerpts are copies of information from the LAC catalogue records linked on each office. This non-commercial index uses the December 18, 2026 delivery. [LAC terms and conditions](https://www.canada.ca/en/library-archives/terms-conditions.html) apply to those excerpts. The source files are separate from CoolCode code and are not redistributed. Groupings, filters, date flags and calculations are by CoolCode. LAC has not endorsed this tool.
+
+Try [the two Langley Prairie records](https://coolcode.ca/postmarkplaces/archive/#mode=offices&q=Langley+Prairie&province=BC&category=title). Switch from exact titles to all records to pick up Murrayville and Langley as well. [Pelly](https://coolcode.ca/postmarkplaces/archive/#office=22893) gives a 1939 name change. The [regional history](https://coolcode.ca/postmarkplaces/records/offices/pelly-fort-selkirk/) uses a different publication that gives 1937. The sources remain separate.
+
+### How to interpret results
+
+- Join the six workbook sheets with internal IsnIdNumber. The repeated public IdNumber, name and province must agree. The CSV independently confirms all 29,404 public IDs, internal references and English and French titles. Its 4,309 retained subsequent-name associations supplement the 5,780 retained former-name entries. Relations describe labels on a card. They do not prove two records refer to the same building.
+- The year view finds offices with a dated opening or closure that year or a bounded period spanning it. Turn on **Include possible matches** to add earlier openings without a recorded closing date. No period is inferred between different rows. Names are searched across the entire record. A match does not identify which name was in use on a particular date.
+- The 31,176 periods include 12,302 missing closes. There are 1,815 offices without period rows and 2,868 with multiple rows. Valid endpoints count independently. Both endpoints of 74 demonstrably reversed periods are held out. The map counts 29,668 recorded openings including reopenings, not unique sites. It excludes ambiguous dates such as “Prior to 1868” or “Spring of 1755”. Halifax record 28012 gives 1755-03. The office file preserves the month. Data coverage varies between regions.
+- The archive groups places in modern Nunavut under Northwest Territories. All 826 Newfoundland code cells with errors use the intact province label for grouping. The generalized modern [Natural Earth Admin 1 outlines](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-1-states-provinces/) are public domain. The source has no office coordinates. No town centroids, street addresses or historical boundaries are inferred.
+- The personnel worksheet contains 170,658 rows. Omit the 547 empty join placeholders. The remaining 170,111 entries have distinct PostMasterId values, but can include several tenures of one person, copied appointments, or administrative events. **Trace name** lets you edit the search, including compound surnames. A shared name alone does not identify a relative.
+- Only the five exact vacancy texts listed in the [manifest](web/archive/data/manifest.json) are displayed. “Dismissal, political partisanship” appears verbatim 1,146 times at 932 offices. The count excludes case variants, resignations and other phrasing. The label reflects a record and cannot establish misconduct or party membership. The year selector can refer to either appointment or vacancy. Acting and Temporary are notes. Names and dates can be missing.
+- Source month and year precision are retained. Calendar fields must be valid ISO years, months or dates in the reviewed range 1750–2019. Selected annotations remain literal. Ambiguous dates, corrupt fields, Excel serial 60 and 295 reversed personnel intervals are flagged for checking. There is no automated year correction.
+- Birth and military columns are omitted, including from search. The importer screens misplaced personal information in dates, names, aliases and free text. It keeps name excerpts without bracketed annotations, withholds uncertain labels and distinguishes administrative entries. Of 71,388 remark rows, the public index carries 3,749 mail and distribution notes (including all 3,692 labelled “Mail route - ”), 1,061 selected land descriptions and 883 premises notes. Check LAC for the full entry.
+- Searches run locally. The URL fragment can appear in browser history and copied links. No family name or query is sent to LAC by the local index. Opening the original record visits LAC. The separate national catalogue form on the parent page sends terms to LAC only on submission. The site’s standard anonymous tool counter is unchanged.
+
+### Rebuilding the national edition
+
+This is a fixed snapshot. The monthly regional source checks and the six Langley transcriptions are independent. To reproduce the derivative with the reviewed pair kept outside the checkout, run these commands from the repository root.
+
+```sh
+python3 scripts/import_archive.py /private/delivery.xlsx /private/combined.csv --check
+python3 -m unittest discover -s tests -v
+node --test tests/*.test.mjs
+python3 scripts/build.py
+python3 tests/browser_smoke.py
+```
+
+The importer uses Python’s standard library and checks both delivery digests before reading. Omit `--check` to regenerate the reviewed files in `web/archive/data/`. No source files, login, API credentials or network are required for a normal build. For another edition, audit licence, schema, date styles, misplaced fields and privacy exclusions again before updating the import pins, coverage tests, credits and edition text. A failed validation leaves the reviewed index alone. Inspect the generated diff and manifest, test with Chromium and publish on main through the existing Pages workflow. Confirm the national index, links, example counts and sitemap live, then sync the catalogue guide.
+
+Each JSON array contains one record per line. Offices and personnel are partitioned by public office ID modulo the file count in the manifest. Each office contains ID, title, region, districts, numbers, period pairs, former-name pairs, subsequent-name pairs and personnel count. Each personnel entry contains its ID, office ID, display label, appointment, vacancy and a selected cause. Each note contains office ID, type and text. Opening a card fetches just its personnel partition. The full directory loads only when searching all personnel.
 
 ## [Partial dates in the finder](https://coolcode.ca/postmarkplaces/?name=Langley+Prairie&date=1911-05#finder)
 
@@ -83,21 +120,10 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
 
-The national GET form sends only the manually entered terms and collection settings to LAC. Regression check the Langley query against the two distinct Langley Prairie IDs, 20374 and 4224. No national bulk copy is implied.
+The national GET form sends only the manually entered terms and collection settings to LAC. Regression check the Langley query against the two distinct Langley Prairie IDs, 20374 and 4224. The separate national index uses the fixed 2026 extract described above.
 
 ## [Six linked Langley-area cards](https://coolcode.ca/postmarkplaces/?appointment=Mulligan#appointments)
 
 The reviewed [office table](sources/langley-cards/offices.csv) and [appointment table](sources/langley-cards/appointments.csv) are a fixed transcription of selected fields checked December 17, 2026. The 67 entries are card rows. A repeated entry can describe the same appointment on successive cards. Each card contributes its own office title, district, province and establishment field. Each entry keeps its published spelling, appointment and vacancy fields, including blanks and "Acting". The appointment year filter excludes undated rows when a year is specified. An appointment date cannot establish which name appeared on a postmark. Selecting the results link puts the filters in the URL.
 
 Source and credit — Library and Archives Canada, RG3-D-3, Post Offices and Postmasters. Recheck the table headed “Postmasters names and service information” on each card. [20374](https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&IdNumber=20374), [4224](https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&IdNumber=4224), [28023](https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&IdNumber=28023), [28022](https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&IdNumber=28022), [28024](https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&IdNumber=28024) and [17140](https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&IdNumber=17140). After reviewing changes, update both CSV files, the review date and coverage checks in scripts/lac.py, then rebuild. Monthly local-history checks do not refresh these cards.
-
-### Checking a larger linked extract
-
-The national extract is pending. Keep any delivery outside this repository. Inspect the schema and map original headings to the local names with a JSON file such as `{"offices":{"Office number":"office_id","Office name":"office"},"appointments":{"Office number":"office_id","Full name":"postmaster","Person number":"postmaster_id"}}`. Omit mappings for unchanged headings. For date checks map establishment and closure to established and closed, appointment and vacancy to appointed and vacated. Run the offline check on two UTF-8 CSV files.
-
-```sh
-python3 scripts/lac.py /path/offices.csv /path/appointments.csv --map /path/columns.json
-python3 scripts/lac.py sources/langley-cards/{offices,appointments}.csv
-```
-
-Only counts go to standard output. The loader keeps IDs as strings and retains all columns and rows in two separate tables in memory, including repeated tenures and office periods. It rejects unlinked terms, missing required values, duplicate headers, invalid ISO dates and unambiguously reversed ranges. Partial dates stay partial and non-date annotations survive unchanged. Review source conventions, repeated IDs, date precision, attribution and publication rights before expanding the site. The build reads only the two reviewed files above.

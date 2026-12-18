@@ -40,6 +40,20 @@ h2,.postal-record h2{font:bold clamp(1.65rem,3vw,2.35rem)/1.08 Georgia,serif;let
 .book button{flex:none;white-space:nowrap}
 .book button,.presets #all{color:white;background:var(--ink);font-weight:650}
 .book button:hover,.presets #all:hover{background:#285587}
+.national-index{padding-block:0}
+.national-index p{font-size:.92rem;color:#46576b;margin:.4rem 0 .65rem}
+.national-index .trail{margin-bottom:0}
+.national-index fieldset{display:flex;flex-wrap:wrap;gap:.15rem .9rem;border:0;min-width:0;margin:0;padding:0}
+.national-index legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.national-index fieldset label{display:flex;align-items:center;gap:.4rem;min-height:2.2rem;cursor:pointer}
+.national-index input[type=radio]{flex:none;width:1.12rem;height:1.12rem;min-height:0;padding:0;margin:0;accent-color:var(--ink)}
+.national-index label:has(:checked){color:var(--accent)}
+.national-index button{background:var(--accent);border-color:var(--accent)}
+.directory-strip{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:.6rem 1.8rem;padding:1.05rem clamp(1rem,3vw,2rem);background:#e5eff6;border-left:4px solid var(--ink);margin-bottom:1.6rem}
+.directory-strip h2{font-size:1.55rem;margin:0}
+.directory-strip form,.directory-strip p{margin:0}
+.directory-strip p{margin-top:.25rem;font-size:.95rem}
+#try-more{margin-bottom:1rem}
 .finder{border-top:0;padding-top:0}
 .finder-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem 1rem}
 .finder>p{margin:.3rem 0;max-width:none}
@@ -66,6 +80,8 @@ ul.history{list-style:none;padding:0;margin:.7rem 0}
 @media(max-width:760px){
   .front,.desk{grid-template-columns:minmax(0,1fr);gap:.9rem}
   .book{border:0;border-top:1px solid #aab4c1;padding:.8rem 0 0}
+  .directory-strip{grid-template-columns:minmax(0,1fr);padding:.95rem;border:0;border-left:4px solid var(--ink)}
+  .post-tabs{gap:.3rem .85rem;font-size:.9rem}
   .identity{padding:0}
   .identity::before{width:3.6rem;height:3.6rem;background:url(stamp.svg) center/contain no-repeat}
   .identity .kicker,.identity h1{margin-left:4.2rem}

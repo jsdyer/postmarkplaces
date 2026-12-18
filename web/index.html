@@ -10,19 +10,34 @@
     <div class="kicker">Canadian postal history</div>
     <h1>{{TITLE}}</h1>
     <p class="intro">{{DESCRIPTION}}</p>
-    <nav class="post-tabs"><a href="#finder">Match a postmark</a> <a href="#names">BC names through time</a> <a href="#appointments">Postmasters</a></nav>
+    <nav class="post-tabs" aria-label="Local histories"><a href="#finder">Match a postmark</a> <a href="#names">BC names</a> <a href="#appointments">Langley postmasters</a></nav>
   </div>
-  <div class="book">
-    <h2>Search the 1874 directory</h2>
-    <p>Look up an office, district or postmaster in seven provinces on 1 July 1874.</p>
-    <form id="book-search" hidden>
-      <label for="book-query">Place or surname</label>
-      <div><input id="book-query" type="search" placeholder="Try Dartmouth or Sterns"><button>Search</button></div>
+  <div class="book national-index">
+    <h2>Search the national index</h2>
+    <p><a href="#national">Library and Archives Canada</a> · RG3-D-3<br>Extract dated December 18, 2026</p>
+    <form id="archive-search" role="search" aria-label="National index" hidden>
+      <fieldset>
+        <legend>Search by</legend>
+        <label><input type="radio" name="scope" value="offices" checked>Office or district</label>
+        <label><input type="radio" name="scope" value="people">Postmaster</label>
+      </fieldset>
+      <div><input id="archive-query" type="search" aria-label="Office or district in the national index" autocomplete="off" placeholder="Try Halifax"><button>Search</button></div>
     </form>
-    <a href="./postal-directory-1874/">Browse the directory</a> · <a href="./postal-directory-1874/money-orders/">Price an 1876 money order</a>
+    <a href="./archive/">Browse the index</a> · <a href="./archive/#mode=map">Map openings by decade</a>
+    <p class="trail">Try <a href="./archive/#mode=offices&amp;q=Langley+Prairie&amp;province=BC&amp;category=title">Langley Prairie in BC</a> or <a href="./archive/#mode=map&amp;province=NS&amp;decade=1750">Halifax in the 1750s</a>.</p>
   </div>
 </div>
-<noscript><a href="./records/">Read the dated office records without using the filters</a>.</noscript>
+<div class="book directory-strip">
+  <div>
+    <h2>Search the 1874 directory</h2>
+    <p>Seven provinces on July 1, 1874. <a href="./postal-directory-1874/">Browse</a> · <a href="./postal-directory-1874/money-orders/">1876 money orders</a></p>
+  </div>
+    <form id="book-search" role="search" aria-label="1874 directory" hidden>
+      <label for="book-query">Place or surname</label>
+      <div><input id="book-query" type="search" placeholder="Try Sterns"><button>Search</button></div>
+    </form>
+</div>
+<noscript>Enable JavaScript to search the national index, <a href="./records/">read the dated office records</a> or <a href="#national">search at Library and Archives Canada</a>.</noscript>
 <p id="error" role="alert"></p>
 <section class="finder" id="names" hidden>
   <div class="finder-head"><h2>BC names through time</h2><a href="#finder">Back to the finder</a></div>
@@ -39,8 +54,8 @@
   <p><a href="https://www.tol.ca/en/the-township/resources/plans-reports-strategies/Strategies-Policies/Township-of-Langley-Heritage-Strategy.pdf#page=9">Langley historic communities map · page 9</a> · <a href="/bcplacenames/">Explore other BC names</a></p>
 </section>
 <section class="finder" id="finder">
-  <div class="finder-head"><h2>Match an old postmark</h2><a href="./records/">Browse postal histories</a> <a href="#national">Search all Canada at LAC</a></div>
-  <p>Enter as much of the date as you can read. Leave it blank to see every recorded name for a matching office.</p>
+  <div class="finder-head"><h2>Match an old postmark</h2><a href="./records/">Browse postal histories</a> <a href="./archive/">National index</a></div>
+  <p>This finder uses selected regional histories. Enter as much of the date as you can read, or leave it blank to see all the names for an office.</p>
   <div class="meta" id="metadata"></div>
   <div class="desk">
     <div class="inputs">
@@ -78,7 +93,10 @@
         <button>Check this day</button>
       </form>
       <button id="widen" hidden></button>
-      <a id="try-book" hidden>Try this name in the 1874 directory</a>
+      <div id="try-more" class="name-actions" hidden>
+        <a id="try-archive" href="./archive/">Try this name in the national index</a>
+        <a id="try-book" hidden>Try this name in the 1874 directory</a>
+      </div>
       <div id="cards" class="results"></div>
       <button id="more" hidden>Show more offices</button>
     </div>
@@ -88,9 +106,9 @@
 <p>Compare the opening and closing years of <a href="./records/areas/manitoba/">292 Manitoba offices</a>. Shilson became Ruth in 1908 and Bede in 1925. Both names can fit an envelope from the year of a change.</p>
 <p>In BC, <a href="./records/offices/osprey-lake/">Princeton Crossing became Mazama and then Osprey Lake</a>. The provincial record gives separate dates for the map change and the postal move.</p>
 <p>These selected provincial records were added on December 6, 2026. Manitoba searches use the dictionary’s place heading unless it gives a different postal name in the extracted history. Check the linked page for spelling variants.</p></section>
-<section><h2>Atlantic and Yukon office cards</h2><p>Pelly became Fort Selkirk in Yukon Territory, while Cape Breton’s Cow Bay became Port Morien. O’Neill’s in New Brunswick has an opening month and a closure year.</p><a href="./records/archival-office-cards/">Read the three archival office histories</a></section>
+<section><h2>Atlantic and Yukon office cards</h2><p>Did Pelly become Fort Selkirk in 1937 or 1939? Compare the postal history tables with the national index. Follow Cape Breton’s Cow Bay to Port Morien, or find O’Neill’s in New Brunswick under the spelling O’Neil.</p><a href="./records/archival-office-cards/">Read the three archival office histories</a></section>
 <section id="appointments" class="finder">
-  <div class="finder-head"><h2>Who ran the Langley post office?</h2><a href="#national">Search all Canada</a></div>
+  <div class="finder-head"><h2>Who ran the Langley post office?</h2><a id="national-person" href="./archive/#mode=people">Search postmasters across Canada</a></div>
   <p id="card-credit" class="minitag"></p>
   <p>Try Mulligan. Langley Prairie gives July 30, 1949 and Langley gives July 30, 1948. The same name can appear on several cards. Compare the original entries before deciding how many people or appointments they represent.</p>
   <div id="card-controls" class="controls" hidden>
@@ -103,19 +121,19 @@
   <p><strong id="card-count" role="status"></strong> · <a id="share-cards" href="#appointments">Link to these results</a></p>
   <div id="card-results"></div>
 </section>
-<section id="national"><h2>Search the national postal history cards, 1851–1981</h2>
+<section id="national"><h2>Check the originals at Library and Archives Canada</h2>
 <p>Library and Archives Canada indexes offices and postmasters across the country. Try a former office name as well as the present town. Canada’s <a href="https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html">guide to the cards</a> suggests Fort Norman for Tulita.</p>
 <form action="https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result" method="get">
 <input type="hidden" name="DataSource" value="Archives|PosOffPosMas"><input type="hidden" name="ST" value="STAD"><input type="hidden" name="q_type_1" value="q">
 <label>Office, district or postmaster <input name="q_1" type="search" required value="Langley Prairie"></label>
 <button type="submit">Search at Library and Archives Canada</button></form>
-<p>Submitting sends these words to the archive. The national results open there. The local finder above covers selected histories. If the archive changes its search, use the <a href="https://recherche-collection-search.bac-lac.gc.ca/eng/home/searchadvanced?DataSource=Archives%7CPosOffPosMas">postal collection form</a>.</p>
+<p>This form sends your words to Library and Archives Canada and opens the results there. To keep your search in this browser, use the <a href="./archive/">national index on CoolCode</a>. You can also use the <a href="https://recherche-collection-search.bac-lac.gc.ca/eng/home/searchadvanced?DataSource=Archives%7CPosOffPosMas">LAC postal collection form</a>.</p>
 <h3>Which Langley Prairie is on the envelope?</h3>
-<p>On May 16, 1911, one office lost that name and another acquired it. The two catalogue entries lead to different places.</p>
+<p>On May 16, 1911, one office lost that name and another acquired it. Compare <a href="./archive/#office=20374">card 20374</a> with <a href="./archive/#office=4224">card 4224</a> in the national index, then follow the original catalogue entries below.</p>
 <ol><li><strong>November 1, 1883</strong> · The <a href="https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&amp;IdNumber=20374">first Langley Prairie entry</a> begins. The office became Murrayville on May 16, 1911.</li>
 <li><strong>May 16, 1911</strong> · The <a href="https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&amp;IdNumber=4224">second Langley Prairie entry</a> begins. This office became <a href="https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&amp;IdNumber=28023">Langley</a> on June 1, 1955.</li>
 <li><strong>Another office used Langley earlier.</strong> The archive places <a href="https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&amp;IdNumber=28022">that office</a> before 1872. It became <a href="https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&amp;IdNumber=28024">Langley Fort</a> on July 1, 1912, then <a href="https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&amp;IdNumber=17140">Fort Langley</a> on July 1, 1925.</li></ol>
 <p>A new name alone cannot establish that an office closed. Compare the dates, district and remarks on both cards. For a history with a recorded closure, follow <a href="./records/offices/osprey-lake/">Princeton Crossing through Mazama to Osprey Lake</a>, which closed October 31, 1951.</p></section>
 <section><h2>Who ran the post office in 1874?</h2><p>Search the Post Office Department’s directory from British Columbia to Prince Edward Island by office, township or postmaster. Compare the entries for Fort Garry, Dartmouth and Langley.</p><a href="./postal-directory-1874/">Search the 1874 Canadian postal directory</a> · <a href="./postal-directory-1874/shared-names/">Sort offices with the same name by province and district</a> · <a href="./postal-directory-1874/changes/">Find offices that closed or changed names in 1873–1874</a></section>
 <section><h2>Before Dartmouth had an office</h2><p>Parks Canada dates the apparent beginning of postal service in Halifax to April 23, 1754. It records regular mail packets calling at Halifax after March 1788. These dates describe mail service across the harbour region. Dartmouth’s own office received official status in 1870.</p><a href="https://www.pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?i=50422&amp;id=1061">Read the Parks Canada plaque record ↗</a></section>
-<section><h2>Following the evidence</h2><p>Each card follows one office through its recorded names. An open-ended entry means the source gives no later event. A year-only event may have occurred at any point in that year. For a new name or a gap, check Library and Archives Canada’s original post-office and postmaster records.</p><a href="https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html">Search the national postal collection ↗</a></section></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · Searches and selections stay in this browser. <a href="https://coolcode.ca/report/?tool=postmarkplaces" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>
+<section><h2>Following the evidence</h2><p>A regional history can span several cards in the national index. Compare record numbers, dates and districts. A year-only event may have occurred at any point in that year. A missing closure date leaves later operation uncertain.</p><a href="https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html">Guide to the national postal collection ↗</a></section></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · Local filters run in your browser. The external search form sends your terms to Library and Archives Canada. <a href="https://coolcode.ca/report/?tool=postmarkplaces" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>

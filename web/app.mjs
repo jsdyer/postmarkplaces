@@ -1,10 +1,23 @@
-import {$,node,link,options,load} from './ui.mjs';
+import {$,node,link,options,load,nationalLink} from './ui.mjs';
 import {matches,historyLines,dateSpan,formatSpan,formatDay,narrowingDay,transferAt} from './model.mjs';
 // A fragment keeps the search out of requests to the server.
 function directoryLink(query) {
   const text = query.trim();
   return './postal-directory-1874/' + (text ? '#' + new URLSearchParams({office:text}) : '');
 }
+const archiveForm = $('archive-search'), archiveQuery = $('archive-query');
+function describeSearch() {
+  const people = archiveForm.elements.scope.value === 'people';
+  archiveQuery.setAttribute('aria-label', (people ? 'Postmaster name' : 'Office or district') + ' in the national index');
+  archiveQuery.placeholder = people ? 'Try Mulligan' : 'Try Halifax';
+}
+archiveForm.onchange = describeSearch;
+archiveForm.onsubmit = event => {
+  event.preventDefault();
+  location.assign(nationalLink(archiveForm.elements.scope.value, archiveQuery.value));
+};
+archiveForm.hidden = false;
+addEventListener('pageshow', describeSearch);
 $('book-search').hidden = false;
 $('book-search').onsubmit = event => {
   event.preventDefault();
@@ -29,7 +42,7 @@ load(data => {
     const current = data.offices.find(o => o.id === officeId);
     $('selected-office').hidden = !current;
     if (current) $('selected-office').textContent = 'Viewing the ' + current.names.map(row => row.name).join(' → ') + ' office history. Change the date to check this office, or browse all histories.';
-    $('try-book').hidden = true;
+    $('try-more').hidden = true;
     $('narrow').hidden = $('span-note').hidden = true;
     $('widen').hidden = !previous;
     const date = $('date').value.trim();
@@ -58,7 +71,9 @@ load(data => {
         $('narrow').hidden = false;
       }
     }
-    $('try-book').hidden = selected.length > 0 || !$('search').value.trim();
+    $('try-more').hidden = selected.length > 0 || !$('search').value.trim();
+    $('try-book').hidden = $('try-more').hidden;
+    $('try-archive').href = nationalLink('offices', $('search').value);
     $('try-book').href = directoryLink($('search').value);
     $('more').hidden = selected.length <= limit;
     $('more').textContent = 'Show '+Math.min(pageSize,Math.max(0,selected.length-limit))+' more offices';
@@ -86,6 +101,10 @@ load(data => {
         item.append(node('strong',when+' '),document.createTextNode(what)); list.append(item);
       }
       card.append(list, link('Read this office history and related records', './records/offices/' + encodeURIComponent(office.id) + '/'));
+      if (office.id === 'pelly-fort-selkirk') {
+        card.append(node('p','The finder follows the postal history tables. The national index places the same change in 1939.','minor'),
+          link('Compare the Fort Selkirk card', './archive/#office=23192'));
+      }
       if (!office.closed) card.append(node('p','No closing date is recorded here. Later operation is uncertain.','minor'));
       card.append(link(office.sourceLabel || (office.region === 'Dartmouth, NS' ? 'Dartmouth heritage report · PDF p. 23 ↗' : 'Township report · printed p. 64 ↗'), office.source));
       return card;

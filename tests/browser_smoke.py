@@ -33,6 +33,81 @@ def check_counter(page, base):
     assert "79 matching" in page.locator("#office-count").inner_text()
 
 
+def check_archive(page, base):
+    from playwright.sync_api import expect
+    archive = base + "archive/"
+    requests = []
+    def track(request):
+        requests.append(request.url)
+    page.on("request", track)
+    page.goto(base)
+    page.locator('#archive-query').fill('Langley Prairie')
+    page.locator('#archive-search button').click()
+    count = page.locator('#resultCount')
+    expect(count).to_have_text('4 offices', timeout=20000)
+    assert not any('people-' in url for url in requests)
+    page.select_option('#category','title')
+    expect(count).to_have_text('2 offices')
+    page.locator('#results a[href*="office=20374"]').press('Enter')
+    expect(page.locator('#record')).to_contain_text('Murrayville',timeout=12000)
+    assert len(set(url for url in requests if '/data/people-' in url)) == 1
+    assert 'IdNumber=20374' in page.locator('#record .of-tools a').get_attribute('href')
+    page.locator('#record .of-return').first.click()
+    expect(count).to_have_text('2 offices')
+    page.locator('[data-mode="time"]').click()
+    page.fill('#chosenYear','1755')
+    page.locator('#chosenYear').press('Enter')
+    expect(count).to_have_text('1 office in 1755')
+    expect(page.locator('#results')).to_contain_text('1755-03')
+    page.locator('#later').click()
+    expect(count).to_have_text('0 offices in 1756')
+    page.locator('#uncertain').check()
+    expect(count).to_have_text('1 office in 1756')
+    page.locator('[data-mode="map"]').click()
+    expect(count).to_have_text('29,668 openings')
+    page.select_option('.pm-heading select','1910')
+    expect(count).to_have_text('4,619 openings')
+    page.locator('[data-map-control="p-SK"]').click()
+    expect(count).to_have_text('1,037 openings')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.locator('[data-mode="routes"]').click()
+    page.fill('#q','Halifax and Railway Station')
+    page.locator('#q').press('Enter')
+    page.locator('#results a[href*="office=26709"]').first.click()
+    expect(page.locator('#record')).to_contain_text('Mail route - Halifax and Railway Station')
+    page.locator('[data-mode="people"]').click()
+    expect(count).to_have_text('170,111 entries', timeout=30000)
+    page.locator('#examples').get_by_text('Political dismissals').click()
+    expect(count).to_have_text('1,146 entries')
+    expect(page.locator('#summary')).to_contain_text('932 distinct offices')
+    page.fill('#eventYear','1911')
+    page.locator('#eventYear').press('Enter')
+    expect(count).to_have_text('74 entries')
+    page.locator('#clear').click()
+    page.locator('#q').fill('Mulligan')
+    expect(count).to_have_text('28 entries')
+    page.select_option('#province','BC')
+    expect(count).to_have_text('8 entries')
+    page.locator('#results a').first.click()
+    selected=page.locator('#record li[aria-current="true"]')
+    expect(selected).to_contain_text('Mulligan')
+    selected.locator('summary').click()
+    selected.locator('input').fill('Mulligan')
+    selected.locator('button').click()
+    expect(count).to_have_text('28 entries')
+    page.get_by_role('button', name='Next →').click()
+    expect(page.locator('#summary')).to_contain_text('19–28')
+    page.reload()
+    expect(page.locator('#summary')).to_contain_text('19–28',timeout=30000)
+    assert not any('Mulligan' in url.split('#')[0] for url in requests)
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.goto(archive+'#office=999999')
+    expect(page.locator('#problem')).to_contain_text('could not be matched')
+    page.locator('#retry').click()
+    expect(count).to_have_text('29,404 offices')
+    page.remove_listener("request",track)
+
+
 def main():
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
@@ -55,7 +130,8 @@ def main():
                 assert "1949-07-30" in page.locator('#card-results').inner_text()
                 page.locator('#card-year').fill("1948")
                 assert page.locator('#card-results article').count() == 1
-                assert '28023' in page.locator('#card-results a').get_attribute('href')
+                assert '28023' in page.locator('#card-results a[href*="IdNumber="]').get_attribute('href')
+                assert page.locator('#card-results a[href="./archive/#office=28023"]').count() == 1
                 page.locator('[data-surname=""]').click()
                 assert page.locator('.term').count() == 67
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -188,6 +264,9 @@ def main():
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 page.locator('#names a[href="#finder"]').click()
                 page.locator('#finder').wait_for(state='visible')
+                for width in (320, 1280):
+                    page.set_viewport_size(dict(width=width, height=880))
+                    check_archive(page, base)
                 assert not errors,errors
                 browser.close()
             print("Browser checks passed: project subpath, filters, records and mobile layout")

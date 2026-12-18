@@ -11,6 +11,47 @@ from xml.etree import ElementTree as ET
 BASE = "https://coolcode.ca/postmarkplaces/"
 LAC = "https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html"
 
+# Reviewed against the 2026-12-18 RG3-D-3 extract. Keys on the left belong to
+# the regional timelines. Links use public IdNumber, never the internal IsnIdNumber
+# in a PSFDS03 reference. A timeline can span multiple national records.
+ARCHIVE_CARDS = {
+    "station-innes": (
+        "The earlier Langley Prairie card dates the change to Murrayville to May 16, 1911.",
+        [(20374, "Langley Prairie"), (6734, "Murrayville")]),
+    "station-prairie": (
+        "This Langley Prairie card begins on the day the other office became Murrayville. "
+        "The subsequent name on this card is Langley.",
+        [(4224, "Langley Prairie"), (28023, "Langley")]),
+    "station-fort": (
+        "The regional timeline moves directly to Fort Langley in 1912. The national cards "
+        "give Langley Fort on July 1, 1912 and Fort Langley on July 1, 1925.",
+        [(28022, "Langley"), (28024, "Langley Fort"), (17140, "Fort Langley")]),
+    "pelly-fort-selkirk": (
+        "The postal history tables used in this timeline give September 21, 1937. "
+        "Both national cards place the name change on September 21, 1939. "
+        "Check both sources before dating a postmark from the intervening years.",
+        [(22893, "Pelly"), (23192, "Fort Selkirk")]),
+    "oneills": (
+        "The New Brunswick history cites PSFDS03-18128. Its national card is filed under "
+        "O’Neil in Westmorland and gives January 1, 1887 and February 29, 1932. "
+        "The local account used in this timeline gives only the opening month and closing year.",
+        [(25212, "O’Neil")]),
+    "cow-bay-port-morien": (
+        "The Cape Breton card puts the opening before July 1, 1868 and names Port Morien "
+        "as the subsequent office. The 1874 directory supplies a separate observation.",
+        [(26085, "Cow Bay")]),
+}
+
+
+def compare_cards(office, rel):
+    if office["id"] not in ARCHIVE_CARDS:
+        return ""
+    note, entries = ARCHIVE_CARDS[office["id"]]
+    links = [a(f"{name} · {number}", f"{rel}archive/#office={number}") for number, name in entries]
+    return ('<section><h2>Compare the national index</h2><p>' + escape(note)
+            + '</p><p>Library and Archives Canada · RG3-D-3 · December 18, 2026</p>'
+            + item_list(links) + '</section>')
+
 
 def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
@@ -81,7 +122,7 @@ def write_records(stage):
         content = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · Postmark Places</title><meta name="description" content="{escape(summary, quote=True)}"><link rel="canonical" href="{url}">
 <link rel="icon" type="image/svg+xml" href="{rel}stamp.svg"><meta name="theme-color" content="#142e50"><link rel="stylesheet" href="{rel}style.css">{extra_style}<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="postmarkplaces">
-<a href="#main" class="skip">Skip to record</a><header>{a("CoolCode","https://coolcode.ca/")}{a("Postmark finder",rel)}</header>
+<a href="#main" class="skip">Skip to record</a><header>{a("CoolCode","https://coolcode.ca/")}{a("National index",rel+"archive/")}{a("Postmark finder",rel)}</header>
 <main id="main" class="postal-record"><div class="mast"><p class="kicker">{a("Postal histories",rel+"records/")}</p><h1>{escape(title)}</h1><p class="intro">{escape(summary)}</p></div>{body(rel)}</main>
 <footer>{footer} · {a("Report a correction","https://coolcode.ca/report/?tool=postmarkplaces")}</footer></body></html>'''
         (files / "index.html").write_text(content, encoding="utf-8")
@@ -111,7 +152,7 @@ def write_records(stage):
         if o.get("note"):
             html += '<p>'+escape(o["note"])+'</p>' + item_list(a(label,url) for label,url in o["references"])
             html += '<p>Archival references reviewed '+escape(edition["archivalReview"])+'.</p>'
-        html += '</section><section><h2>Follow this record</h2>'
+        html += '</section>' + compare_cards(o, rel) + '<section><h2>Follow this record</h2>'
         related = [a("Open this office in the postmark finder", rel + "?" + urlencode({"office":o["id"]}))]
         related.extend(name_link(row["name"], rel) for row in o["names"] if row["name"] in shared)
         if o.get("closed"):
@@ -178,7 +219,8 @@ def write_records(stage):
             return ('<section><h2>When each office used the name</h2><div class="tablewrap"><table><thead><tr><th>Office history</th><th>From</th><th>Next change</th></tr></thead><tbody>'
                     + "".join(rows) + '</tbody></table></div><p>The new name applies on the recorded change date. An open end means the excerpt gives no later event.</p><p>'
                     + report(entries[0][0]) + '</p></section><section><h2>Match the date on an envelope</h2><p>'
-                    + a("Find this postmark across all dates",rel + "?" + urlencode({"name": name})) + '</p>'
+                    + a("Find this postmark across all dates",rel + "?" + urlencode({"name": name}))
+                    + ' · ' + a("Search this name in the national index", rel + "archive/#" + urlencode({"mode": "offices", "q": name})) + '</p>'
                     + (item_list(switches) if switches else '') + '</section>')
         render("records/names/" + slug(name) + "/", name + " on Canadian postmarks",
                f"{len(entries)} documented office histories use the name {name}. Compare when each used it and follow the individual office records.", handovers)
@@ -222,7 +264,12 @@ def write_records(stage):
                f"Follow the dates and places in {len(members)} documented post-office {'history' if len(members)==1 else 'histories'} from {region}.", chronology)
 
     def directory(rel):
-        return ('<section><h2>Western postal histories</h2><p>' + a("Compare 292 Manitoba offices by year",rel+"records/areas/manitoba/") + " · " + a("Five more BC offices",rel+"records/areas/other-bc-offices/") + '</p></section><section><h2>Archival office cards</h2><p>' + a("Compare three Atlantic and Yukon office histories",rel+"records/archival-office-cards/") + '</p></section><section><h2>Canada in 1874</h2><p>'
+        return ('<section><h2>National index</h2><p>'
+                + a("Browse Canada’s post office records", rel+"archive/") + ' · '
+                + a("Search postmasters", rel+"archive/#mode=people") + ' · '
+                + a("Map openings by decade", rel+"archive/#mode=map")
+                + '</p><p>The timelines below follow selected histories. Open the national index to compare names, dates and districts across Canada.</p></section>'
+                + '<section><h2>Western postal histories</h2><p>' + a("Compare 292 Manitoba offices by year",rel+"records/areas/manitoba/") + " · " + a("Five more BC offices",rel+"records/areas/other-bc-offices/") + '</p></section><section><h2>Archival office cards</h2><p>' + a("Compare three Atlantic and Yukon office histories",rel+"records/archival-office-cards/") + '</p></section><section><h2>Canada in 1874</h2><p>'
                 + a("Search all seven provinces in the July postal directory", rel + DIRECTORY_1874)
                 + " · " + a("Price a money order at 1876 rates", rel + DIRECTORY_1874 + "money-orders/")
                 + " · " + a("Sort offices with the same printed name", rel + DIRECTORY_1874 + "shared-names/")
@@ -234,7 +281,10 @@ def write_records(stage):
         body = '<section><h2>Three records and their evidence</h2>'
         for office in historical:
             body += '<h3>'+office_link(office,rel)+'</h3><p>'+escape(office["region"])+'. '+escape(office["note"])+'</p>'
-        body += '</section><section><h2>Match a name around a change</h2><ul>'
+        body += ('</section><section><h2>Match a name around a change</h2><p>'
+                 'The finder uses 1937 for Pelly. The '
+                 + a("Fort Selkirk card in the national index", rel+"archive/#office=23192")
+                 + ' gives 1939. Keep both dates in mind.</p><ul>')
         for name,day in [('Pelly','1937-09-20'),('Fort Selkirk','1937-09-21'),('Cow Bay','1894-06-30'),('Port Morien','1894-07-01')]:
             body += '<li>'+a(name+' · '+day,rel+'?'+urlencode({'name':name,'date':day}))+'</li>'
         return body+'</ul><p>'+a('Read the national archive’s guide to historical names and electoral districts',LAC)+'</p></section>'
@@ -242,6 +292,8 @@ def write_records(stage):
            "Trace Pelly to Fort Selkirk, Cow Bay to Port Morien and the opening and closure of O’Neill’s, with dates and references for each office.",archival)
     render("records/", "Canadian post-office histories", "Look up an office, follow a reused postmark name or read postal timelines from British Columbia, Manitoba, Atlantic Canada and Yukon Territory.", directory)
     render_1874(stage, render)
+    if (stage / "archive/index.html").is_file():
+        pages["archive/"] = "National index"
     root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for path in sorted(pages):
         ET.SubElement(ET.SubElement(root,"url"), "loc").text = BASE + path
