@@ -135,3 +135,8 @@ load(data => {
   $('search').oninput=changeFilter; $('date').oninput=()=>{ previous = ''; render(); }; $('region').onchange=changeFilter;
   render();
 });
+
+import {showCards} from './cards.mjs';
+showCards().catch(() => {
+  $('card-count').textContent = 'Could not load the six cards. Use the archive links below.';
+});

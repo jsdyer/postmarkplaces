@@ -50,6 +50,16 @@ def main():
                 page.wait_for_function("document.querySelector('#metadata').textContent.includes('Local heritage PDFs checked')")
                 page.set_viewport_size({"width": 320, "height": 800})
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.locator('#card-results article').first.wait_for()
+                assert page.locator('#card-results article').count() == 2
+                assert "1949-07-30" in page.locator('#card-results').inner_text()
+                page.locator('#card-year').fill("1948")
+                assert page.locator('#card-results article').count() == 1
+                assert '28023' in page.locator('#card-results a').get_attribute('href')
+                page.locator('[data-surname=""]').click()
+                assert page.locator('.term').count() == 67
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.locator('[data-surname="Mulligan"]').click()
                 page.locator('#month-example').click()
                 assert page.locator('#cards article').count() == 2
                 assert 'changed offices on May 16, 1911' in page.locator('#span-note').inner_text()

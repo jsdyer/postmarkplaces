@@ -13,6 +13,7 @@ Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a sec
 Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day.
 Search the national postal cards or trace the two Langley Prairie records through a change of name in 1911.
 In BC names through time, step from May 15 to May 16, 1911. The stamp Langley Prairie moved to a different office. Try Mazama next to compare its March 1950 map decision with its April postal change.
+Find Mulligan on the six Langley-area postmaster cards. Two cards give different appointment years. Open the originals side by side to check each date.
 <!-- /coolcode:guide -->
 
 ## [Partial dates in the finder](https://coolcode.ca/postmarkplaces/?name=Langley+Prairie&date=1911-05#finder)
@@ -83,3 +84,20 @@ This is an interim mitigation, not a scheduling guarantee: GitHub does not docum
 <!-- /schedule-reliability -->
 
 The national GET form sends only the manually entered terms and collection settings to LAC. Regression check the Langley query against the two distinct Langley Prairie IDs, 20374 and 4224. No national bulk copy is implied.
+
+## [Six linked Langley-area cards](https://coolcode.ca/postmarkplaces/?appointment=Mulligan#appointments)
+
+The reviewed [office table](sources/langley-cards/offices.csv) and [appointment table](sources/langley-cards/appointments.csv) are a fixed transcription of selected fields checked December 17, 2026. The 67 entries are card rows. A repeated entry can describe the same appointment on successive cards. Each card contributes its own office title, district, province and establishment field. Each entry keeps its published spelling, appointment and vacancy fields, including blanks and "Acting". The appointment year filter excludes undated rows when a year is specified. An appointment date cannot establish which name appeared on a postmark. Selecting the results link puts the filters in the URL.
+
+Source and credit — Library and Archives Canada, RG3-D-3, Post Offices and Postmasters. Recheck the table headed “Postmasters names and service information” on each card. [20374](https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&IdNumber=20374), [4224](https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&IdNumber=4224), [28023](https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&IdNumber=28023), [28022](https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&IdNumber=28022), [28024](https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&IdNumber=28024) and [17140](https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&IdNumber=17140). After reviewing changes, update both CSV files, the review date and coverage checks in scripts/lac.py, then rebuild. Monthly local-history checks do not refresh these cards.
+
+### Checking a larger linked extract
+
+The national extract is pending. Keep any delivery outside this repository. Inspect the schema and map original headings to the local names with a JSON file such as `{"offices":{"Office number":"office_id","Office name":"office"},"appointments":{"Office number":"office_id","Full name":"postmaster","Person number":"postmaster_id"}}`. Omit mappings for unchanged headings. For date checks map establishment and closure to established and closed, appointment and vacancy to appointed and vacated. Run the offline check on two UTF-8 CSV files.
+
+```sh
+python3 scripts/lac.py /path/offices.csv /path/appointments.csv --map /path/columns.json
+python3 scripts/lac.py sources/langley-cards/{offices,appointments}.csv
+```
+
+Only counts go to standard output. The loader keeps IDs as strings and retains all columns and rows in two separate tables in memory, including repeated tenures and office periods. It rejects unlinked terms, missing required values, duplicate headers, invalid ISO dates and unambiguously reversed ranges. Partial dates stay partial and non-date annotations survive unchanged. Review source conventions, repeated IDs, date precision, attribution and publication rights before expanding the site. The build reads only the two reviewed files above.

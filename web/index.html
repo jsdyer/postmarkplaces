@@ -10,7 +10,7 @@
     <div class="kicker">Canadian postal history</div>
     <h1>{{TITLE}}</h1>
     <p class="intro">{{DESCRIPTION}}</p>
-    <nav class="post-tabs"><a href="#finder">Match a postmark</a> <a href="#names">BC names through time</a></nav>
+    <nav class="post-tabs"><a href="#finder">Match a postmark</a> <a href="#names">BC names through time</a> <a href="#appointments">Postmasters</a></nav>
   </div>
   <div class="book">
     <h2>Search the 1874 directory</h2>
@@ -89,6 +89,20 @@
 <p>In BC, <a href="./records/offices/osprey-lake/">Princeton Crossing became Mazama and then Osprey Lake</a>. The provincial record gives separate dates for the map change and the postal move.</p>
 <p>These selected provincial records were added on December 6, 2026. Manitoba searches use the dictionary’s place heading unless it gives a different postal name in the extracted history. Check the linked page for spelling variants.</p></section>
 <section><h2>Atlantic and Yukon office cards</h2><p>Pelly became Fort Selkirk in Yukon Territory, while Cape Breton’s Cow Bay became Port Morien. O’Neill’s in New Brunswick has an opening month and a closure year.</p><a href="./records/archival-office-cards/">Read the three archival office histories</a></section>
+<section id="appointments" class="finder">
+  <div class="finder-head"><h2>Who ran the Langley post office?</h2><a href="#national">Search all Canada</a></div>
+  <p id="card-credit" class="minitag"></p>
+  <p>Try Mulligan. Langley Prairie gives July 30, 1949 and Langley gives July 30, 1948. The same name can appear on several cards. Compare the original entries before deciding how many people or appointments they represent.</p>
+  <div id="card-controls" class="controls" hidden>
+    <label>Postmaster name<input id="card-person" type="search" maxlength="100" placeholder="All names"></label>
+    <label>Appointment year<input id="card-year" inputmode="numeric" maxlength="4" placeholder="Any year"></label>
+    <label>Office card<select id="card-office"><option value="">All six cards</option></select></label>
+  </div>
+  <div class="name-actions"><button data-surname="Mulligan">Two years for Mulligan</button><button data-surname="Plumridge">Acting and later entries</button><button data-surname="">Show all entries</button></div>
+  <p>The year filter uses the appointment date. An empty vacancy field leaves the end unknown. “Acting” is a note in that field. The establishment date on a card may predate the office name shown.</p>
+  <p><strong id="card-count" role="status"></strong> · <a id="share-cards" href="#appointments">Link to these results</a></p>
+  <div id="card-results"></div>
+</section>
 <section id="national"><h2>Search the national postal history cards, 1851–1981</h2>
 <p>Library and Archives Canada indexes offices and postmasters across the country. Try a former office name as well as the present town. Canada’s <a href="https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html">guide to the cards</a> suggests Fort Norman for Tulita.</p>
 <form action="https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result" method="get">

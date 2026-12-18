@@ -121,3 +121,13 @@ ul.history{list-style:none;padding:0;margin:.7rem 0}
 .cover-dates{font-weight:700;margin:.3rem 0;color:var(--ink)}
 .history li.in-span{background:#fff0bd;border-left:4px solid var(--accent);padding:.5rem}
 .in-span .minitag{display:block;font-size:.8rem}
+
+#card-controls[hidden]{display:none}
+#card-controls input,#card-controls select{width:100%;max-width:100%;min-width:0}
+#card-controls label{min-width:0;max-width:100%}
+#card-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;align-items:start}
+#card-results .card{padding:1.15rem;min-width:0;overflow-wrap:anywhere}
+.term{padding:.65rem 0;border-top:1px solid #c2c5b8;font-size:.95rem}
+#appointments .name-actions{flex-wrap:wrap}
+#appointments .name-actions button{font-size:.95rem}
+#appointments .finder-head h2{max-width:20ch}
