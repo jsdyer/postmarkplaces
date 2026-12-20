@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{DESCRIPTION}}"><title>Postmark Places · Canadian post office and postmaster search</title><link rel="icon" type="image/svg+xml" href="./stamp.svg"><meta name="theme-color" content="#142e50"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<meta name="description" content="{{DESCRIPTION}}"><title>Postmark Places · Canadian post office and postmaster search</title><link rel="icon" type="image/svg+xml" href="./stamp.svg"><meta name="theme-color" content="#f2ead6"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/postmarkplaces/">
-<link rel="stylesheet" href="./postal.css">
+<link rel="stylesheet" href="./postal.css?v=airmail">
 </head>
 <body class="postmark-home" data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header class="postal-top">
 <div class="postal-width">
@@ -19,39 +19,78 @@
 <div class="postal-banner">
  <div class="postal-width postal-hero">
   <div class="national-index">
-    <p class="postal-kicker">Canada · Postal history</p>
-    <h1>{{TITLE}}</h1>
-    <p class="intro">Look up a place or postmaster in the national index. Have an old envelope? <a href="#finder">Match its postmark</a>.</p>
+    <svg class="souvenir" viewBox="0 0 312 184" aria-hidden="true" focusable="false">
+      <defs>
+       <pattern id="paper-edge" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#fffbec"/><circle fill="black" r="2.5" cx="4.5" cy="4.5"/></pattern>
+       <mask id="cut"><rect width="144" height="162" fill="url(#paper-edge)"/><rect x="6" y="6" width="132" height="150" fill="white"/></mask>
+       <pattern id="rays" width="2" height="4" patternUnits="userSpaceOnUse"><path d="M0 2h2" fill="none" stroke="#fdedc1" stroke-width="1.3"/></pattern>
+       <path id="spruce" d="M0 0l-3 9 2-1-6 11 4-1-7 12 6-2-8 13 10-2v9h4v-9l10 2-8-13 6 2-7-12 4 1L1 8l2 1Z"/>
+       <path id="round" d="M-48 0a48 48 0 0 1 96 0"/>
+      </defs>
+      <g transform="translate(157 11) rotate(6 72 81)" fill="#133d58">
+       <rect width="144" height="162" mask="url(#cut)" fill="#fff7d9"/>
+       <rect x="10" y="10" width="124" height="142" fill="#a63331"/>
+       <rect x="14" y="14" width="116" height="134" fill="#fbebbf"/>
+       <rect x="17" y="17" width="110" height="128" fill="#f4aa72"/>
+       <circle cx="83" cy="51" r="23" fill="#fff3bf"/>
+       <path d="M17 17h110v68H17z" fill="url(#rays)"/>
+       <path d="M17 73l19-15 9 6 26-28 14 15 6-3 36 33v41H17Z" fill="#f9edc8"/>
+       <path d="M17 73l19-15-3 7 5-2-7 10 40-37-12 19 9-3-12 14 16-7-2 8 15-16 6-3-2 8 11 4-9 1 15 10-8 2 29 12v30H17Z" fill="#477486"/>
+       <path d="M17 75l19-6 13 7 17-8 14 6 16-6 31 11v34H17Z"/>
+       <path d="M17 81h110v31H17Z" fill="#c1d4bf"/>
+       <path d="M19 84h56m7 0h32m-77 4h14m6 0h45m-80 4h51m15 0h33m-94 4h76m-45 4h65m-26 4h27" stroke="#35667d" stroke-width="1.5"/>
+       <path d="M17 90q21-4 40 7t70 4v15H17Z"/>
+       <use href="#spruce" transform="translate(30 38) scale(1.27)"/><use href="#spruce" transform="translate(46 62) scale(.9)"/><use href="#spruce" transform="translate(115 51) scale(1.08)"/><use href="#spruce" transform="translate(102 68) scale(.82)"/>
+       <path fill="#a63331" d="M17 111h110v34H17Z"/>
+       <text x="72" y="135" text-anchor="middle" font-weight="bold" font-size="20" letter-spacing="1.25" fill="#fff5d0" font-family="Georgia,serif">CANADA</text>
+      </g>
+      <g transform="translate(83 107) rotate(-14)" opacity=".84" stroke="#273449" stroke-width="2.2" fill="none">
+       <circle r="67"/><circle r="63"/><circle r="42"/><path d="M-39-11H39M-39 12H39"/>
+       <path d="M63-26q17-13 35-3t34-1t37-2M66-13q17-13 35-3t34-1t37-2M68 0q17-13 35-3t34-1t37-2M67 13q17-13 35-3t34-1t37-2M63 26q17-13 35-3t34-1t37-2"/>
+       <g fill="#273449" stroke="none" text-anchor="middle" font-family="monospace" font-weight="700">
+        <text font-size="15" letter-spacing="1.6"><textPath href="#round" startOffset="50%">LANGLEY PRAIRIE</textPath></text>
+        <text font-size="12" y="-20">B.C.</text><text font-size="17" y="6">MAY 1911</text><text font-size="16" y="59" letter-spacing="1.8">CANADA</text>
+        <path d="M0 16l3 7 8 1-6 5 2 8-7-5-7 5 2-8-6-5 8-1Z"/>
+       </g>
+      </g>
+    </svg>
+    <div class="airmail" aria-hidden="true">
+      <svg viewBox="0 0 144 42" fill="currentColor" focusable="false"><path d="M140 14q2 4-10 6l-28 3-23 17-10-1 16-16-27-2-11 6-6-2 7-8-8-10 5-2 13 8 30-1L69 1l12-1 25 11 18-1q11-1 16 4"/><path d="M0 11h36m-24 6h29M6 23h28" stroke="currentColor" stroke-width="2"/></svg>
+      <span>PAR AVION</span><small>AIR MAIL</small>
+    </div>
+    <p class="postal-kicker">Canadian postal history</p>
+    <h1><span aria-hidden="true" class="ornament"></span>{{TITLE}}</h1>
+    <p class="intro">Search the national index or <a href="#finder">match a postmark</a> on an old envelope.</p>
     <form id="archive-search" role="search" aria-label="National index" hidden>
       <fieldset>
         <legend>Search by</legend>
         <label><input type="radio" name="scope" value="offices" checked>Office or district</label>
         <label><input type="radio" name="scope" value="people">Postmaster</label>
       </fieldset>
-      <div><input id="archive-query" type="search" aria-label="Office or district in the national index" autocomplete="off" placeholder="Try Halifax"><button>Search</button></div>
+      <div class="query-line"><input id="archive-query" type="search" aria-label="Office or district in the national index" autocomplete="off" placeholder="Try Halifax"><button>Search</button></div>
     </form>
     <p class="trail">Try <a href="./archive/#mode=offices&amp;q=Langley+Prairie&amp;province=BC&amp;category=title">Langley Prairie in BC</a> or <a href="./archive/#mode=map&amp;province=NS&amp;decade=1750">Halifax in the 1750s</a></p>
   </div>
-  <aside class="letter" aria-labelledby="letter-title">
-   <div class="letter-head">
-    <div><p class="postal-kicker">Langley Prairie · BC</p><h2 id="letter-title">One name, two offices</h2></div>
-    <div class="ink-stamp" aria-hidden="true"></div>
-   </div>
-   <p>On May 16, 1911, the Langley Prairie name moved to a different post office. Pick a date to compare the two histories.</p>
-   <div class="letter-days">
-    <a href="#names?a=station-innes&amp;b=station-prairie&amp;day=1911-05-15">May 15, 1911 <span aria-hidden="true">→</span></a>
-    <a href="#names?a=station-innes&amp;b=station-prairie&amp;day=1911-05-16">May 16, 1911 <span aria-hidden="true">→</span></a>
-   </div>
-  </aside>
- </div>
-</div>
-<div class="postal-width">
  <nav class="index-bar" aria-label="Explore the national index">
   <a href="./archive/"><strong>29,404</strong> Office records</a>
   <a href="./archive/#mode=people"><strong>170,111</strong> Personnel entries</a>
   <a href="./archive/#mode=map"><strong>29,668</strong> Recorded openings</a>
   <div><a href="#national">Library and Archives Canada</a><br>RG3-D-3 · Dec 18, 2026</div>
  </nav>
+ </div>
+</div>
+<div class="postal-width">
+  <aside class="letter" aria-labelledby="letter-title">
+   <div class="letter-head">
+    <div><p class="postal-kicker">Langley Prairie · BC</p><h2 id="letter-title">One name, two offices</h2></div>
+
+   </div>
+   <p>On May 16, 1911, the name moved to a different post office. Pick a date to see which office used it.</p>
+   <div class="letter-days">
+    <a href="#names?a=station-innes&amp;b=station-prairie&amp;day=1911-05-15">May 15, 1911 <span aria-hidden="true">→</span></a>
+    <a href="#names?a=station-innes&amp;b=station-prairie&amp;day=1911-05-16">May 16, 1911 <span aria-hidden="true">→</span></a>
+   </div>
+  </aside>
  <nav class="post-tabs" aria-label="Local histories">
    <a href="#finder">Match a postmark</a>
    <a href="#names">BC names</a>
