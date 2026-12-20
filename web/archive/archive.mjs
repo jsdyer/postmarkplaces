@@ -324,7 +324,21 @@ async function start() {
       try {await navigator.clipboard.writeText(location.href);$('share-status').textContent='Copied';}
       catch {$('url').value=location.href;$('url').hidden=false;$('url').select();}
     };
-    $('about').onclick=e=>{e.preventDefault();$('sources').open=true;$('sources').scrollIntoView();$('sources').querySelector('summary').focus();};
+    // Keep the current search fragment intact when jumping within the page.
+    for(const link of document.querySelectorAll('a[href="#desk"],a[href="#sources"]')){
+      link.onclick=event=>{
+        if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        event.preventDefault();
+        if(link.hash==='#desk'){
+          $('desk').scrollIntoView();
+          $('q').focus({preventScroll:true});
+        }else{
+          $('sources').open=true;
+          $('sources').scrollIntoView();
+          $('sources').querySelector('summary').focus({preventScroll:true});
+        }
+      };
+    }
     addEventListener('hashchange',restore);
     if (['#desk','#sources'].includes(location.hash)) {state=normalise({});display();}
     restore();

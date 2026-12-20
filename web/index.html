@@ -2,19 +2,26 @@
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{DESCRIPTION}}"><title>Postmark Places · Canadian post office and postmaster search</title><link rel="icon" type="image/svg+xml" href="./stamp.svg"><meta name="theme-color" content="#142e50"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/postmarkplaces/">
+<link rel="stylesheet" href="./postal.css">
 </head>
-<body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
+<body class="postmark-home" data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header class="postal-top">
+<div class="postal-width">
+  <a class="postal-brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a>
+  <nav aria-label="Postal collections">
+    <a href="#finder" aria-current="page">Postmark finder</a>
+    <a href="./archive/">National index</a>
+    <a href="./postal-directory-1874/">1874 directory</a>
+  </nav>
+  <div class="postal-links"><a href="#national">Sources</a> <a href="{{SOURCE_URL}}">GitHub</a></div>
+</div>
+</header>
 <main id="main">
-<div class="mast front">
-  <div class="identity">
-    <div class="kicker">Canadian postal history</div>
+<div class="postal-banner">
+ <div class="postal-width postal-hero">
+  <div class="national-index">
+    <p class="postal-kicker">Canada · Postal history</p>
     <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    <nav class="post-tabs" aria-label="Local histories"><a href="#finder">Match a postmark</a> <a href="#names">BC names</a> <a href="#appointments">Langley postmasters</a></nav>
-  </div>
-  <div class="book national-index">
-    <h2>Search the national index</h2>
-    <p><a href="#national">Library and Archives Canada</a> · RG3-D-3<br>Extract dated December 18, 2026</p>
+    <p class="intro">Look up a place or postmaster in the national index. Have an old envelope? <a href="#finder">Match its postmark</a>.</p>
     <form id="archive-search" role="search" aria-label="National index" hidden>
       <fieldset>
         <legend>Search by</legend>
@@ -23,20 +30,34 @@
       </fieldset>
       <div><input id="archive-query" type="search" aria-label="Office or district in the national index" autocomplete="off" placeholder="Try Halifax"><button>Search</button></div>
     </form>
-    <a href="./archive/">Browse the index</a> · <a href="./archive/#mode=map">Map openings by decade</a>
-    <p class="trail">Try <a href="./archive/#mode=offices&amp;q=Langley+Prairie&amp;province=BC&amp;category=title">Langley Prairie in BC</a> or <a href="./archive/#mode=map&amp;province=NS&amp;decade=1750">Halifax in the 1750s</a>.</p>
+    <p class="trail">Try <a href="./archive/#mode=offices&amp;q=Langley+Prairie&amp;province=BC&amp;category=title">Langley Prairie in BC</a> or <a href="./archive/#mode=map&amp;province=NS&amp;decade=1750">Halifax in the 1750s</a></p>
   </div>
+  <aside class="letter" aria-labelledby="letter-title">
+   <div class="letter-head">
+    <div><p class="postal-kicker">Langley Prairie · BC</p><h2 id="letter-title">One name, two offices</h2></div>
+    <div class="ink-stamp" aria-hidden="true"></div>
+   </div>
+   <p>On May 16, 1911, the Langley Prairie name moved to a different post office. Pick a date to compare the two histories.</p>
+   <div class="letter-days">
+    <a href="#names?a=station-innes&amp;b=station-prairie&amp;day=1911-05-15">May 15, 1911 <span aria-hidden="true">→</span></a>
+    <a href="#names?a=station-innes&amp;b=station-prairie&amp;day=1911-05-16">May 16, 1911 <span aria-hidden="true">→</span></a>
+   </div>
+  </aside>
+ </div>
 </div>
-<div class="book directory-strip">
-  <div>
-    <h2>Search the 1874 directory</h2>
-    <p>Seven provinces on July 1, 1874. <a href="./postal-directory-1874/">Browse</a> · <a href="./postal-directory-1874/money-orders/">1876 money orders</a></p>
-  </div>
-    <form id="book-search" role="search" aria-label="1874 directory" hidden>
-      <label for="book-query">Place or surname</label>
-      <div><input id="book-query" type="search" placeholder="Try Sterns"><button>Search</button></div>
-    </form>
-</div>
+<div class="postal-width">
+ <nav class="index-bar" aria-label="Explore the national index">
+  <a href="./archive/"><strong>29,404</strong> Office records</a>
+  <a href="./archive/#mode=people"><strong>170,111</strong> Personnel entries</a>
+  <a href="./archive/#mode=map"><strong>29,668</strong> Recorded openings</a>
+  <div><a href="#national">Library and Archives Canada</a><br>RG3-D-3 · Dec 18, 2026</div>
+ </nav>
+ <nav class="post-tabs" aria-label="Local histories">
+   <a href="#finder">Match a postmark</a>
+   <a href="#names">BC names</a>
+   <a href="#appointments">Langley postmasters</a>
+   <a href="#directory">1874 search</a>
+ </nav>
 <noscript>Enable JavaScript to search the national index, <a href="./records/">read the dated office records</a> or <a href="#national">search at Library and Archives Canada</a>.</noscript>
 <p id="error" role="alert"></p>
 <section class="finder" id="names" hidden>
@@ -55,8 +76,8 @@
 </section>
 <section class="finder" id="finder">
   <div class="finder-head"><h2>Match an old postmark</h2><a href="./records/">Browse postal histories</a> <a href="./archive/">National index</a></div>
-  <p>This finder uses selected regional histories. Enter as much of the date as you can read, or leave it blank to see all the names for an office.</p>
-  <div class="meta" id="metadata"></div>
+  <p>Search selected regional histories. Enter a full or partial date, or leave it blank to see every name for an office.</p>
+
   <div class="desk">
     <div class="inputs">
       <div class="controls">
@@ -68,7 +89,7 @@
         <label>Area<select id="region"></select></label>
       </div>
       <div class="presets">
-        <button id="all">Show all histories</button><button id="any-date">Clear date</button>
+        <a class="jump-results" href="#summary">View matches ↓</a><button id="all">Show all histories</button><button id="any-date">Clear date</button>
         <button id="month-example">Langley Prairie · May 1911</button>
       </div>
       <details id="examples">
@@ -101,7 +122,18 @@
       <button id="more" hidden>Show more offices</button>
     </div>
   </div>
+  <div class="meta" id="metadata"></div>
 </section>
+<div class="book directory-strip" id="directory">
+  <div>
+    <h2>Search the 1874 directory</h2>
+    <p>Seven provinces on July 1, 1874. <a href="./postal-directory-1874/">Browse</a> · <a href="./postal-directory-1874/money-orders/">1876 money orders</a></p>
+  </div>
+    <form id="book-search" role="search" aria-label="1874 directory" hidden>
+      <label for="book-query">Place or surname</label>
+      <div><input id="book-query" autocomplete="off" type="search" placeholder="Try Sterns"><button>Search</button></div>
+    </form>
+</div>
 <section><h2>When did your post office operate?</h2>
 <p>Compare the opening and closing years of <a href="./records/areas/manitoba/">292 Manitoba offices</a>. Shilson became Ruth in 1908 and Bede in 1925. Both names can fit an envelope from the year of a change.</p>
 <p>In BC, <a href="./records/offices/osprey-lake/">Princeton Crossing became Mazama and then Osprey Lake</a>. The provincial record gives separate dates for the map change and the postal move.</p>
@@ -136,4 +168,6 @@
 <p>A new name alone cannot establish that an office closed. Compare the dates, district and remarks on both cards. For a history with a recorded closure, follow <a href="./records/offices/osprey-lake/">Princeton Crossing through Mazama to Osprey Lake</a>, which closed October 31, 1951.</p></section>
 <section><h2>Who ran the post office in 1874?</h2><p>Search the Post Office Department’s directory from British Columbia to Prince Edward Island by office, township or postmaster. Compare the entries for Fort Garry, Dartmouth and Langley.</p><a href="./postal-directory-1874/">Search the 1874 Canadian postal directory</a> · <a href="./postal-directory-1874/shared-names/">Sort offices with the same name by province and district</a> · <a href="./postal-directory-1874/changes/">Find offices that closed or changed names in 1873–1874</a></section>
 <section><h2>Before Dartmouth had an office</h2><p>Parks Canada dates the apparent beginning of postal service in Halifax to April 23, 1754. It records regular mail packets calling at Halifax after March 1788. These dates describe mail service across the harbour region. Dartmouth’s own office received official status in 1870.</p><a href="https://www.pc.gc.ca/apps/dfhd/page_nhs_eng.aspx?i=50422&amp;id=1061">Read the Parks Canada plaque record ↗</a></section>
-<section><h2>Following the evidence</h2><p>A regional history can span several cards in the national index. Compare record numbers, dates and districts. A year-only event may have occurred at any point in that year. A missing closure date leaves later operation uncertain.</p><a href="https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html">Guide to the national postal collection ↗</a></section></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · Local filters run in your browser. The external search form sends your terms to Library and Archives Canada. <a href="https://coolcode.ca/report/?tool=postmarkplaces" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>
+<section><h2>Following the evidence</h2><p>A regional history can span several cards in the national index. Compare record numbers, dates and districts. A year-only event may have occurred at any point in that year. A missing closure date leaves later operation uncertain.</p><a href="https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html">Guide to the national postal collection ↗</a></section>
+<p data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></div>
+</main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · Local filters run in your browser. The external search form sends your terms to Library and Archives Canada. <a href="https://coolcode.ca/report/?tool=postmarkplaces" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>

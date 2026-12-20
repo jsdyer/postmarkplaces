@@ -12,23 +12,35 @@
 <link rel="stylesheet" href="./archive.css">
 <link rel="stylesheet" href="./map.css">
 <link rel="stylesheet" href="./record.css">
-<script type="module" src="./archive.mjs"></script>
+<script type="module" src="./archive.mjs?v=postal2"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="../postal.css">
 </head>
-<body data-tool-id="postmarkplaces">
+<body class="postmark-archive" data-tool-id="postmarkplaces">
 <a class="skip" href="#desk">Skip to search</a>
-<header><div class="wrap"><a href="../">← Postmark Places</a><a href="../postal-directory-1874/">1874 directory</a><a href="https://coolcode.ca/">CoolCode.ca ↗</a></div></header>
-<main class="wrap">
-<section class="mast">
-<div><p class="rubric">Canada <span> / </span> Postal history <span> / </span> RG3-D-3</p>
+<header class="postal-top">
+<div class="postal-width">
+  <a class="postal-brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a>
+  <nav aria-label="Postal collections">
+    <a href="../">Postmark finder</a>
+    <a href="#desk" aria-current="page">National index</a>
+    <a href="../postal-directory-1874/">1874 directory</a>
+  </nav>
+  <div class="postal-links"><a href="#sources">Sources</a> <a href="https://github.com/jsdyer/postmarkplaces">GitHub</a></div>
+</div>
+</header>
+<main>
+<div class="postal-banner"><section class="mast postal-width">
+<div><p class="rubric"><a href="../">Postmark Places</a> <span> / </span> National index</p>
 <h1>Post offices &amp; postmasters</h1>
-<p class="lead">Trace a family name, follow a mail route or see when a town changed its postmark.</p></div>
+<p class="lead">Trace a family name, a mail route or a change of postmark.</p></div>
 <div class="seal" aria-hidden="true"><svg viewBox="0 0 194 112">
 <g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="127" cy="56" r="52"/><circle cx="127" cy="56" r="47"/><circle cx="127" cy="56" r="33"/>
 <path d="M8 32 Q25 22 44 32 T81 32 M5 43 Q25 33 44 43 T77 43 M2 54 Q25 44 44 54 T75 54 M5 65 Q25 55 44 65 T76 65 M8 76 Q25 66 44 76 T80 76 M95 45H159 M95 67H159"/></g>
 <g text-anchor="middle" fill="currentColor" font-family="monospace" font-weight="bold"><text x="127" y="20" font-size="10">CANADA</text><text x="127" y="61" font-size="16">DÉC 18</text><text x="127" y="41" font-size="13">2026</text><text x="127" y="80" font-size="11">★</text><text x="127" y="99" font-size="10">INDEX</text></g></svg></div>
-</section>
-<div class="strip"><strong>29,404 office records</strong><span>170,111 personnel entries</span><a href="#sources" id="about">LAC extract · Dec 18, 2026</a></div>
+</section></div>
+<div class="wrap">
+<div class="strip"><span><strong>29,404</strong> office records</span><span><strong>170,111</strong> personnel entries</span><a href="#sources" id="about">LAC · RG3-D-3 · Dec 18, 2026</a></div>
 <noscript><p>The searchable index runs in your browser. You can also <a href="../records/">browse the regional histories</a> or <a href="https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html">visit Library and Archives Canada</a>.</p></noscript>
 <section id="desk" aria-label="Search the collection" hidden>
 <nav id="modes" aria-label="Search sections">
@@ -90,5 +102,6 @@
 <p><strong>Library and Archives Canada</strong> · <a href="https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html">Post offices and postmasters, 1851 to 1981</a> · Postal history record cards, RG3-D-3. Extract supplied December 18, 2026. The excerpts are copies of information in the linked LAC catalogue records. The filters, groupings, date flags and calculations are by CoolCode. <a href="https://www.canada.ca/en/library-archives/terms-conditions.html">LAC terms and conditions</a>.</p>
 <p><a href="./data/manifest.json">See the table counts and checksums</a> · <a href="https://github.com/jsdyer/postmarkplaces">Source code &amp; import notes</a></p>
 </details>
+<p data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
 <footer>By Jeffrey Dyer <span>·</span> <a href="../records/">Regional histories</a> <span>·</span> <a href="https://coolcode.ca/report/?tool=postmarkplaces">Report a correction</a></footer>
-</main></body></html>
+</div></main></body></html>

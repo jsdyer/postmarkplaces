@@ -41,6 +41,12 @@ def check_archive(page, base):
         requests.append(request.url)
     page.on("request", track)
     page.goto(base)
+    page.locator('.letter-days a').first.click()
+    expect(page.locator('#nm-date')).to_have_value('1911-05-15')
+    expect(page.locator('#nm-left .stamp')).to_have_text('Langley Prairie')
+    page.locator('.letter-days a').last.click()
+    expect(page.locator('#nm-date')).to_have_value('1911-05-16')
+    expect(page.locator('#nm-left .stamp')).to_have_text('Murrayville')
     page.locator('#archive-query').fill('Langley Prairie')
     page.locator('#archive-search button').click()
     count = page.locator('#resultCount')
@@ -48,6 +54,12 @@ def check_archive(page, base):
     assert not any('people-' in url for url in requests)
     page.select_option('#category','title')
     expect(count).to_have_text('2 offices')
+    filtered_url = page.url
+    page.locator('.postal-top a[href="#sources"]').click()
+    expect(page.locator('#sources summary')).to_be_focused()
+    page.locator('.postal-top a[href="#desk"]').click()
+    expect(page.locator('#q')).to_be_focused()
+    assert page.url == filtered_url
     page.locator('#results a[href*="office=20374"]').press('Enter')
     expect(page.locator('#record')).to_contain_text('Murrayville',timeout=12000)
     assert len(set(url for url in requests if '/data/people-' in url)) == 1
