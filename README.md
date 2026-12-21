@@ -15,6 +15,7 @@ Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth 
 Search the national postal cards or trace the two Langley Prairie records through a change of name in 1911.
 In BC names through time, step from May 15 to May 16, 1911. The stamp Langley Prairie moved to a different office. Try Mazama next to compare its March 1950 map decision with its April postal change.
 Find Mulligan on the six Langley-area postmaster cards. Two cards give different appointment years. Open the originals side by side to check each date.
+Try a Meat Cove postmark dated January 30, 1964. It falls two days after the recorded closure. Check February 15, 1965 to see when the office reopened.
 <!-- /coolcode:guide -->
 
 ## National postal archive
@@ -24,6 +25,12 @@ Find Mulligan on the six Langley-area postmaster cards. Two cards give different
 **Source and credit** — Library and Archives Canada, [Post offices and postmasters, 1851 to 1981](https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html), Postal history record cards, RG3-D-3. Excerpts are copies of information from the LAC catalogue records linked on each office. This non-commercial index uses the December 18, 2026 delivery. [LAC terms and conditions](https://www.canada.ca/en/library-archives/terms-conditions.html) apply to those excerpts. The source files are separate from CoolCode code and are not redistributed. Groupings, filters, date flags and calculations are by CoolCode. LAC has not endorsed this tool.
 
 Try [the two Langley Prairie records](https://coolcode.ca/postmarkplaces/archive/#mode=offices&q=Langley+Prairie&province=BC&category=title). Switch from exact titles to all records to pick up Murrayville and Langley as well. [Pelly](https://coolcode.ca/postmarkplaces/archive/#office=22893) gives a 1939 name change. The [regional history](https://coolcode.ca/postmarkplaces/records/offices/pelly-fort-selkirk/) uses a different publication that gives 1937. The sources remain separate.
+
+### Dating a postmark across a reopening
+
+The [reopening histories](https://coolcode.ca/postmarkplaces/records/#reopenings) compare two dated periods on each of four LAC cards. The hatched span measures elapsed calendar days between closure and reopening. A postal service elsewhere may have continued during that interval. The optional date check runs locally, sends no date to a server and saves no entry. It identifies boundary dates separately and cannot authenticate a postmark.
+
+The offline build reads the archived office rows and checks each route against the screened notes. Review the interpretations in `scripts/reopenings.py` before changing the source edition.
 
 ### How to interpret results
 

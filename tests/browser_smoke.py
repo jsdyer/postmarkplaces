@@ -33,6 +33,27 @@ def check_counter(page, base):
     assert "79 matching" in page.locator("#office-count").inner_text()
 
 
+def check_reopenings(page, base):
+    page.goto(base + "records/")
+    links = page.locator("#reopenings a")
+    assert links.count() == 4
+    urls = links.evaluate_all("links => links.map(a => a.href)")
+    for url in urls:
+        page.goto(url)
+        dates = page.locator(".reopening time").evaluate_all("times => times.map(t => t.dateTime)")
+        field = page.locator("#mark-date")
+        page.locator('.sample-marks button').first.click()
+        assert "in the gap" in page.locator("#mark-result").inner_text()
+        page.locator('.sample-marks button').last.click()
+        assert field.input_value() == dates[2]
+        assert "reopening date" in page.locator("#mark-result").inner_text()
+        field.fill(dates[1])
+        assert "closing date" in page.locator("#mark-result").inner_text()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator('.reopening a[href*="#office="]').click()
+    page.locator('#record').get_by_text("Gold Bar", exact=True).first.wait_for(timeout=20000)
+
+
 def check_archive(page, base):
     from playwright.sync_api import expect
     archive = base + "archive/"
@@ -278,6 +299,7 @@ def main():
                 page.locator('#finder').wait_for(state='visible')
                 for width in (320, 1280):
                     page.set_viewport_size(dict(width=width, height=880))
+                    check_reopenings(page, base)
                     check_archive(page, base)
                 assert not errors,errors
                 browser.close()

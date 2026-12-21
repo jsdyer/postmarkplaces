@@ -1,0 +1,77 @@
+/* Elapsed days on one scale. The hatched interval lies between the two records. */
+.postal-record .mast .kicker { min-height: 4.5rem }
+.postal-record h1 { text-wrap: balance }
+.reopening .ruler {
+  display: grid;
+  gap: 0;
+  margin-top: 1.3rem;
+  height: 1.3rem;
+  background: var(--ink);
+}
+.ruler i:nth-child(2), .scale b::before {
+  background: repeating-linear-gradient(115deg, #fbe1d3 0 3px, var(--accent) 3px 6px);
+}
+.ruler i:last-child { background: #26647b }
+.scale {
+  display: flex;
+  gap: .4rem;
+  justify-content: space-between;
+  margin: .3rem 0 1.15rem;
+  color: var(--ink);
+  font: bold .9rem/1.4 ui-monospace, monospace;
+}
+.scale b { text-align: center; color: var(--accent) }
+.scale b::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: .8em;
+  margin-right: .35em;
+}
+.reopening table { background: #fffcf5 }
+.reopening p { max-width: 69ch }
+.reopening li { padding-block: .25rem }
+.reopening .kicker { padding: 0; min-height: 0 }
+.reopening h3 { margin-top: 1.5rem }
+.date-desk:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .6rem 1rem;
+  align-items: center;
+  background: #fffcf5 url(cancel.svg) right 1rem bottom .6rem / 6rem no-repeat;
+  border: 1px solid #bcbbb1;
+  border-left: 4px solid var(--accent);
+  padding: 1rem;
+}
+.date-desk label { color: var(--ink); font: bold 1.36rem/1.2 Georgia, serif }
+.date-desk input {
+  font: inherit;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--ink);
+  border-radius: .25rem;
+  padding: .55rem;
+  color: var(--ink);
+  background: white;
+}
+.sample-marks { grid-column: 1 / -1; display: flex; align-items: center; gap: .4rem; flex-wrap: wrap }
+.sample-marks button {
+  background: var(--pale);
+  color: var(--ink);
+  font-size: .88rem;
+  font-family: inherit;
+  font-weight: 600;
+  padding: .6rem .55rem;
+  border-radius: .2rem;
+  border: 1px solid #7891ab;
+}
+.sample-marks button:hover { background: var(--ink); color: white }
+.date-desk output, .date-desk small { grid-column: 1 / -1; padding-right: 7rem }
+.date-desk output { font-weight: 650; color: var(--accent) }
+@media (max-width: 38rem) {
+  .date-desk:not([hidden]) { grid-template-columns: minmax(0, 1fr); background-image: none }
+  .date-desk output, .date-desk small { padding: 0 }
+  .reopening td, .reopening th { padding: .55rem .28rem; font-size: .85rem }
+  .scale { font-size: .75rem }
+}
+@media print { .date-desk:not([hidden]) { display: none } }

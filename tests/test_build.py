@@ -60,6 +60,31 @@ class BuildTests(unittest.TestCase):
         self.assertIn("date=1911-05-15", timeline)
         self.assertIn("date=1911-05-16", timeline)
 
+    def test_reopenings_use_reviewed_cards_and_are_discoverable(self):
+        build(self.root)
+        site = self.root / "dist"
+        paths = {
+            "ns-meat-cove": (5045, "1964-01-28", "1965-02-15", "384", "Bay St. Lawrence"),
+            "ns-hillsvale": (5225, "1890-05-01", "1898-05-01", "2,922", "Upper Rawdon"),
+            "bc-murdale": (27829, "1935-05-02", "1937-09-18", "870", "Montney"),
+            "bc-gold-bar": (28204, "1925-06-01", "1927-04-01", "669", "Hudson Hope"),
+        }
+        for directory in ("records", "archive"):
+            page = (site / directory / "index.html").read_text()
+            for slug in paths:
+                self.assertIn(f'../records/reopenings/{slug}/', page)
+        sitemap = (site / "sitemap.xml").read_text()
+        self.assertEqual(sitemap.count("/records/reopenings/"), len(paths))
+        for slug, (number, closed, reopened, gap, route) in paths.items():
+            path = f"records/reopenings/{slug}/"
+            self.assertIn(path, sitemap)
+            page = (site / path / "index.html").read_text()
+            for value in (f'archive/#office={number}', f'IdNumber={number}', closed, reopened,
+                          f'{gap} days later', route, 'December 18, 2026'):
+                self.assertIn(value, page)
+            self.assertEqual(page.count("<time "), 4)
+            self.assertNotIn("people-", page)
+
     def test_provincial_histories_rebuild_and_link_to_source_pages(self):
         from refresh import add_manitoba
         edition = json.loads((ROOT / "sources/records.json").read_text())

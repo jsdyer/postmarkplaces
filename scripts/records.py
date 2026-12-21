@@ -5,6 +5,7 @@ from html import escape
 import json
 import re
 from urllib.parse import urlencode
+from reopenings import render_reopenings, links as reopening_links
 from postal_directory import render_1874, PATH as DIRECTORY_1874
 from xml.etree import ElementTree as ET
 
@@ -263,12 +264,16 @@ def write_records(stage):
         render("records/areas/" + slug(region) + "/", "Manitoba post offices by opening and closing year" if region == "Manitoba" else region + " postal timeline",
                f"Follow the dates and places in {len(members)} documented post-office {'history' if len(members)==1 else 'histories'} from {region}.", chronology)
 
+    reopenings = render_reopenings(stage, render)
+
     def directory(rel):
         return ('<section><h2>National index</h2><p>'
                 + a("Browse Canada’s post office records", rel+"archive/") + ' · '
                 + a("Search postmasters", rel+"archive/#mode=people") + ' · '
                 + a("Map openings by decade", rel+"archive/#mode=map")
                 + '</p><p>The timelines below follow selected histories. Open the national index to compare names, dates and districts across Canada.</p></section>'
+                + '<section id="reopenings"><h2>Post offices that reopened</h2><p>Check a postmark against two periods on the same card.</p><p>'
+                + reopening_links(reopenings, rel) + '</p></section>'
                 + '<section><h2>Western postal histories</h2><p>' + a("Compare 292 Manitoba offices by year",rel+"records/areas/manitoba/") + " · " + a("Five more BC offices",rel+"records/areas/other-bc-offices/") + '</p></section><section><h2>Archival office cards</h2><p>' + a("Compare three Atlantic and Yukon office histories",rel+"records/archival-office-cards/") + '</p></section><section><h2>Canada in 1874</h2><p>'
                 + a("Search all seven provinces in the July postal directory", rel + DIRECTORY_1874)
                 + " · " + a("Price a money order at 1876 rates", rel + DIRECTORY_1874 + "money-orders/")
