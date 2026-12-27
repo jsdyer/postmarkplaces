@@ -19,6 +19,37 @@ export function receipt(raw, bands) {
   return {orders, commission, total: amount + commission, alternative};
 }
 
+// Every possible sum of order limits is a multiple of their greatest common
+// divisor. Round the capacity up to that unit, never the amount actually sent.
+// At each capacity compare every possible first band plus the best remainder.
+export function cheapest(amount, bands) {
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const unit = bands.map(([limit]) => limit).reduce(gcd);
+  const target = Math.ceil(amount / unit);
+  const best = [{fee: 0, count: 0}];
+  const descending = [...bands].reverse();
+  for (let i = 1; i <= target; i++) {
+    for (const [cap, charge] of descending) {
+      const tail = best[Math.max(0, i - cap / unit)];
+      const fee = charge + tail.fee;
+      const count = 1 + tail.count;
+      if (!best[i] || fee < best[i].fee || (fee === best[i].fee && count < best[i].count)) {
+        best[i] = {fee, count, cap, charge};
+      }
+    }
+  }
+  const orders = [];
+  let rest = amount;
+  while (rest > 0) {
+    const {cap, charge} = best[Math.ceil(rest / unit)];
+    const value = Math.min(rest, cap);
+    if (orders.at(-1)?.[1] === value) orders.at(-1)[0]++;
+    else orders.push([1, value, charge]);
+    rest -= value;
+  }
+  return {orders, commission: best[target].fee, total: amount + best[target].fee};
+}
+
 function setup() {
   const input = document.querySelector("#amount");
   const result = document.querySelector("#receipt");
@@ -26,32 +57,58 @@ function setup() {
     [Number(row.dataset.cap), Number(row.dataset.fee)]);
   const format = new Intl.NumberFormat("en-CA", {style: "currency", currency: "CAD"});
   const dollars = cents => format.format(cents / 100);
-  function line(tag, text) {
+  const fee = cents => cents < 100 ? cents + "¢" : dollars(cents);
+  const count = bill => bill.orders.reduce((sum, [n]) => sum + n, 0);
+  function line(tag, text, parent = result) {
     const node = document.createElement(tag);
     node.textContent = text;
-    result.append(node);
+    parent.append(node);
+    return node;
+  }
+  function row(bill, ceiling) {
+    const n = count(bill);
+    const label = line("div", n + (n === 1 ? " order" : " orders"));
+    line("b", fee(bill.commission) + " fee", label);
+    const bar = line("div", "");
+    bar.className = "fee-bar";
+    line("i", "", bar).style.width = (100 * bill.commission / ceiling) + "%";
+    const pieces = bill.orders.map(([n, value]) => (n > 1 ? n + " × " : "") + dollars(value));
+    line("small", pieces.join(" + ") + " · Pay " + dollars(bill.total));
   }
   function update() {
     const bill = receipt(input.value, bands);
+    const amount = bill && bill.total - bill.commission;
     input.setAttribute("aria-invalid", String(!bill));
+    for (const button of document.querySelectorAll("[data-step]")) {
+      const next = amount + Number(button.dataset.step);
+      button.disabled = !bill || next < 1 || next > 1000000;
+    }
+    for (const button of document.querySelectorAll("[data-send]")) {
+      button.setAttribute("aria-pressed", String(Math.round(Number(button.dataset.send) * 100) === amount));
+    }
     result.replaceChildren();
     if (!bill) return line("p", "Enter 0.01 to 10000 with up to two decimal places and no thousands separator.");
-    line("strong", dollars(bill.commission) + " commission");
-    for (const [n, value, charge] of bill.orders) {
-      line("p", n + " × " + dollars(value) + " at " + charge + "¢ per order");
-    }
-    line("b", "Pay the clerk " + dollars(bill.total));
-    if (bill.alternative) {
-      const [a, b, saving] = bill.alternative;
-      line("p", "Save " + saving + "¢ by splitting the last order into " + dollars(a) +
-        " and " + dollars(b) + ". Total commission would be " + dollars(bill.commission - saving) + ".");
-    }
+    const low = cheapest(amount, bands);
+    const saving = bill.commission - low.commission;
+    line("strong", saving ? "Save " + fee(saving) + " with " + count(low) + " orders" :
+      "Lowest fee for " + dollars(amount) + " is " + fee(low.commission));
+    row(bill, bill.commission);
+    if (saving) row(low, bill.commission);
+    else line("p", "Extra orders wouldn’t lower this fee.");
   }
   input.addEventListener("input", update);
   for (const button of document.querySelectorAll("[data-send]")) {
     button.addEventListener("click", () => { input.value = button.dataset.send; update(); });
   }
+  for (const button of document.querySelectorAll("[data-step]")) {
+    button.addEventListener("click", () => {
+      const bill = receipt(input.value, bands);
+      if (!bill) return;
+      input.value = ((bill.total - bill.commission + Number(button.dataset.step)) / 100).toFixed(2);
+      update();
+    });
+  }
   update();
-  document.querySelector(".counter").hidden = false;
+  document.querySelector(".choose").hidden = false;
 }
 if (typeof document !== "undefined") setup();

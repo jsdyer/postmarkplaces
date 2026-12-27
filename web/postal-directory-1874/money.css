@@ -1,16 +1,44 @@
-.counter:not([hidden]), .ledgers {
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(22rem,100%),1fr));
-  gap:clamp(1rem,4vw,3rem); align-items:start;
+body>header {max-width:55rem;padding-block:.55rem;align-items:center}
+body>header a{min-height:40px;display:flex;align-items:center}
+cc-finder:not([hidden]) ~ header a:first-child{display:none}
+.postal-record .mast{margin:0 0 1rem;padding:.7rem 1rem;background-size:3rem;background-position:top .8rem right .8rem}
+.postal-record .kicker{min-height:0;margin:0}
+.postal-record h1{margin:.25rem 0;font-size:clamp(1.6rem,4vw,2.4rem);padding-right:3.2rem;overflow-wrap:normal}
+.postal-record .intro{margin:.25rem 0}
+.counter,.ledgers {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));
+  gap:clamp(.8rem,2.4vw,1.6rem);align-items:start;
 }
-.counter h2,.ledgers h2 {font-size:clamp(1.8rem,4vw,2.5rem);margin:0 0 1rem}
-.counter input {display:block;width:100%;font:1.45rem Georgia,serif;padding:.6rem;border:1px solid var(--ink)}
-.counter .presets {display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem}
+.counter {border:0;padding:0 0 1.3rem}
+.choose label {font-weight:700;color:var(--ink)}
+.choose .step {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.45rem;margin:.35rem 0 .55rem}
+.counter input {text-align:center;min-width:0;font:bold 1.5rem Georgia,serif;color:var(--ink);padding:.4rem;border:1px solid var(--ink)}
+.counter input[aria-invalid=true] {border-color:var(--accent)}
+.counter button {background:white;color:var(--ink);border:1px solid #61748c;border-radius:.35rem;min-height:44px;font:inherit;font-weight:700;padding:.3rem .65rem}
+.counter button:disabled {opacity:.45;cursor:default}
+.counter button:hover:enabled {background:var(--pale)}
+.counter .presets {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:0 0 .4rem}
+.counter .presets button[aria-pressed=true] {background:var(--ink);color:white}
 .counter .stub {
-  border:4px double #205746; border-left:5px dashed #205746; padding:clamp(1rem,3vw,2rem);
+  border:4px double #205746;border-left:5px dashed #205746;padding:clamp(.75rem,2vw,1.2rem);
   background:#fff6db;color:#163e35;font-variant-numeric:tabular-nums;
 }
-.stub strong {display:block;font:clamp(1.7rem,4vw,2.7rem)/1.1 Georgia,serif;margin-top:1rem}
-.stub b {display:block;border-top:1px dashed #806e49;padding-top:1rem}
+.stub strong {display:block;font:bold clamp(1.35rem,3vw,1.85rem)/1.1 Georgia,serif;letter-spacing:-.025em}
+#receipt>div {display:flex;justify-content:space-between;margin-top:.55rem}
+#receipt .fee-bar {background:#e9dfc6;height:.58rem;margin:.2rem 0}
+.fee-bar i {background:#1b6555}
+.fee-bar:has(~.fee-bar) i {background:#a52234}
+.stub p {margin:.75rem 0 0}
+.stub small {display:block;font-size:.87rem}
+@media(max-width:780px) {
+  body>header {padding-block:.1rem;gap:.15rem .35rem;font-size:.83rem}
+  .postal-record {padding-inline:.8rem}
+  .postal-record .mast {margin-bottom:.75rem;padding:.55rem .75rem;background-size:2.35rem;background-position:top .5rem right .6rem;border-width:6px}
+  .postal-record .intro {font-size:.93rem;margin:0}
+  .counter {display:flex;flex-direction:column-reverse;align-items:stretch;padding-top:0;gap:.65rem}
+  .counter .stub {margin-top:0}
+  .choose .presets button {font-size:.92rem}
+}
 .ledgers table {width:100%;min-width:0;font-variant-numeric:tabular-nums}
 .ledgers :is(td,th) {padding:.55rem .3rem;white-space:normal;text-align:right}
 .ledgers th:first-child,.ledgers caption {text-align:left}
