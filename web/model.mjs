@@ -99,3 +99,21 @@ export function transferAt(rows, day) {
       if (period.start === day && ending.some(e => e.id !== office.id && e.name === period.name))
         return period.name;
 }
+
+// Only explain a one-for-one handover. Two similar names in different
+// places or uncertain date ranges are not enough to infer a transfer.
+export function officeHandover(rows, day) {
+  if (!day || rows.length !== 2 || rows.some(({state}) =>
+      !state || state.uncertain || state.periods.length !== 1)) return;
+  const name = transferAt(rows, day);
+  if (!name) return;
+  const earlier = rows.find(r => r.state.periods[0].end === day);
+  const later = rows.find(r => r.state.periods[0].start === day);
+  const renamed = earlier.office.names.find(row => row.from === day)?.name;
+  if (!renamed || renamed === name || earlier.office.region !== later.office.region) return;
+  // An example after the transfer must still fall inside the stamp range
+  // and the new office's own period of use.
+  const nextDay = iso(new Date(Date.parse(day) + 86400000));
+  return {day, name, renamed, earlier:earlier.office.id, later:later.office.id,
+    example:nextDay <= later.state.periods[0].last ? nextDay : null};
+}

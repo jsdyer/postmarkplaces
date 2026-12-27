@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {historyLines,matches,dateSpan,formatSpan,narrowingDay,transferAt} from '../web/model.mjs';
+import {historyLines,matches,dateSpan,formatSpan,narrowingDay,transferAt,officeHandover} from '../web/model.mjs';
 const {offices}=JSON.parse(readFileSync(new URL('../web/data/edition.json',import.meta.url)));
 const lookup=(name,date)=>matches(offices,name,date,'All areas');
 test('Langley Prairie transfers from one office to another on the rename day',()=>{
@@ -58,6 +58,26 @@ test('a partial stamp crosses the Langley Prairie hand-off',()=>{
   assert.equal(lookup('Langley Prairie','May 17, 1911')[0].office.id,'station-prairie');
   assert.equal(lookup('Langley Prairie','1911-05-17').length,1);
   assert.equal(narrowingDay(lookup('Langley Prairie','1911-06'),dateSpan('1911-06')),undefined);
+});
+
+test('explain an exact transfer and offer the next day only inside both ranges',()=>{
+  const rows = lookup('Langley Prairie','May 1911');
+  const day = narrowingDay(rows,dateSpan('1911-05'));
+  assert.deepEqual(officeHandover(rows,day), {
+    day:'1911-05-16', name:'Langley Prairie', renamed:'Murrayville',
+    earlier:'station-innes', later:'station-prairie', example:'1911-05-17'
+  });
+  assert.equal(officeHandover(rows.slice(0,1),day),undefined);
+  assert.equal(officeHandover([...rows,rows[0]],day),undefined);
+  const uncertain = structuredClone(rows);
+  uncertain[0].state.uncertain = true;
+  assert.equal(officeHandover(uncertain,day),undefined);
+  const elsewhere = structuredClone(rows);
+  elsewhere[1].office.region = 'Other area';
+  assert.equal(officeHandover(elsewhere,day),undefined);
+  const lastDay = structuredClone(rows);
+  lastDay[1].state.periods[0].last = day;
+  assert.equal(officeHandover(lastDay,day).example,null);
 });
 
 test('a year-only change cannot be resolved with a day check',()=>{

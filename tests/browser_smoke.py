@@ -206,6 +206,7 @@ def check_shopfronts(page, base):
 
 
 def main():
+    from playwright.sync_api import expect
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as temporary:
@@ -239,6 +240,26 @@ def main():
                 assert page.locator('#cards .in-span').count() == 2
                 assert page.locator('#day').get_attribute('min') == '1911-05-01'
                 assert page.locator('#day').get_attribute('max') == '1911-05-31'
+                note = page.locator('#span-note')
+                expect(note).to_contain_text('Why do I see two offices?')
+                expect(note).to_contain_text('became Murrayville')
+                start_url = page.url
+                note.get_by_role('button',name='Try May 17, 1911').press('Enter')
+                expect(page.locator('#date')).to_have_value('1911-05-17')
+                expect(page.locator('#summary')).to_be_focused()
+                expect(page.locator('#summary')).to_contain_text('1 matching office history')
+                expect(note.locator('a').first).to_have_attribute('href','./records/offices/station-innes/')
+                expect(note).to_contain_text('became Murrayville')
+                expect(page.locator('#cards a').first).to_have_attribute('href','./records/offices/station-prairie/')
+                assert page.url == start_url
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.locator('#widen').click()
+                expect(page.locator('#date')).to_have_value('May 1911')
+                page.locator('#day').fill('1911-05-15')
+                page.locator('#narrow button').click()
+                expect(note).to_contain_text('still used the name Langley Prairie')
+                expect(page.locator('#cards a').first).to_have_attribute('href','./records/offices/station-innes/')
+                page.locator('#widen').click()
                 page.locator('#day').fill('1911-05-17')
                 page.locator('#narrow button').click()
                 assert page.locator('#cards article').count() == 1
@@ -247,6 +268,8 @@ def main():
                 page.locator('#widen').click()
                 assert page.locator('#cards article').count() == 2
                 page.locator('#date').fill('1911-02-29')
+                expect(note).to_be_hidden()
+                expect(note.locator('button')).to_have_count(0)
                 assert 'between 1700 and 1981' in page.locator('#summary').inner_text()
                 page.locator('#date').fill('1911')
                 assert page.locator('#cards article').count() == 2

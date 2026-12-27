@@ -96,6 +96,12 @@ input[aria-invalid=true] {outline:2px solid var(--red)}
 #narrow {background:#f0e8d6}
 #summary {color:var(--blue);font-size:17px}
 #span-note,.history li,.card p {font-size:14px}
+#span-note.callout {padding:14px 16px}
+#span-note h3 {font:700 20px/1.25 var(--serif);margin:0 0 .35rem}
+#span-note p {margin:0}
+#span-note a {font-weight:650}
+#span-note button {min-height:44px;margin-top:.65rem;border-color:var(--blue)}
+#span-note button:hover {background:var(--ink);color:white}
 .card {border-top:3px solid var(--red)}
 .card .minitag {font-size:12px}
 .card h3 {font-size:23px}

@@ -74,7 +74,7 @@ Each JSON array contains one record per line. Offices and personnel are partitio
 
 ## [Partial dates in the finder](https://coolcode.ca/postmarkplaces/?name=Langley+Prairie&date=1911-05#finder)
 
-Enter a year, a month (May 1911 or 1911-05), or an exact date (1911-05-17). A matching office needs at least one day of overlap with the requested name. The cards show the overlap, with a day check when narrowing could remove a possibility. An exact change takes effect on that day. Month-only and year-only source changes keep both neighbouring names possible throughout their uncertain interval. Missing opening dates and undocumented closures leave the bounds uncertain. A match alone cannot identify who handled the item.
+Enter a year, a month (May 1911 or 1911-05), or an exact date (1911-05-17). A matching office needs at least one day of overlap with the requested name. The cards show the overlap, with a day check when narrowing could remove a possibility. For Langley Prairie in May 1911, **Why do I see two offices?** links both histories. **Try May 17, 1911** checks the day after the transfer as an example. The earlier office stays in the explanation while only the later office appears in the results. You can still choose any day in the month and return to the full month. An exact change takes effect on that day. Month-only and year-only source changes keep both neighbouring names possible throughout their uncertain interval. Missing opening dates and undocumented closures leave the bounds uncertain. A match alone cannot identify who handled the item.
 
 ## [BC names through time](https://coolcode.ca/postmarkplaces/#names)
 

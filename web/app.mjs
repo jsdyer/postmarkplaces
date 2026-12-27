@@ -1,5 +1,5 @@
 import {$,node,link,options,load,nationalLink} from './ui.mjs';
-import {matches,historyLines,dateSpan,formatSpan,formatDay,narrowingDay,transferAt} from './model.mjs';
+import {matches,historyLines,dateSpan,formatSpan,formatDay,narrowingDay,transferAt,officeHandover} from './model.mjs';
 // A fragment keeps the search out of requests to the server.
 function directoryLink(query) {
   const text = query.trim();
@@ -36,6 +36,41 @@ load(data => {
   import('./name-compare.mjs').then(m=>m.connect(data.offices));
   const pageSize = 12;
   let limit = pageSize, previous = '';
+  function checkDay(value) {
+    previous = $('date').value;
+    $('widen').textContent = 'Back to '+formatSpan(dateSpan(previous));
+    $('date').value = value;
+    render();
+    $('summary').focus();
+  }
+  function explainHandover(change, match) {
+    const {name, day, renamed, earlier, later, example} = change;
+    const note = $('span-note');
+    const history = (label,id) => link(label, './records/offices/'+encodeURIComponent(id)+'/');
+    const text = node('p');
+    const oldOffice = history('earlier office', earlier);
+    const newOffice = history('later office', later);
+    if (match === earlier) {
+      text.append('The ', oldOffice, ' still used the name '+name+' that day. It became '+renamed+
+        ' on '+formatDay(day)+', when the ', newOffice, ' took the name.');
+    } else if (match === later) {
+      text.append('The ', oldOffice, ' became '+renamed+' on '+formatDay(day)+'. From that day, the ',
+        newOffice, ' used the name '+name+'.');
+    } else {
+      text.append(name+' changed offices on '+formatDay(day)+'. The ', oldOffice,
+        ' became '+renamed+' and the ', newOffice, ' took the name. Without the day, either can fit.');
+    }
+    note.hidden = false;
+    note.classList.add('callout');
+    note.replaceChildren(node('h3', match ? 'Why does only one office match?' : 'Why do I see two offices?'), text);
+    if (!match && example) {
+      const tryDay = node('button','Try '+formatDay(example));
+      tryDay.type = 'button';
+      tryDay.dataset.example = 'day';
+      tryDay.onclick = () => checkDay(example);
+      note.append(tryDay);
+    }
+  }
   function render(append = false) {
     if (append !== true) limit = pageSize;
     $('more').hidden = true;
@@ -44,6 +79,8 @@ load(data => {
     if (current) $('selected-office').textContent = 'Viewing the ' + current.names.map(row => row.name).join(' → ') + ' office history. Change the date to check this office, or browse all histories.';
     $('try-more').hidden = true;
     $('narrow').hidden = $('span-note').hidden = true;
+    $('span-note').classList.remove('callout');
+    $('span-note').replaceChildren();
     $('widen').hidden = !previous;
     const date = $('date').value.trim();
     const stamp = date && dateSpan(date);
@@ -60,16 +97,25 @@ load(data => {
     $('summary').textContent = selected.length ? selected.length+' matching office '+(selected.length===1?'history':'histories')+(stamp?' · '+formatSpan(stamp):' · all dates') : 'No matching office in these sources. Try another spelling, change the date or browse all histories.';
     if (partial && selected.length) {
       const day = narrowingDay(selected,stamp);
-      const transfer = transferAt(selected,day);
-      $('span-note').hidden = false;
-      $('span-note').textContent = (transfer ? transfer+' changed offices on '+formatDay(day)+'. ' : '') +
-        'These dates show when the name could fit. A partial stamp alone cannot identify the office.';
+      const handover = officeHandover(selected,day);
+      if (handover) explainHandover(handover);
+      else {
+        const transfer = transferAt(selected, day);
+        $('span-note').hidden = false;
+        $('span-note').textContent = (transfer ? transfer+' changed offices on '+formatDay(day)+'. ' : '') +
+          'These dates show when the name could fit. A partial stamp alone cannot identify the office.';
+      }
       if (day) {
         $('day').min = stamp.first;
         $('day').max = stamp.last;
         $('day').value = day;
         $('narrow').hidden = false;
       }
+    } else if (previous && selected.length === 1) {
+      // Keep the other history as evidence without counting it as a match.
+      const before = matches(offices,$('search').value,previous,$('region').value);
+      const handover = officeHandover(before,narrowingDay(before,dateSpan(previous)));
+      if (handover) explainHandover(handover,selected[0].office.id);
     }
     $('try-more').hidden = selected.length > 0 || !$('search').value.trim();
     $('try-book').hidden = $('try-more').hidden;
@@ -112,11 +158,7 @@ load(data => {
   }
   $('narrow').onsubmit = event => {
     event.preventDefault();
-    previous = $('date').value;
-    $('widen').textContent = 'Back to '+formatSpan(dateSpan(previous));
-    $('date').value = $('day').value;
-    render();
-    $('summary').focus();
+    checkDay($('day').value);
   };
   $('widen').onclick = () => {
     $('date').value = previous;
@@ -150,7 +192,7 @@ load(data => {
       $('summary').focus();
     }
   };
-  function changeFilter() { officeId = undefined; render(); }
+  function changeFilter() { officeId = undefined; previous = ''; render(); }
   $('search').oninput=changeFilter; $('date').oninput=()=>{ previous = ''; render(); }; $('region').onchange=changeFilter;
   render();
 });
