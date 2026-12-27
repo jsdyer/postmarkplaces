@@ -141,6 +141,70 @@ def check_archive(page, base):
     page.remove_listener("request",track)
 
 
+def check_shopfronts(page, base):
+    from playwright.sync_api import expect
+    requests = []
+
+    def track(request):
+        requests.append(request.url)
+
+    page.on("request", track)
+    page.goto(base)
+    page.locator('.trail a[href="#shopfronts"]').click()
+    expect(page.locator('#shop-place')).to_contain_text("Québec Sub no.4")
+    row = page.locator('#shop-row button')
+    expect(row).to_have_count(3)
+    assert not any('openings-' in u for u in requests)
+    row.first.press('Enter')
+    answer = page.locator('#shop-answer')
+    expect(answer).to_contain_text("Pine Confectionery Coffee Shop")
+    expect(answer).to_contain_text("Try again")
+    page.locator('[data-premises="2440"]').click()
+    expect(answer).to_contain_text("Nature of premises - Florist")
+    expect(answer).to_contain_text("1966-02-14")
+    assert 'IdNumber=2440' in answer.locator('a').last.get_attribute('href')
+    assert page.url.endswith('?counter=2440&pick=2440#shopfronts')
+    page.reload()
+    expect(answer).to_contain_text("A match")
+    page.click('#shop-same summary')
+    expect(page.locator('#shop-total')).to_contain_text("3 office records")
+    expect(page.locator('#shop-matches')).to_contain_text("Saskatoon Sub No.29")
+    page.click('#shop-peak')
+    expect(page.locator('#shop-total')).to_contain_text("177 office records")
+    assert page.url.endswith('&day=peak#shopfronts')
+    page.reload()
+    expect(page.locator('#shop-regions')).to_contain_text("Prince Edward Island · 145")
+    page.locator('#shop-regions button').filter(has_text='Prince Edward Island').click()
+    page.click('#shop-more')
+    assert page.locator('#shop-matches li').count() == 20
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.fill('#shop-day', '1968-09-03')
+    page.click('#shop-form button:first-of-type')
+    expect(page.locator('#shop-total')).to_contain_text("4 office records")
+    assert all('1968-09-03' not in u for u in requests+[page.url])
+    assert 'day=' not in page.url
+    page.click('#shop-reset')
+    page.click('#shop-next')
+    for target in ['Terrace-Sub no.4', 'Sydney-Ashby', 'Montréal Sub Daniel',
+                   'Québec-Everell', 'Montréal Sub no.208 P.2']:
+        expect(page.locator('#shop-place')).to_contain_text(target)
+        page.click('#shop-show')
+        expect(answer).to_contain_text('A match')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.click('#shop-next')
+    page.click('#shop-show')
+    page.locator('#shop-answer a').first.click()
+    expect(page.locator('#record')).to_contain_text('Nature of premises - Florist', timeout=15000)
+    page.goto(base+'?counter=27836&pick=1042#shopfronts')
+    expect(page.locator('#shop-place')).to_contain_text("Sydney-Ashby")
+    expect(answer).to_be_empty()
+    page.click('#shop-show')
+    expect(answer).to_contain_text("Store furniture")
+    page.locator('.shop-note a[href*="note=premises"]').click()
+    expect(page.locator('#resultCount')).to_contain_text('883', timeout=15000)
+    page.remove_listener("request",track)
+
+
 def main():
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
@@ -299,6 +363,7 @@ def main():
                 page.locator('#finder').wait_for(state='visible')
                 for width in (320, 1280):
                     page.set_viewport_size(dict(width=width, height=880))
+                    check_shopfronts(page, base)
                     check_reopenings(page, base)
                     check_archive(page, base)
                 assert not errors,errors

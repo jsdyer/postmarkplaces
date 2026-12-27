@@ -2,6 +2,7 @@
 """Build a browser tool using Python's standard library; no network required."""
 from records import write_records
 from lac import build_cards
+from shopfronts import counters
 from html import escape
 import json
 from pathlib import Path
@@ -64,6 +65,9 @@ def build(root=ROOT):
             if placeholder not in page:
                 raise ValueError(f"Missing template placeholder: {placeholder}")
             page = page.replace(placeholder, escape(tool[key], quote=True))
+        if page.count("{{SHOPFRONTS}}") != 1:
+            raise ValueError("Missing postal comparison")
+        page = page.replace("{{SHOPFRONTS}}", counters(stage))
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")

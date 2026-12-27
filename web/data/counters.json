@@ -1,0 +1,12 @@
+[
+  [
+    {"id":2440, "label":"Florist", "art":"flowers", "note":"Florist", "date":"1966-02-14"},
+    {"id":28640, "label":"Coffee shop", "art":"coffee", "note":"Pine Confectionery Coffee Shop", "date":"1968-09-03"},
+    {"id":27836, "label":"Radio shop", "art":"radio", "note":"Ashby Radio Sales and Services", "date":"1967-12-18"}
+  ],
+  [
+    {"id":1042, "label":"Shoe store", "art":"shoe", "note":"Shoe store", "date":"1954-06-21"},
+    {"id":7561, "label":"Motel lobby", "art":"motel", "note":"Dwelling - Motel Lobby", "date":"1960-05-12"},
+    {"id":10744, "label":"Barber shop", "art":"barber", "note":"Drug store - Barber shop", "date":"1965-10-21"}
+  ]
+]

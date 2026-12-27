@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150">
+  <defs>
+    <pattern id="stripes" width="40" height="24" patternUnits="userSpaceOnUse">
+      <path d="M2 0h20v24H2z" fill="#ffefc6"/>
+    </pattern>
+    <path id="bloom" d="M0-8C-8-21-18-8-9-4C-23 0-15 15-6 9C-4 24 12 19 9 8C21 13 24-4 11-4C20-12 7-20 0-8Z"/>
+    <g id="store">
+      <path fill="currentColor" d="M12 8H228V142H12Z"/>
+      <path fill="#152f44" d="M8 4H232V12H8ZM12 39H228V53H12ZM5 140H235V145H5Z"/>
+      <path fill="#ffeecb" d="M27 48H79V140H27ZM88 48H215V126H88Z"/>
+      <path fill="#163e51" d="M30 51H76V140H30ZM91 51H212V123H91Z"/>
+      <path fill="#aecac6" d="M35 56H71V111H35ZM95 55H208V119H95Z"/>
+      <path fill="#fff1c9" d="M36 116H70V133H36Z"/>
+      <path d="M39 74L53 60M39 85L51 73M178 75L193 60M182 82L202 62M100 92L125 67M100 73L112 61"
+            stroke="#f8ffea" stroke-width="4" opacity=".4"/>
+      <path fill="#183246" opacity=".7" d="M95 55H208V62H95ZM35 56H71V62H35Z"/>
+      <path fill="#c99056" d="M84 123H219V129H84Z"/>
+      <path fill="#ffedc8" d="M39 81H67V94H39Z" transform="rotate(-8 53 87)"/>
+      <path d="M44 86H62M44 90H56" stroke="#9b493d" stroke-width="2" transform="rotate(-8 53 87)"/>
+      <circle cx="64" cy="104" r="4" fill="#ffe2a0" stroke="#183246" stroke-width="2"/>
+      <path fill="currentColor" d="M12 13H228L240 35H0Z"/>
+      <path d="M12 13H228L240 35H0Z" fill="url(#stripes)"/>
+      <path d="M0 34H240Q240 51 220 44Q210 53 200 44Q190 53 180 44Q170 53 160 44Q150 53 140 44Q130 53 120 44Q110 53 100 44Q90 53 80 44Q70 53 60 44Q50 53 40 44Q30 53 20 44Q0 51 0 34" fill="currentColor"/>
+      <path d="M0 34H240Q240 51 220 44Q210 53 200 44Q190 53 180 44Q170 53 160 44Q150 53 140 44Q130 53 120 44Q110 53 100 44Q90 53 80 44Q70 53 60 44Q50 53 40 44Q30 53 20 44Q0 51 0 34" fill="url(#stripes)"/>
+      <path d="M0 34H240" stroke="#142f40" stroke-width="2" opacity=".3"/>
+    </g>
+  </defs>
+  <symbol id="flowers" viewBox="0 0 240 150">
+    <use href="#store" color="#b74648"/>
+    <path d="M150 109L125 78M151 109L151 80M154 109L179 77" stroke="#175452" stroke-width="4"/>
+    <path d="M151 106Q111 106 105 88Q123 81 151 106M153 106Q188 107 197 87Q178 80 153 106" fill="#236351"/>
+    <use href="#bloom" transform="translate(127 78) scale(.87)" fill="#b13041"/>
+    <use href="#bloom" transform="translate(175 79) scale(.82)" fill="#df4a4b"/>
+    <use href="#bloom" transform="translate(151 73)" fill="#fff5d3"/>
+    <circle cx="126" cy="78" r="5" fill="#fac254"/>
+    <circle cx="174" cy="79" r="5" fill="#ffdfa5"/>
+    <circle cx="151" cy="73" r="6" fill="#cb5c39"/>
+    <path d="M135 97H168L161 119H142Z" fill="#20475d"/><path d="M132 96H171V102H132Z" fill="#fdcc69"/>
+  </symbol>
+  <symbol id="coffee" viewBox="0 0 240 150">
+    <use href="#store" color="#237270"/>
+    <path d="M132 77Q140 74 132 69Q127 65 134 61M148 77Q156 74 148 69Q143 65 150 61M164 77Q172 74 164 69Q159 65 166 61" stroke="#fff5df" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M169 88Q194 80 188 94Q184 102 165 102" fill="none" stroke="#324555" stroke-width="6"/>
+    <path d="M119 84H177Q174 112 155 114H141Q123 112 119 84" stroke="#324555" fill="#fff1cf" stroke-width="3"/>
+    <ellipse cx="148" cy="84" rx="29" ry="4" fill="#7d4631" stroke="#324555" stroke-width="2"/>
+    <path d="M123 94H174M126 100H171" stroke="#be4e36" stroke-width="3"/>
+    <path d="M109 112H191L177 119H122Z" fill="#fae9bc" stroke="#324555" stroke-width="2"/>
+  </symbol>
+  <symbol id="radio" viewBox="0 0 240 150">
+    <use href="#store" color="#3a6485"/>
+    <path d="M127 82L181 58M133 80V68H170V80" fill="none" stroke="#1c3749" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="110" y="77" width="83" height="41" rx="6" fill="#f6b353" stroke="#1c3749" stroke-width="3"/>
+    <circle cx="133" cy="97" r="16" fill="#1c3749"/><circle cx="133" cy="97" r="9" stroke="#eaad65" stroke-width="2" fill="#346180"/>
+    <path d="M154 85H186V95H154Z" fill="#fff4d5" stroke="#1c3749" stroke-width="2"/>
+    <path d="M174 85V95" stroke="#c24633" stroke-width="4"/>
+    <circle cx="161" cy="106" r="6" fill="#1c3749"/><circle cx="180" cy="106" r="6" fill="#1c3749"/>
+  </symbol>
+  <symbol id="shoe" viewBox="0 0 240 150">
+    <use href="#store" color="#3a6485"/>
+    <path d="M113 73Q125 82 135 69L166 93Q194 95 194 108Q190 115 182 115H113Z" fill="#a94c30" stroke="#25384b" stroke-width="4"/>
+    <path d="M112 108H194V117H113ZM133 75L151 89L163 94L136 93Z" fill="#ffefce"/>
+    <path d="M144 75L137 82M152 81L145 88M160 87L153 94" stroke="#222e40" stroke-width="4"/>
+  </symbol>
+  <symbol id="motel" viewBox="0 0 240 150">
+    <use href="#store" color="#b74648"/>
+    <path d="M152 77V67M144 66H160" fill="none" stroke="#284452" stroke-width="5" stroke-linecap="round"/>
+    <path d="M118 107Q120 76 152 76Q183 76 186 107Z" fill="#fad379" stroke="#284452" stroke-width="3"/>
+    <path d="M130 98Q133 87 144 85" fill="none" stroke="#fff6e1" stroke-width="5" stroke-linecap="round"/>
+    <path d="M111 106H193V117H111Z" fill="#284452"/>
+  </symbol>
+  <symbol id="barber" viewBox="0 0 240 150">
+    <use href="#store" color="#237270"/>
+    <path d="M137 65H167V112H137Z" fill="#fff4d6" stroke="#1c364e" stroke-width="3"/>
+    <path d="M138 79L166 66M138 95L166 82M138 111L166 98" fill="none" stroke="#b74435" stroke-width="7"/>
+    <path d="M138 87L166 74M138 103L166 90" fill="none" stroke="#366488" stroke-width="4"/>
+    <path d="M132 68Q137 49 152 51Q168 49 172 68ZM131 110H173V119H131Z" fill="#20394b"/>
+    <path d="M136 65H167M136 114H167" stroke="#f0bc56" stroke-width="3"/>
+  </symbol>
+</svg>

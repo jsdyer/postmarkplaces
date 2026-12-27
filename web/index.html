@@ -3,6 +3,8 @@
 <meta name="description" content="{{DESCRIPTION}}"><title>Postmark Places · Canadian post office and postmaster search</title><link rel="icon" type="image/svg+xml" href="./stamp.svg"><meta name="theme-color" content="#f2ead6"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/postmarkplaces/">
 <link rel="stylesheet" href="./postal.css?v=airmail">
+<link rel="stylesheet" href="./shops.css">
+<script type="module" src="./shops.mjs"></script>
 </head>
 <body class="postmark-home" data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header class="postal-top">
 <div class="postal-width">
@@ -69,7 +71,7 @@
       </fieldset>
       <div class="query-line"><input id="archive-query" type="search" aria-label="Office or district in the national index" autocomplete="off" placeholder="Try Halifax"><button>Search</button></div>
     </form>
-    <p class="trail">Try <a href="./archive/#mode=offices&amp;q=Langley+Prairie&amp;province=BC&amp;category=title">Langley Prairie in BC</a> or <a href="./archive/#mode=map&amp;province=NS&amp;decade=1750">Halifax in the 1750s</a></p>
+    <p class="trail">Try <a href="./archive/#mode=offices&amp;q=Langley+Prairie&amp;province=BC&amp;category=title">Langley Prairie in BC</a> or <a href="./archive/#mode=map&amp;province=NS&amp;decade=1750">Halifax in the 1750s</a> · <a href="#shopfronts">Guess the shop ↓</a></p>
   </div>
  <nav class="index-bar" aria-label="Explore the national index">
   <a href="./archive/"><strong>29,404</strong> Office records</a>
@@ -80,6 +82,7 @@
  </div>
 </div>
 <div class="postal-width">
+  {{SHOPFRONTS}}
   <aside class="letter" aria-labelledby="letter-title">
    <div class="letter-head">
     <div><p class="postal-kicker">Langley Prairie · BC</p><h2 id="letter-title">One name, two offices</h2></div>
