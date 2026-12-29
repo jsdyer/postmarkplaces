@@ -1,0 +1,55 @@
+body:has(#postgame:not([hidden])) .postal-top {display:none}
+#postgame {width:min(960px,94%);margin:0 auto;padding:0 0 12px;border:none}
+#postgame [hidden] {display:none}
+#postgame .mail-top,#postgame .mail-links {display:flex;align-items:center;justify-content:space-between;gap:6px;font:700 clamp(12px,1.7vw,15px)/1.3 system-ui,sans-serif}
+#postgame .mail-top {min-height:44px}
+.mail-top span {font:700 13px var(--mono)}
+.mail-slip {background:#fff8e3;border:7px solid;border-image:var(--air) 7;padding:8px;box-shadow:0 5px 14px #53411d18}
+.mail-scene {display:grid;overflow:hidden;border-radius:3px;background:#11384e}
+.mail-scene span,.mail-scene strong {grid-area:1/1}
+.mail-scene span {display:block;width:100%;aspect-ratio:600/194;background:url(./harbour.svg) center/contain no-repeat}
+.mail-scene strong {align-self:end;text-align:center;color:#fff7d6;font:700 clamp(14px,4.8vw,23px)/1.34 var(--serif);padding:3px 2px 4px}
+#postgame h2 {margin:10px auto 5px;max-width:23em;font:700 clamp(22px,4.9vw,32px)/1.06 var(--serif);letter-spacing:-.035em;text-align:center;text-wrap:balance;color:var(--ink)}
+.mail-dates {display:flex;align-items:center;justify-content:space-between;margin:12px auto;max-width:390px}
+.mail-dates div {border:4px double currentColor;border-radius:50%;width:clamp(100px,33vw,140px);flex:none;aspect-ratio:1;display:grid;align-content:center;justify-items:center;gap:5px;font:700 clamp(11px,2.25vw,15px)/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-6deg)}
+.mail-dates svg {width:20%;opacity:.48;flex:auto;min-width:0}
+.mail-dates time {font:700 clamp(13px,3.6vw,18px)/1.6 var(--mono);letter-spacing:-.045em;border-block:1.6px solid;text-align:center;min-width:83%}
+.mail-dates div:last-child {color:#973328;transform:rotate(6deg)}
+#postgame:not(.stamped) .mail-dates div:last-child {border:2px dashed;color:#746047}
+#postgame:not(.stamped) #stamp-end {font-size:22px;line-height:1.1}
+#stamp-picks,#stamp-after {display:flex;gap:6px}
+#postgame button {min-height:44px;cursor:pointer;font-size:clamp(13px,2vw,16px)}
+#stamp-picks button,#stamp-after button,#stamp-filters button {flex:1;padding:5px 3px;border:1px solid var(--ink);border-radius:5px;font-weight:750;box-shadow:0 2px var(--ink);white-space:normal;background:#f7ce70;color:var(--ink)}
+#stamp-picks button:nth-child(2) {background:#95dacd}
+#stamp-picks button:nth-child(3) {background:#ffae8d}
+#postgame #stamp-next,#postgame [aria-pressed="true"] {background:var(--ink);color:white}
+#postgame button:hover {box-shadow:0 0 0 2px var(--red)}
+#stamp-result {font-size:clamp(13px,1.75vw,17px);line-height:1.26;margin:6px 0 10px;text-align:center;text-wrap:pretty}
+#stamp-result:empty {display:none}
+#postgame .mail-links {margin-top:4px}
+#postgame #stamp-copy {color:var(--blue);font-size:inherit;background:none;font-weight:700;border:0;text-decoration:underline;padding:4px;text-underline-offset:3px}
+.mail-notes {font-size:clamp(14px,1.75vw,16px);line-height:1.4}
+#postgame details {padding:0;border:none;border-bottom:1px solid #18385450;border-radius:0;background:none;margin:0}
+#postgame summary {font-weight:700;cursor:pointer;padding:12px 0}
+#stamp-filters {display:flex;gap:6px;margin:0 0 10px}
+#stamp-list a,#stamp-rows p {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 10px;padding:7px 9px;margin:3px 0;background:#fff9ec;min-height:44px}
+#stamp-rows p.current {box-shadow:inset 4px 0 var(--red)}
+#stamp-method {margin:.6rem 0;font-size:14px}
+@media(min-width:720px){
+ .mail-slip {display:grid;grid-template-columns:43% 1fr;align-items:center;gap:20px;padding:16px 20px;background:var(--grain),#fff9e9}
+ .mail-game {display:contents}
+ .mail-scene {grid-column:1;grid-row:1/4;transform:rotate(-2deg);align-self:center;border:7px solid #fff;box-shadow:0 2px 8px #503d2e33}
+ .mail-scene span {width:100%;height:auto}
+ .mail-scene strong {grid-area:2/1;margin-top:-5%;padding:0 6px 20px;background:#11384e}
+ #postgame h2,.mail-dates,#stamp-result,#stamp-picks,#stamp-after {grid-column:2;margin:0;width:100%}
+ #postgame h2 {font-size:clamp(25px,3vw,32px)}
+ #postgame .mail-links {grid-row:4;grid-column:1;justify-content:space-around;margin:0}
+ #stamp-picks {grid-row:3}
+ #stamp-after {grid-row:4}
+ .mail-slip:has(#stamp-result:empty) .mail-links {grid-row:3;align-self:end}
+ .mail-slip:has(#stamp-result:empty) .mail-scene {grid-row:1/3}
+}
+@media(prefers-reduced-motion:no-preference){
+ #postgame.stamped .mail-dates div:last-child {animation:ink .28s ease-out}
+ @keyframes ink {from {opacity:.1;transform:scale(1.2) rotate(12deg)} to {opacity:1;transform:scale(1) rotate(6deg)}}
+}

@@ -5,6 +5,7 @@
 Search the [national index](https://coolcode.ca/postmarkplaces/archive/) or look up the name and date on an envelope. Trace documented office names, see when a name changed hands, or browse all histories from the Township of Langley, other BC locations, Manitoba, Dartmouth, New Brunswick, Cape Breton and Yukon Territory.
 
 <!-- coolcode:guide -->
+Guess the missing closing date on the Halifax Sub Office no. 21 card. One pair of dates is a day apart. Open the other two pairs to see why that gap cannot tell us the lifetime of the office.
 Match Québec Sub no.4 to one of three illustrated storefronts, then open Check other openings. Two other cards share its Valentine’s Day opening date in 1966. The premises note gives no date. Look up another day or find the date shared by the most office records and compare provinces.
 Search 29,404 Canadian office records and 170,111 personnel entries from Library and Archives Canada. Compare the two Langley Prairie titles, trace Mulligan across offices, or explore 4,619 recorded openings in the 1910s. Choose the time machine for a single year. A missing close leaves the office’s later status unknown.
 Search the 1874 book by place or surname from the front page. For a partial stamp try Langley Prairie in May 1911. Compare the two date ranges, then check May 17 to see the later office alone. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory.
@@ -18,6 +19,14 @@ In BC names through time, step from May 15 to May 16, 1911. The stamp Langley Pr
 Find Mulligan on the six Langley-area postmaster cards. Two cards give different appointment years. Open the originals side by side to check each date.
 Try a Meat Cove postmark dated January 30, 1964. It falls two days after the recorded closure. Check February 15, 1965 to see when the office reopened.
 <!-- /coolcode:guide -->
+
+## The missing closing date
+
+[Play the date game](https://coolcode.ca/postmarkplaces/#stamp=halifax&view=play) or [open the comparison](https://coolcode.ca/postmarkplaces/#stamp=halifax&view=answer). Copy a puzzle or revealed result, step through eight cards, or compare all the pairs no more than a week apart. Each result links back to the office record. The harbour illustration and date stamps are illustrative.
+
+The offline build reads the same checksum-verified Library and Archives Canada RG3-D-3 extract as the shopfronts. Of 29,404 cards, 15,836 have at least one of the 17,971 ordered pairs with full calendar dates. Five pairs have matching dates and two are one day apart, on [Halifax Sub Office no. 21](https://coolcode.ca/postmarkplaces/archive/#office=26239) and [Fort Michener](https://coolcode.ca/postmarkplaces/archive/#office=19774). The Halifax card has three entries, including a later 984-day gap. Subtracting the dates does not measure service hours or establish that an office operated continuously.
+
+To add a round, append a unique lowercase key, numeric office ID, full opening date and three distinct day counts to `web/data/date-puzzles.json`. The build checks for one matching pair and one right answer. Incomplete or reversed pairs are excluded. Keep keys stable for shared links. The browser uses the bundled dates, with no new service or storage. Follow the test and publication steps below.
 
 ## National postal archive
 

@@ -217,6 +217,40 @@ def check_shopfronts(page, base):
     page.remove_listener("request",track)
 
 
+def check_date_puzzles(page, base):
+    page.set_viewport_size({"width": 320, "height": 568})
+    page.goto(base + "#stamp=halifax&view=play")
+    picks = page.locator("#stamp-picks button")
+    picks.nth(1).click()
+    assert "Correct!" in page.locator("#stamp-result").inner_text()
+    assert page.url.endswith("#stamp=halifax&view=answer")
+    page.reload()
+    page.locator("#stamp-after").wait_for()
+    assert page.locator("#stamp-end").text_content() == "Dec 1 1954"
+    page.locator("#stamp-pair-title").click()
+    assert "984 days" in page.locator("#stamp-rows").inner_text()
+    page.locator("#stamp-short summary").click()
+    assert page.locator("#stamp-list a").count() == 2
+    assert page.locator("#stamp-list a[href$='office=19774']").count() == 1
+    page.locator("#stamp-filters button").first.click()
+    assert page.locator("#stamp-list a").count() == 5
+    page.locator("#stamp-reset").click()
+    for n in [1, 0, 2, 2, 0, 1, 2, 0]:
+        assert page.locator("#stamp-picks").evaluate('e=>e.getBoundingClientRect().bottom <= innerHeight')
+        picks.nth(n).click()
+        assert "Correct!" in page.locator("#stamp-result").inner_text()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator("#stamp-next").click()
+    assert page.url.endswith("#stamp=halifax&view=play")
+    page.locator("#postgame a[href='#postal-home']").click()
+    page.locator('#postgame').wait_for(state='hidden')
+    page.locator('#stamp-open').click()
+    page.locator('#stamp-picks').wait_for()
+    assert page.evaluate("scrollY") == 0
+    page.set_viewport_size({"width": 1280, "height": 1000})
+
+
+
 def main():
     from playwright.sync_api import expect
     screenshots = ROOT / "browser-checks"
@@ -231,6 +265,7 @@ def main():
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
+                check_date_puzzles(page, f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.wait_for_function("document.querySelector('#metadata').textContent.includes('Local heritage PDFs checked')")
                 page.set_viewport_size({"width": 320, "height": 800})

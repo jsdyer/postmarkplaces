@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 194">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#56a7b1"/><stop offset=".55" stop-color="#ffdea3"/><stop offset="1" stop-color="#ed795b"/></linearGradient>
+  <path id="tree" d="M0 0l-9 20 5-2-9 15 7-3-11 19h34L6 30l7 3-9-15 5 2Z"/>
+  <g id="shed"><path d="M0 0v-27l16-14 15 14V0" fill="#f6cc8c"/><path d="M31 0v-27h35V0M-4-27l17-16h38l19 16H30L14-39 2-27" fill="#a83a35"/><path d="M10 0v-17h10V0M38-20h6v8h-6zm16 0h6v8h-6z" fill="#192f45"/></g>
+ </defs>
+ <rect width="600" height="194" fill="url(#sky)"/>
+ <circle cx="221" cy="71" r="49" fill="#fff3bb"/>
+ <path d="M0 78l79-4 25 9 21-6 51 3 24 9 37-3 48-17 41 10 28-4 74 7 38-20 62 12 72-6v52H0" fill="#ba6860"/>
+ <path d="M0 80l132 20 28-6 35 9 81-1 53-13 22 5 27-9 58 13 164-6v41H0" fill="#416675"/>
+ <path d="M0 108h600v86H0" fill="#26818e"/>
+ <path d="M110 119h62m-45 15h80m-42-22h101m-88 9h54m-66 22h47m82-24h60m-22 15h90m-154-8h34m-50 26h40" stroke="#fbd092" stroke-width="4"/>
+ <g fill="none" stroke="#153d50" stroke-width="3" stroke-linecap="round"><path d="M282 32q12-3 18 6 4-12 17-12m-5 19q8-2 13 5 4-9 13-8M157 44q9-3 13 4 5-9 12-9"/></g>
+ <g fill="#11384e"><use href="#tree" transform="translate(0 40) scale(2.2)"/><use href="#tree" transform="translate(32 63) scale(1.5)"/><use href="#tree" transform="translate(148 90) scale(.7)"/>
+ <path d="M0 113l88-6 67 16 48 24 54 8 50 39H0M600 95l-86 5-33 9-68 8-21 20-45 11-40 46h293"/></g>
+ <g transform="translate(82 8)"><path d="M-17 106l8-73H9l17 79Z" fill="#f9efcb"/><path d="M-13 77l2-19h26l4 19" fill="#de4939"/><path d="M-18 33h36v6h-36zm6-15h24v15h-24zm-6 0L0 6l18 12M-3 0h4v10h-4zm1 43h5v7h-5zm1 46h7v18h-7z" fill="#112a43"/><path d="M-8 20h16v11H-8z" fill="#ffca5c"/></g>
+ <use href="#shed" transform="translate(99 120) scale(.7)"/><use href="#shed" transform="translate(469 110) scale(.84)"/><use href="#shed" transform="translate(523 108) scale(1.2)"/>
+ <g transform="translate(410 7) rotate(5 40 46)">
+  <path d="M0 0H76V91H0Z" fill="#fff4d5" stroke="#fff4d5" stroke-width="8" stroke-dasharray="5 4"/>
+  <rect x="3" y="3" width="70" height="85" fill="#ac3331"/><rect x="7" y="7" width="62" height="77" fill="none" stroke="#fff4d5"/>
+  <path d="M38 12l5 12 7-4-3 17 8-7 1 6 8 2-5 9 3 3-14 8 2 5-11-1v7h-2v-7l-12 1 2-5-14-8 3-3-5-9 8-2 2-6 8 7-3-17 7 4Z" fill="#fff4d5"/>
+  <text x="38" y="80" fill="#fff4d5" font-family="serif" font-size="11" font-weight="bold" text-anchor="middle">CANADA</text>
+ </g><path fill="#11384e" d="M0 148h600v46H0z"/>
+</svg>

@@ -71,8 +71,8 @@ def prepare(groups, offices, notes, art):
     return list(choices.values())
 
 
-def counters(stage):
-    manifest, offices, notes, days = read_archive(stage / 'archive/data')
+def counters(stage, archive=None):
+    manifest, offices, notes, days = archive or read_archive(stage / 'archive/data')
     groups = json.loads((stage / 'data/counters.json').read_text(encoding='utf-8'))
     art = {element.get('id') for element in ElementTree.parse(stage / 'shops.svg').iter('{http://www.w3.org/2000/svg}symbol')}
     cards = prepare(groups, offices, notes, art)

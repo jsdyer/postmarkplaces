@@ -1,7 +1,7 @@
 {
   "id": "postmarkplaces",
   "title": "Postmark Places",
-  "description": "Explore 29,404 Canadian post office records, search postmaster names and mail routes, or match an old postmark.",
+  "description": "Guess the gap between two postal dates, search 29,404 Canadian office records, find postmasters or match an old postmark.",
   "category": "places",
   "tags": [
     "Langley",
@@ -36,7 +36,10 @@
     "Valentine’s Day",
     "florist",
     "post office opening dates",
-    "Prince Edward Island"
+    "Prince Edward Island",
+    "Halifax Sub Office",
+    "Fort Michener",
+    "postal date quiz"
   ],
   "icon": "map",
   "url": "/postmarkplaces/",

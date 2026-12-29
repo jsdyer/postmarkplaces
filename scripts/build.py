@@ -2,7 +2,8 @@
 """Build a browser tool using Python's standard library; no network required."""
 from records import write_records
 from lac import build_cards
-from shopfronts import counters
+from shopfronts import counters, read_archive
+from date_puzzles import embed
 from html import escape
 import json
 from pathlib import Path
@@ -67,7 +68,9 @@ def build(root=ROOT):
             page = page.replace(placeholder, escape(tool[key], quote=True))
         if page.count("{{SHOPFRONTS}}") != 1:
             raise ValueError("Missing postal comparison")
-        page = page.replace("{{SHOPFRONTS}}", counters(stage))
+        archive = read_archive(stage / "archive/data")
+        page = page.replace("{{SHOPFRONTS}}", counters(stage, archive))
+        page = page.replace("{{DATE_PUZZLES}}", embed(stage, archive[1]))
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")

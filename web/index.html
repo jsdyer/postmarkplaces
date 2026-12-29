@@ -5,6 +5,8 @@
 <link rel="stylesheet" href="./postal.css?v=airmail">
 <link rel="stylesheet" href="./shops.css">
 <script type="module" src="./shops.mjs"></script>
+<link rel="stylesheet" href="./date-puzzles.css">
+<script type="module" src="./date-puzzles.mjs"></script>
 </head>
 <body class="postmark-home" data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header class="postal-top">
 <div class="postal-width">
@@ -18,7 +20,36 @@
 </div>
 </header>
 <main id="main">
-<div class="postal-banner">
+<section id="postgame" data-puzzles="{{DATE_PUZZLES}}" aria-labelledby="stamp-title" hidden>
+ <div class="mail-top"><a href="#postal-home">Postmark Places ↓</a><span id="stamp-count"></span><a href="./archive/">Search offices →</a></div>
+ <div class="mail-slip">
+  <div class="mail-scene">
+   <span aria-hidden="true"></span>
+   <strong id="stamp-place"></strong>
+  </div>
+  <div class="mail-game">
+   <h2 id="stamp-title" tabindex="-1">How far apart are the opening and closing dates?</h2>
+   <div class="mail-dates">
+    <div><b>Opening</b><time id="stamp-start"></time><span>Canada</span></div>
+    <svg aria-hidden="true" viewBox="0 0 110 54" stroke="currentColor" stroke-width="3" fill="none"><path d="M1 11q14-12 36 0t36 0t36 0M1 26q14-12 36 0t36 0t36 0M1 41q14-12 36 0t36 0t36 0"/></svg>
+    <div><b>Closing</b><time id="stamp-end"></time><span>Canada</span></div>
+   </div>
+   <div id="stamp-picks" role="group" aria-label="Guess the time between dates"></div>
+   <p id="stamp-result" role="status" aria-atomic="true"></p>
+   <div id="stamp-after" hidden><button id="stamp-next">Next office →</button><button id="stamp-reset">Try again</button></div>
+   <div class="mail-links"><a id="stamp-card">See office card ↗</a><button id="stamp-copy">Copy challenge</button></div>
+  </div>
+ </div>
+ <div class="mail-notes">
+  <details id="stamp-pairs"><summary id="stamp-pair-title"></summary><div id="stamp-rows"></div></details>
+  <details id="stamp-short"><summary>Explore dates a week or less apart</summary>
+   <div id="stamp-filters" role="group" aria-label="Filter by days between dates"></div>
+   <div id="stamp-list"></div>
+  </details>
+  <p id="stamp-method"></p>
+ </div>
+</section>
+<div class="postal-banner" id="postal-home">
  <div class="postal-width postal-hero">
   <div class="national-index">
     <svg class="souvenir" viewBox="0 0 312 184" aria-hidden="true" focusable="false">
@@ -71,7 +102,7 @@
       </fieldset>
       <div class="query-line"><input id="archive-query" type="search" aria-label="Office or district in the national index" autocomplete="off" placeholder="Try Halifax"><button>Search</button></div>
     </form>
-    <p class="trail">Try <a href="./archive/#mode=offices&amp;q=Langley+Prairie&amp;province=BC&amp;category=title">Langley Prairie in BC</a> or <a href="./archive/#mode=map&amp;province=NS&amp;decade=1750">Halifax in the 1750s</a> · <a href="#shopfronts">Guess the shop ↓</a> · <a href="./postal-directory-1874/money-orders/">How 1¢ doubled a postal fee in 1876 →</a></p>
+    <p class="trail"><a href="#stamp=halifax&amp;view=play" id="stamp-open" hidden>Guess the closing date ↑</a> Try <a href="./archive/#mode=offices&amp;q=Langley+Prairie&amp;province=BC&amp;category=title">Langley Prairie in BC</a> or <a href="./archive/#mode=map&amp;province=NS&amp;decade=1750">Halifax in the 1750s</a> · <a href="#shopfronts">Guess the shop ↓</a> · <a href="./postal-directory-1874/money-orders/">How 1¢ doubled a postal fee in 1876 →</a></p>
   </div>
  <nav class="index-bar" aria-label="Explore the national index">
   <a href="./archive/"><strong>29,404</strong> Office records</a>
