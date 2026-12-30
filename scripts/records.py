@@ -107,7 +107,7 @@ def write_records(stage):
             names[row["name"]].append((office, index))
     shared = {n: v for n, v in names.items() if len({o["id"] for o, _ in v}) > 1}
 
-    def render(path, title, summary, body, footer=None, stylesheet=None):
+    def render(path, title, summary, body, footer=None, stylesheet=None, intro=None):
         if path in pages:
             raise ValueError("Duplicate office directory URL: " + path)
         pages[path] = title
@@ -122,9 +122,9 @@ def write_records(stage):
         extra_style = f'<link rel="stylesheet" href="{rel}{stylesheet}">' if stylesheet else ""
         content = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · Postmark Places</title><meta name="description" content="{escape(summary, quote=True)}"><link rel="canonical" href="{url}">
-<link rel="icon" type="image/svg+xml" href="{rel}stamp.svg"><meta name="theme-color" content="#142e50"><link rel="stylesheet" href="{rel}style.css">{extra_style}<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="postmarkplaces">
+<link rel="icon" type="image/svg+xml" href="{rel}stamp.svg"><meta name="theme-color" content="#142e50"><link rel="stylesheet" href="{rel}style.css?v=dates">{extra_style}<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="postmarkplaces">
 <a href="#main" class="skip">Skip to record</a><header>{a("CoolCode","https://coolcode.ca/")}{a("National index",rel+"archive/")}{a("Postmark finder",rel)}</header>
-<main id="main" class="postal-record"><div class="mast"><p class="kicker">{a("Postal histories",rel+"records/")}</p><h1>{escape(title)}</h1><p class="intro">{escape(summary)}</p></div>{body(rel)}</main>
+<main id="main" class="postal-record"><div class="mast"><p class="kicker">{a("Postal histories",rel+"records/")}</p><h1>{escape(title)}</h1><p class="intro">{escape(intro or summary)}</p></div>{body(rel)}</main>
 <footer>{footer} · {a("Report a correction","https://coolcode.ca/report/?tool=postmarkplaces")}</footer></body></html>'''
         (files / "index.html").write_text(content, encoding="utf-8")
 
@@ -139,9 +139,11 @@ def write_records(stage):
 
     def office_body(o, rel):
         history = events(o)
-        html = '<section><h2>Office history</h2>' + item_list(f'<strong>{escape(when)}</strong> · {escape(what)}' for when, what in history.items())
+        html = '<section class="office-timeline"><h2>Office history</h2>' + item_list(f'<strong>{escape(when)}</strong> · {escape(what)}' for when, what in history.items())
+        finder = a("Open this office in the postmark finder", rel + "?" + urlencode({"office":o["id"]}))
         if not o.get("closed"):
             html += "<p>This source gives no closure date.</p>"
+        html += '<p class="record-action">' + finder + '</p>'
         if o.get("location"):
             html += '<p>'+escape(o["location"])+'</p>'
             if o.get("place"):
@@ -154,7 +156,7 @@ def write_records(stage):
             html += '<p>'+escape(o["note"])+'</p>' + item_list(a(label,url) for label,url in o["references"])
             html += '<p>Archival references reviewed '+escape(edition["archivalReview"])+'.</p>'
         html += '</section>' + compare_cards(o, rel) + '<section><h2>Follow this record</h2>'
-        related = [a("Open this office in the postmark finder", rel + "?" + urlencode({"office":o["id"]}))]
+        related = []
         related.extend(name_link(row["name"], rel) for row in o["names"] if row["name"] in shared)
         if o.get("closed"):
             label = "Same closure year" if len(o["closed"]) == 4 else "Closed on the same date"
@@ -195,7 +197,7 @@ def write_records(stage):
                 desc += f' Renamed {change["name"]} {prep} {change["from"]}.'
         if o.get("closed"):
             desc += f' Its recorded closure was {o["closed"]}.'
-        render(office_index(o), name_of(o) + " post office", desc, lambda rel: office_body(o, rel))
+        render(office_index(o), name_of(o) + " post office", desc, lambda rel: office_body(o, rel), intro=o["region"])
 
     for name, entries in sorted(shared.items()):
         def handovers(rel):

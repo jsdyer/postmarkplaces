@@ -20,6 +20,27 @@ Find Mulligan on the six Langley-area postmaster cards. Two cards give different
 Try a Meat Cove postmark dated January 30, 1964. It falls two days after the recorded closure. Check February 15, 1965 to see when the office reopened.
 <!-- /coolcode:guide -->
 
+## Quick office lookup
+
+On the home page, start typing an office, district or record number. For example,
+**Meat Cove** shows the two opening and closing pairs on Nova Scotia card 5045.
+Its second opening was February 15, 1965. The first three matches use the same
+ranking and IDs as the national index. A preview shows up to two periods. Open
+the office to check every period, the notes, the original LAC card and the
+postmaster entries. The dates alone cannot establish continuous service.
+
+Use **Search** or Enter for all matches, then **Filters** to refine by region
+or office history. **New search** starts a fresh lookup and **Back to results**
+returns to the current matches. Opening a shared appointment or note brings
+the relevant entry forward. In the 1874 directory, **Browse by province**
+opens the regional links.
+
+The office index loads on demand from the existing versioned archive files.
+Typing in the preview stays in the tab. Following a result or submitting the
+form includes the query in the URL fragment and browser history. Postmaster
+searches still open the personnel index on submission. To change the data or
+rebuild, follow the existing archive import and publication steps below.
+
 ## The missing closing date
 
 [Play the date game](https://coolcode.ca/postmarkplaces/#stamp=halifax&view=play) or [open the comparison](https://coolcode.ca/postmarkplaces/#stamp=halifax&view=answer). Copy a puzzle or revealed result, step through eight cards, or compare all the pairs no more than a week apart. Each result links back to the office record. The harbour illustration and date stamps are illustrative.

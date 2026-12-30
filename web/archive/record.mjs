@@ -25,7 +25,7 @@ function field(label, value, empty) {
   return box;
 }
 
-function heading(office, onClose) {
+function heading(office, onClose, onSearch) {
   const block = node('div', undefined, 'of-heading');
   const title = node('div');
   title.append(node('div', 'LAC office ' + office.id + ' · ' + office.province, 'of-label'),
@@ -37,14 +37,16 @@ function heading(office, onClose) {
   const districts = office.districts.filter(Boolean);
   if (districts.length) title.append(node('p', 'Electoral district' +
     (districts.length > 1 ? 's' : '') + ' · ' + districts.join(' · ')));
-  if (office.numbers) title.append(node('p', 'Office number list · ' + office.numbers));
+  if (office.numbers) title.append(node('p', 'Office number · ' + office.numbers));
 
   const source = link('Original LAC record ↗', LAC + encodeURIComponent(office.id));
   source.target = '_blank';
   source.rel = 'noreferrer';
   const tools = node('div', undefined, 'of-tools');
   tools.append(source, action('Back to results', onClose, 'of-return'));
-  block.append(title, tools);
+  tools.append(action('New search', onSearch));
+  block.append(title);
+  block.append(tools);
   return block;
 }
 
@@ -58,7 +60,8 @@ function history(office, onName) {
     dates.append(row);
   }
   if (!office.periods.length) dates.append(node('p', 'No opening or closing period is listed.'));
-  dates.append(node('p', 'A missing closing date leaves the office’s later status unknown.', 'of-muted'));
+  if (office.periods.some(([, end])=>!end))
+    dates.append(node('p', 'No closing date means later status is unknown.', 'of-muted'));
   events.append(dates);
 
   if (office.former.length || office.next.length) {
@@ -166,19 +169,29 @@ function personnel(people, selected, onPerson) {
   return block;
 }
 
-export function renderRecord(container, office, { people, selected, onPerson, onName, onClose }) {
-  const parts = [heading(office, onClose), history(office, onName)];
-  if (office.remarks.length) parts.push(remarks(office.remarks));
-  const roster = personnel(people, selected, onPerson);
-  const chosen = roster.querySelector('[aria-current="true"]');
-  if (chosen) {
-    const name = chosen.querySelector('strong').textContent;
-    parts[0].firstChild.append(action('Jump to entry ' + selected + ' · ' + name, () => {
-      chosen.focus({ preventScroll: true });
-      chosen.scrollIntoView({ block: 'center' });
+export function renderRecord(container, office, { people, selected, fromNote, onPerson, onName, onClose, onSearch }) {
+  const parts = [heading(office,onClose,onSearch)];
+  const roster = personnel(people,selected,onPerson);
+  const notes = office.remarks.length && remarks(office.remarks);
+  // Open a linked appointment or route at the top. Keep all other information
+  // available without burying the selected office dates under the whole roster.
+  if (selected) {
+    const chosen=roster.querySelector('[aria-current="true"]');
+    const name=chosen.querySelector('strong').textContent;
+    parts[0].firstChild.append(action('Jump to entry '+selected+' · '+name,()=>{
+      chosen.focus({preventScroll:true});
+      chosen.scrollIntoView({block:'center'});
     }));
+    parts.push(roster);
   }
-  parts.push(roster);
+  if (fromNote && notes) parts.push(notes);
+  parts.push(history(office,onName));
+  if (!fromNote && notes) parts.push(notes);
+  if (!selected) {
+    const list = node('details',undefined,'of-list');
+    list.append(node('summary','Postmaster entries ('+people.length+')'),roster);
+    parts.push(list);
+  }
   const end = node('div', undefined, 'of-end');
   end.append(node('span', 'Library and Archives Canada · RG3-D-3'),
     action('Back to results', onClose, 'of-return'));

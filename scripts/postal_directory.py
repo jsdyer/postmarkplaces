@@ -77,7 +77,7 @@ def render_1874(stage, render):
                                for code, (slug, label, _) in REGIONS.items() if code != region)
             if region:
                 links = f'<a href="{base}">All seven provinces</a> · ' + links
-            first = f'<section><h2>Find an office</h2><p>{links}</p>'
+            first = f'<section><h2>Find an office</h2><details class="province-links"><summary>Browse by province</summary><p>{links}</p></details>'
             lookup = f"""<div id="directory-tools" class="controls" hidden><label>Office, postmaster or district<input id="office-query" type="search" placeholder="Try a town or family name" autocomplete="off"></label>
 <label>Marked service<select id="office-service"><option value="">Any service</option><option value="money">Money orders</option><option value="savings">Savings bank</option></select></label></div>
 <p id="office-count" role="status">{len(preview)} examples from the directory. Each page number opens the digitized book.</p>"""

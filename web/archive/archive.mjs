@@ -1,29 +1,10 @@
 import { $, node, link } from '../ui.mjs';
-import { makeIndex, modes, number, PAGE, mapData, preparePeople, search, political, year } from './model.mjs';
-import { renderRecord } from './record.mjs';
+import { get, group, loadIndex } from './index-data.mjs';
+import { modes, number, PAGE, mapData, preparePeople, search, political, year } from './model.mjs';
+import { renderRecord } from './record.mjs?v=dates';
 import { renderMap } from './map.mjs';
 
 let meta, index, people, notes, state={}, version=0, timer;
-const cache = new Map();
-async function get(file) {
-  if (!cache.has(file)) {
-    const url = './data/'+file+(meta ? '?v='+meta.assets[file].slice(0,12) : '');
-    cache.set(file,fetch(url).then(res=>{
-      if(!res.ok) throw Error('No file');
-      return res.json();
-    }).catch(err=>{ cache.delete(file); throw err; }));
-  }
-  return cache.get(file);
-}
-// Bound concurrent requests, and reuse personnel partitions opened from a single file.
-async function group(type, n) {
-  const parts=[];
-  for(let i=0;i<n;i+=4) {
-    parts.push(...await Promise.all(Array.from({length:Math.min(n-i,4)},(_,j)=>get(type+'-'+(i+j)+'.json'))));
-  }
-  return parts;
-}
-
 function focus(el) {
   el.focus({preventScroll:true});
   el.scrollIntoView({block:'start'});
@@ -91,6 +72,14 @@ function examples(items) {
 function showControls(s) {
   const {mode}=s;
   $('desk').hidden=false;
+  const filters=$('office-filters'), tips=$('tips');
+  const filterNames=[s.province, s.category && $('category').querySelector('option[value="'+s.category+'"]').text].filter(Boolean);
+  filters.querySelector('summary').textContent=filterNames.length ? 'Filters · '+filterNames.join(' · ') : 'Filters';
+  if (mode!=='offices' || filterNames.length) filters.open=true;
+  if (tips.dataset.mode!==mode) {
+    tips.open=mode!=='offices';
+    tips.dataset.mode=mode;
+  }
   $('inputs').hidden=mode==='map';
   $('apply').hidden=mode==='map';
   $('share-status').textContent='';
@@ -262,7 +251,8 @@ async function display(target='') {
       const records=notes.filter(r=>r[0]===o.id);
       if (chosen?.[0]===o.id) records.unshift(...records.splice(records.indexOf(chosen),1));
       const remarks=records.map(r=>r[2]);
-      renderRecord($('record'),{...o,remarks},{people:rows,selected:s.entry,
+      renderRecord($('record'),{...o,remarks},{people:rows,selected:s.entry,fromNote:chosen?.[0]===o.id,
+        onSearch:()=>visit({mode:s.mode==='map'?'offices':s.mode},'search',true),
         onClose:()=>visit({...s,office:null,entry:null,line:null},'results'),
         onPerson:q=>visit({mode:'people',q},'search',true),
         onName:q=>visit({mode:'offices',q},'search',true)});
@@ -303,10 +293,7 @@ function restore() {
 }
 async function start() {
   try {
-    meta=await get('manifest.json');
-    const groups=await group('offices',meta.officeFiles);
-    index=makeIndex(groups.flat());
-    if(index.list.length!==meta.counts.csvMatched) throw Error('size');
+    ({meta,index} = await loadIndex());
     for(const [code,name] of Object.entries(meta.provinces)) $('province').add(new Option(name,code));
     for(const [cause,n] of Object.entries(meta.causes)) $('cause').add(new Option(cause+' ('+number(n)+')',cause));
     for(const key of ['slider','chosenYear']) {$(key).min=index.first;$(key).max=index.last;}
@@ -318,7 +305,10 @@ async function start() {
     $('slider').oninput=()=>change({year:$('slider').value});
     $('earlier').onclick=()=>change({year:+state.year-1});
     $('later').onclick=()=>change({year:+state.year+1});
-    $('clear').onclick=()=>visit({mode:state.mode});
+    $('clear').onclick=()=>{
+      $('office-filters').open=false;
+      visit({mode:state.mode});
+    };
     $('share').onclick=async()=>{
       if(timer) apply();
       try {await navigator.clipboard.writeText(location.href);$('share-status').textContent='Copied';}

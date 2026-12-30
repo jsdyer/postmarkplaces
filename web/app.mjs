@@ -1,3 +1,4 @@
+import { officePreview } from './office-preview.mjs';
 import {$,node,link,options,load,nationalLink} from './ui.mjs';
 import {matches,historyLines,dateSpan,formatSpan,formatDay,narrowingDay,transferAt,officeHandover} from './model.mjs';
 // A fragment keeps the search out of requests to the server.
@@ -16,6 +17,7 @@ archiveForm.onsubmit = event => {
   event.preventDefault();
   location.assign(nationalLink(archiveForm.elements.scope.value, archiveQuery.value));
 };
+officePreview(archiveForm, archiveQuery, $('office-preview'));
 archiveForm.hidden = false;
 addEventListener('pageshow', describeSearch);
 $('book-search').hidden = false;
@@ -195,6 +197,11 @@ load(data => {
   function changeFilter() { officeId = undefined; previous = ''; render(); }
   $('search').oninput=changeFilter; $('date').oninput=()=>{ previous = ''; render(); }; $('region').onchange=changeFilter;
   render();
+  // Follow shared regional selections directly, without overriding fragment links.
+  if (!location.hash && (officeId || params.has('name'))) {
+    $('summary').focus({preventScroll:true});
+    $('summary').scrollIntoView({block:'start'});
+  }
 });
 
 import {showCards} from './cards.mjs';

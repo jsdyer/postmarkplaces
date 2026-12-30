@@ -1,24 +1,14 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{DESCRIPTION}}"><title>Postmark Places · Canadian post office and postmaster search</title><link rel="icon" type="image/svg+xml" href="./stamp.svg"><meta name="theme-color" content="#f2ead6"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<meta name="description" content="{{DESCRIPTION}}"><title>Postmark Places · Canadian post office and postmaster search</title><link rel="icon" type="image/svg+xml" href="./stamp.svg"><meta name="theme-color" content="#f2ead6"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs?v=lookup"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/postmarkplaces/">
-<link rel="stylesheet" href="./postal.css?v=airmail">
+<link rel="stylesheet" href="./postal.css?v=lookup">
 <link rel="stylesheet" href="./shops.css">
 <script type="module" src="./shops.mjs"></script>
 <link rel="stylesheet" href="./date-puzzles.css">
 <script type="module" src="./date-puzzles.mjs"></script>
 </head>
-<body class="postmark-home" data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header class="postal-top">
-<div class="postal-width">
-  <a class="postal-brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a>
-  <nav aria-label="Postal collections">
-    <a href="#finder" aria-current="page">Postmark finder</a>
-    <a href="./archive/">National index</a>
-    <a href="./postal-directory-1874/">1874 directory</a>
-  </nav>
-  <div class="postal-links"><a href="#national">Sources</a> <a href="{{SOURCE_URL}}">GitHub</a></div>
-</div>
-</header>
+<body class="postmark-home" data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a>
 <main id="main">
 <section id="postgame" data-puzzles="{{DATE_PUZZLES}}" aria-labelledby="stamp-title" hidden>
  <div class="mail-top"><a href="#postal-home">Postmark Places ↓</a><span id="stamp-count"></span><a href="./archive/">Search offices →</a></div>
@@ -93,16 +83,16 @@
     </div>
     <p class="postal-kicker">Canadian postal history</p>
     <h1><span aria-hidden="true" class="ornament"></span>{{TITLE}}</h1>
-    <p class="intro">Search the national index or <a href="#finder">match a postmark</a> on an old envelope.</p>
     <form id="archive-search" role="search" aria-label="National index" hidden>
       <fieldset>
         <legend>Search by</legend>
         <label><input type="radio" name="scope" value="offices" checked>Office or district</label>
         <label><input type="radio" name="scope" value="people">Postmaster</label>
       </fieldset>
-      <div class="query-line"><input id="archive-query" type="search" aria-label="Office or district in the national index" autocomplete="off" placeholder="Try Halifax"><button>Search</button></div>
+      <div class="query-line"><input id="archive-query" type="search" enterkeyhint="search" aria-controls="office-preview" aria-label="Office or district in the national index" autocomplete="off" placeholder="Try Halifax"><button>Search</button></div>
     </form>
-    <p class="trail"><a href="#stamp=halifax&amp;view=play" id="stamp-open" hidden>Guess the closing date ↑</a> Try <a href="./archive/#mode=offices&amp;q=Langley+Prairie&amp;province=BC&amp;category=title">Langley Prairie in BC</a> or <a href="./archive/#mode=map&amp;province=NS&amp;decade=1750">Halifax in the 1750s</a> · <a href="#shopfronts">Guess the shop ↓</a> · <a href="./postal-directory-1874/money-orders/">How 1¢ doubled a postal fee in 1876 →</a></p>
+    <div id="office-preview" hidden role="status" aria-live="polite"></div>
+    <p class="trail">Try <a href="./archive/#mode=offices&amp;q=Langley+Prairie&amp;province=BC&amp;category=title">Langley Prairie in BC</a> or <a href="./archive/#mode=map&amp;province=NS&amp;decade=1750">Halifax in the 1750s</a> · <a href="#finder">Match a postmark</a></p>
   </div>
  <nav class="index-bar" aria-label="Explore the national index">
   <a href="./archive/"><strong>29,404</strong> Office records</a>
@@ -112,7 +102,23 @@
  </nav>
  </div>
 </div>
+<header class="postal-top">
 <div class="postal-width">
+  <a class="postal-brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a>
+  <nav aria-label="Postal collections">
+    <a href="#finder" aria-current="page">Postmark finder</a>
+    <a href="./archive/">National index</a>
+    <a href="./postal-directory-1874/">1874 directory</a>
+  </nav>
+  <div class="postal-links"><a href="#national">Sources</a> <a href="{{SOURCE_URL}}">GitHub</a></div>
+</div>
+</header>
+<div class="postal-width">
+  <nav class="postal-games trail" aria-label="Postal games and prices">
+    <a href="#stamp=halifax&amp;view=play" id="stamp-open" hidden>Guess the closing date</a>
+    <a href="#shopfronts">Guess the shop ↓</a>
+    <a href="./postal-directory-1874/money-orders/">How 1¢ doubled a postal fee in 1876 →</a>
+  </nav>
   {{SHOPFRONTS}}
   <aside class="letter" aria-labelledby="letter-title">
    <div class="letter-head">

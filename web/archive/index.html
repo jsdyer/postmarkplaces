@@ -12,9 +12,9 @@
 <link rel="stylesheet" href="./archive.css">
 <link rel="stylesheet" href="./map.css">
 <link rel="stylesheet" href="./record.css">
-<script type="module" src="./archive.mjs?v=postal2"></script>
+<script type="module" src="./archive.mjs?v=lookup"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
-<link rel="stylesheet" href="../postal.css?v=airmail">
+<link rel="stylesheet" href="../postal.css?v=lookup">
 </head>
 <body class="postmark-archive" data-tool-id="postmarkplaces">
 <a class="skip" href="#desk">Skip to search</a>
@@ -33,7 +33,7 @@
 <div class="postal-banner"><section class="mast postal-width">
 <div><p class="rubric"><a href="../">Postmark Places</a> <span> / </span> National index</p>
 <h1>Post offices &amp; postmasters</h1>
-<p class="lead">Trace a family name, a mail route or a change of postmark.</p></div>
+</div>
 <div class="seal" aria-hidden="true"><svg viewBox="0 0 194 112">
 <g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="127" cy="56" r="52"/><circle cx="127" cy="56" r="47"/><circle cx="127" cy="56" r="33"/>
 <path d="M8 32 Q25 22 44 32 T81 32 M5 43 Q25 33 44 43 T77 43 M2 54 Q25 44 44 54 T75 54 M5 65 Q25 55 44 65 T76 65 M8 76 Q25 66 44 76 T80 76 M95 45H159 M95 67H159"/></g>
@@ -53,11 +53,15 @@
 <div class="panel">
 <form id="filters" autocomplete="off">
 <div class="filters" id="inputs">
-<label class="wide"><span id="keyword">Office, district or record number</span><input id="q" type="search" maxlength="120" placeholder="Try Langley Prairie"></label>
+<label class="wide"><span id="keyword">Office, district or record number</span><input id="q" type="search" enterkeyhint="search" maxlength="120" placeholder="Try Langley Prairie"></label>
+<details id="office-filters">
+<summary>Filters</summary>
+<div class="filters">
 <label>Province or territory<select id="province"><option value="">All regions</option></select></label>
 <label data-show="offices">Office history<select id="category">
 <option value="">All records</option><option value="title">Exact office title</option><option value="closed">Recorded closures</option><option value="renamed">Former or subsequent names</option><option value="multiple">Multiple periods</option><option value="same">Same name in region</option><option value="undated">No usable opening year</option>
 </select></label>
+</div></details>
 <label data-show="people">Recorded cause<select id="cause"><option value="">All entries</option></select></label>
 <label data-show="people">Date field<select id="when"><option value="appointment">Appointment</option><option value="vacancy">Vacancy</option></select></label>
 <label data-show="people">Year<input type="number" id="eventYear" placeholder="Any" step="1"></label>
@@ -72,11 +76,15 @@
 </div>
 <div id="map" data-show="map"></div>
 <div class="tools"><button id="apply" type="submit">Search</button><button id="clear" type="button">Reset</button>
-<button type="button" id="share">Copy link</button><span id="share-status" role="status"></span></div>
+<button type="button" id="share" title="The link includes your search and filters">Copy link</button><span id="share-status" role="status"></span></div>
 <input id="url" type="text" hidden readonly aria-label="Select and copy this link">
 </form>
-<p id="hint"></p><p id="breakdown" hidden></p>
+<details id="tips">
+<summary>Search tips &amp; examples</summary>
+<p id="hint"></p>
 <div id="examples"></div>
+</details>
+<p id="breakdown" hidden></p>
 </div>
 </section>
 <p role="status" id="loading">Opening the national index…</p>

@@ -147,3 +147,21 @@ ul.history{list-style:none;padding:0;margin:.7rem 0}
 #appointments .name-actions{flex-wrap:wrap}
 #appointments .name-actions button{font-size:.95rem}
 #appointments .finder-head h2{max-width:20ch}
+
+/* Generated office histories, regional indexes and the 1874 directory. */
+.postal-record .mast {padding:1rem;margin-bottom:1rem;background-position:top .7rem right .8rem;background-size:2.8rem}
+main.postal-record .mast .kicker {min-height:0;padding-right:3.25rem}
+.postal-record .mast h1 {font-size:clamp(1.6rem,3.2vw,2.35rem);margin:.45rem 2.9rem .5rem 0;line-height:1.1}
+.postal-record .mast .intro {margin-bottom:0;font-size:1rem}
+.postal-record section h2 {font-size:clamp(1.36rem,2.6vw,1.8rem)}
+.office-timeline .record-list {padding:0;list-style:none}
+.office-timeline .record-list li {display:grid;grid-template-columns:minmax(6.5rem,auto) 1fr;gap:.7rem;padding:.55rem .65rem;border-bottom:1px dashed #b7aa8b}
+.office-timeline .record-list li:nth-child(odd) {background:var(--pale)}
+.office-timeline .record-list strong {font-variant-numeric:tabular-nums}
+.record-action a {display:inline-block;padding:.62rem .78rem;background:var(--ink);color:white;font-weight:600;font-size:.92rem}
+.province-links summary {cursor:pointer;color:var(--ink);font-weight:600;margin:.5rem 0}
+@media(max-width:440px) {
+ .postal-record .mast {border-width:5px;padding:.84rem}
+ .postal-record .mast h1 {margin-right:2.55rem}
+ .office-timeline .record-list li {display:block}
+}

@@ -208,3 +208,82 @@ input[aria-invalid=true] {outline:2px solid var(--red)}
  .postal-hero,.postmark-archive .mast {border:1px solid;background:#fff;box-shadow:none}
  .letter {break-inside:avoid}
 }
+
+/* Leave room for the stamp without pushing the lookup below the fold. */
+.postmark-home #postal-home {padding-top:14px}
+.national-index {padding-block:18px 14px}
+.national-index h1 {font-size:clamp(36px,3.9vw,48px)}
+.national-index .souvenir {top:14px;width:min(19%,195px)}
+.national-index .airmail {top:32px;left:3%;max-width:152px}
+.national-index .trail {max-width:65%;margin-top:16px}
+.postal-games {display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;text-align:center;font-size:14px;padding:10px}
+#office-preview {width:min(66%,640px);margin:15px auto 0;text-align:left;font-size:14px}
+#office-preview > a {display:block;font-weight:650}
+#office-preview > small {color:var(--dim);font-size:12px}
+#office-preview > a:has(strong) {
+ display:grid;align-items:baseline;grid-template-columns:1fr auto;gap:5px 10px;margin-bottom:8px;
+ padding:10px 14px;border:1px solid var(--rule);border-left:4px solid var(--red);
+ text-decoration:none;background:#fffef9;font-weight:400
+}
+#office-preview > a:has(strong):hover {border-color:var(--red);background:#fff6de}
+#office-preview strong {font:700 21px/1.18 var(--serif);text-decoration:underline;text-underline-offset:.13em}
+#office-preview .dates {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font:600 15px/1.4 var(--mono)}
+#office-preview .dates span {background:var(--pale);padding:4px 7px}
+#office-preview small {font:600 12px/1.35 system-ui,sans-serif;color:var(--dim)}
+#office-preview .dates small {padding-left:7px}
+.postmark-archive .mast {padding-block:12px}
+.postmark-archive .mast h1 {font-size:clamp(25px,3.2vw,38px);margin:3px 0}
+.postmark-archive .seal {max-width:115px}
+.postmark-archive .strip {padding:10px 0}
+#office-filters,#tips {font-size:.88rem}
+#office-filters {flex:1 1 auto;min-width:0}
+#office-filters[open] {flex-basis:100%}
+#office-filters[open] summary {margin-bottom:.5rem}
+#office-filters summary,#tips summary {cursor:pointer;font-weight:650}
+#office-filters summary {padding:.64rem .25rem}
+#tips {margin-top:10px}
+.postmark-archive .panel {padding:14px}
+.postmark-archive #inputs {gap:6px 15px}
+.postmark-archive #desk {margin-bottom:12px}
+.postmark-archive .tools {margin-top:8px}
+.postmark-archive .result-head {margin-block:10px}
+.postmark-archive .of-heading {gap:8px;padding-block:13px}
+.postmark-archive .of-heading p {font-size:.86rem;color:var(--dim)}
+.postmark-archive .of-heading h2 {font-size:clamp(1.6rem,3vw,2.25rem)}
+.postmark-archive .of-tools {gap:6px 10px}
+.postmark-archive .of-tools :is(.of-return,a) {font-size:.83rem;padding:10px}
+.of-list {padding:14px var(--of-pad);border-top:1px solid var(--of-rule)}
+.of-list .of-people {padding-inline:0;margin-top:12px}
+.of-list summary {font-weight:650}
+.office-file .of-history {padding-block:13px}
+.office-file .of-pair {padding:.5rem;background:var(--pale);font-weight:600}
+@media (max-width:760px) {
+ .national-index .souvenir {width:24%;top:10px}
+ .national-index h1 {font-size:clamp(28px,6.2vw,35px);margin:4px 0 9px}
+ .national-index .trail,#office-preview {max-width:none;width:auto}
+ .national-index fieldset {padding-top:6px}
+ .postmark-archive .strip {display:flex;justify-content:space-between;font-size:12px}
+ .postmark-archive .strip strong {display:inline;font-size:14px}
+ .postmark-archive #modes a {padding-block:8px}
+ .postmark-archive .panel {padding:10px}
+ .postmark-archive .result-head label {justify-content:start}
+ #office-filters summary {padding:.4rem 0}
+}
+@media (max-width:540px) {
+ .national-index .souvenir {width:min(39%,136px);top:14px}
+ .national-index h1 {line-height:1;max-width:55%;font-size:clamp(26px,7.1vw,32px);min-height:2em;text-wrap:balance}
+ .national-index .postal-kicker:after {display:none}
+ #office-preview .dates {font-size:14px;gap:3px 6px}
+ #office-preview .dates span {padding:4px}
+ #office-preview > a:has(strong) {padding:9px;grid-template-columns:auto}
+ #office-preview strong {font-size:19px}
+ #office-preview small {font-size:12px}
+}
+@media(min-width:366px) and (max-width:540px) {
+ .national-index h1 {min-height:1.45em}
+}
+@media(max-width:620px) {
+ .postmark-archive .seal {display:block;width:19%;flex-shrink:0}
+ .postmark-archive .rubric {font-size:10px}
+ .postmark-archive .mast h1 {font-size:23px}
+}
