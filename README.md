@@ -5,6 +5,7 @@
 Search the [national index](https://coolcode.ca/postmarkplaces/archive/) or look up the name and date on an envelope. Trace documented office names, see when a name changed hands, or browse all histories from the Township of Langley, other BC locations, Manitoba, Dartmouth, New Brunswick, Cape Breton and Yukon Territory.
 
 <!-- coolcode:guide -->
+Compare December 31, 1901 with January 1, 1902 in Saskatoon. Keep the name fixed and watch it cross the river, then look up Nutana and compare the two opening dates.
 Guess the missing closing date on the Halifax Sub Office no. 21 card. One pair of dates is a day apart. Open the other two pairs to see why that gap cannot tell us the lifetime of the office.
 Match Québec Sub no.4 to one of three illustrated storefronts, then open Check other openings. Two other cards share its Valentine’s Day opening date in 1966. The premises note gives no date. Look up another day or find the date shared by the most office records and compare provinces.
 Search 29,404 Canadian office records and 170,111 personnel entries from Library and Archives Canada. Compare the two Langley Prairie titles, trace Mulligan across offices, or explore 4,619 recorded openings in the 1910s. Choose the time machine for a single year. A missing close leaves the office’s later status unknown.
@@ -19,6 +20,12 @@ In BC names through time, step from May 15 to May 16, 1911. The stamp Langley Pr
 Find Mulligan on the six Langley-area postmaster cards. Two cards give different appointment years. Open the originals side by side to check each date.
 Try a Meat Cove postmark dated January 30, 1964. It falls two days after the recorded closure. Check February 15, 1965 to see when the office reopened.
 <!-- /coolcode:guide -->
+
+## Saskatoon and Nutana
+
+[Check a name and date on either riverbank](https://coolcode.ca/postmarkplaces/saskatoon/). On January 1, 1902 the original Saskatoon office became Nutana (11370 → 20064) and West Saskatoon took the Saskatoon name (20331 → 11250). Follow A. Bowerman’s August 1900 appointment across the second pair. The Regina Leader of January 9, 1902 (p. 1) describes the confusion with the railway and telegraph offices.
+
+The comparison runs from the first opening on October 1, 1884 through June 30, 1919, the day before Nutana became Saskatoon Sub No. 1. The offline build checks both directions of all three changes against Library and Archives Canada records. The date and name stay in the browser. Matches describe the registered name and cannot establish a particular cancellation device’s first day of use.
 
 ## Quick office lookup
 

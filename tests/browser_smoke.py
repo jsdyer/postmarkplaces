@@ -15,6 +15,25 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_saskatoon(page, base):
+    from playwright.sync_api import expect
+    page.goto(base + "saskatoon/")
+    expect(page.locator("#verdict")).to_contain_text("east bank")
+    page.click('[data-day="1902-01-01"]')
+    expect(page.locator("#verdict")).to_contain_text("west bank")
+    expect(page.locator("#west a")).to_have_attribute("href", "../archive/#office=11250")
+    page.select_option("#mark", label="Nutana")
+    expect(page.locator("#east.match a")).to_contain_text("20064")
+    page.fill("#day", "1895-10-17")
+    page.click("#lookup button")
+    expect(page.locator("#verdict")).to_contain_text("Neither office")
+    expect(page.locator("#west a")).to_be_hidden()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert "1895" not in page.url
+    page.click("#east a")
+    expect(page.locator('#record a[href="../saskatoon/"]')).to_be_visible(timeout=15000)
+
+
 def check_counter(page, base):
     page.goto(base + "postal-directory-1874/money-orders/")
     page.locator("#receipt strong").wait_for()
@@ -463,6 +482,7 @@ def main():
                 page.locator('#finder').wait_for(state='visible')
                 for width in (320, 1280):
                     page.set_viewport_size(dict(width=width, height=880))
+                    check_saskatoon(page, base)
                     check_shopfronts(page, base)
                     check_reopenings(page, base)
                     check_archive(page, base)

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f2ead6">
+<title>Which bank used the Saskatoon postmark? · Postmark Places</title>
+<meta name="description" content="Compare the two post offices across the South Saskatchewan River. Check Saskatoon, West Saskatoon or Nutana against a date from 1884 to 1919.">
+<link rel="canonical" href="https://coolcode.ca/postmarkplaces/saskatoon/">
+<link rel="icon" type="image/svg+xml" href="../stamp.svg">
+<link rel="stylesheet" href="../postal.css">
+<link rel="stylesheet" href="./banks.css">
+<script type="module" src="./banks.mjs"></script>
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body data-tool-id="postmarkplaces">
+<a class="skip" href="#comparison">Skip to comparison</a>
+<header class="postal-top"><div class="postal-width">
+<a class="postal-brand" href="https://coolcode.ca/">CoolCode<span>.ca</span></a>
+<nav aria-label="Postal collections"><a href="../">Postmark Places</a><a href="../archive/">National index</a></nav>
+<a href="#evidence">Sources</a>
+</div></header>
+<main>
+<p class="postal-kicker">January 1, 2027 · 125 years since the change</p>
+<h1>Which bank used the Saskatoon postmark?</h1>
+<p class="lead">Imagine two envelopes postmarked Saskatoon, one on December 31, 1901 and the other on January 1, 1902. Which office does each date point to?</p>
+<section id="comparison" aria-label="Look up a post office name" hidden>
+  <div class="presets" role="group" aria-label="Compare the two dates">
+    <button type="button" data-day="1901-12-31">Dec 31, 1901</button>
+    <button type="button" data-day="1902-01-01">Jan 1, 1902</button>
+  </div>
+  <form id="lookup">
+    <label>Office name<select id="mark"><option>Saskatoon</option><option>West Saskatoon</option><option>Nutana</option></select></label>
+    <label>Postmark date<input id="day" type="date" value="1901-12-31" required min="1884-10-01" max="1919-06-30"></label>
+    <button type="submit">Check date</button>
+  </form>
+  <p id="verdict" role="status" aria-atomic="true"></p>
+  <div class="banks">
+    <div id="west" class="bank"><h2>West bank</h2><strong></strong><span></span><a></a></div>
+    <div class="river">South Saskatchewan River</div>
+    <div id="east" class="bank"><h2>East bank</h2><strong></strong><span></span><a></a></div>
+  </div>
+  <p class="fine">Try October 1, 1884 through June 30, 1919. Your lookup stays in this browser. The diagram shows the two office histories, without pinpointing buildings.</p>
+</section>
+<section id="evidence">
+<h2>Four records, two offices</h2>
+<p>On January 1, 1902, the original Saskatoon office became Nutana. West Saskatoon dropped “West” that same day. Both offices already had postmasters. Follow the opening date across each row to track the same office under two names.</p>
+<table>
+<caption>Library and Archives Canada office records</caption>
+<thead><tr><th scope="col">Bank and opening</th><th scope="col">Through Dec 31, 1901</th><th scope="col">From Jan 1, 1902</th></tr></thead>
+<tbody>
+<tr><th scope="row">East <time datetime="1884-10-01">Oct 1, 1884</time></th><td><a href="../archive/#office=11370">Saskatoon <small>#11370</small></a></td><td><a href="../archive/#office=20064">Nutana <small>#20064</small></a></td></tr>
+<tr><th scope="row">West <time datetime="1900-08-01">Aug 1, 1900</time></th><td><a href="../archive/#office=20331">West Saskatoon <small>#20331</small></a></td><td><a href="../archive/#office=11250">Saskatoon <small>#11250</small></a></td></tr>
+</tbody></table>
+<p><strong>Try the postmaster test.</strong> Open both west bank records. Each lists A. Bowerman with an appointment on August 1, 1900. That explains why the later Saskatoon record has a start date well before the office took that name.</p>
+<h2>Why change the names?</h2>
+<p>A local column in the <cite>Regina Leader</cite> (January 9, 1902, p. 1) describes the mix-up. The railway station and telegraph office both used Saskatoon. A letter addressed to the post office serving that side of the river needed the extra word “West”. The <a href="https://harvest.usask.ca/server/api/core/bitstreams/d98d6ec1-71ce-490f-ae64-244a784e1435/content#page=76">history of Saskatoon to 1914 (p. 68)</a> also describes the delivery problem.</p>
+<p>The dates above track official names. A postmark alone cannot establish the sender’s address or when a clerk first used a particular stamp. The comparison ends just before Nutana became <a href="../archive/#office=4906">Saskatoon Sub No. 1 on July 1, 1919</a>.</p>
+<p class="fine">Source · <a href="https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html">Library and Archives Canada, Post offices and postmasters</a>, RG3-D-3, December 18, 2026 extract. Each record links to the original. <a href="../archive/#mode=offices&amp;q=Saskatoon&amp;province=SK&amp;category=title">Search all Saskatoon titles →</a></p>
+</section>
+</main>
+</body>
+</html>

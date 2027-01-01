@@ -51,6 +51,10 @@ class BuildTests(unittest.TestCase):
         base = "https://coolcode.ca/postmarkplaces/"
         self.assertEqual(office_ids, {u.split("/")[-2] for u in pages if "/offices/" in u})
         self.assertEqual(len(set(pages)), len(pages))
+        self.assertIn(base + 'saskatoon/', pages)
+        saskatoon = (site / "saskatoon/index.html").read_text()
+        for number in [11370, 20064, 20331, 11250, 4906]:
+            self.assertIn(f'../archive/#office={number}', saskatoon)
         for url in pages:
             page = (site / url.removeprefix(base) / "index.html").read_text()
             self.assertIn(f'<link rel="canonical" href="{url}">', page)

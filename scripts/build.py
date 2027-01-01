@@ -48,6 +48,20 @@ def metadata(root=ROOT):
     return tool
 
 
+def check_saskatoon(offices):
+    # The distinct record IDs carry the original opening across each name change.
+    for old, new, opened, changed, first, second in [
+        (11370, 20064, "1884-10-01", "1902-01-01", "Saskatoon", "Nutana"),
+        (20331, 11250, "1900-08-01", "1902-01-01", "West Saskatoon", "Saskatoon"),
+        (20064, 4906, "1884-10-01", "1919-07-01", "Nutana", "Saskatoon Sub No.1"),
+    ]:
+        a, b = offices.get(old), offices.get(new)
+        if (not a or not b or a[1:3] != [first, "SK"] or b[1:3] != [second, "SK"]
+                or [second, changed] not in a[7] or [first, changed] not in b[6]
+                or any(row[5][0][0] != opened for row in (a, b))):
+            raise ValueError(f"Review Saskatoon office records {old} and {new}")
+
+
 def build(root=ROOT):
     tool = metadata(root)
     output = root / "dist"
@@ -69,6 +83,7 @@ def build(root=ROOT):
         if page.count("{{SHOPFRONTS}}") != 1:
             raise ValueError("Missing postal comparison")
         archive = read_archive(stage / "archive/data")
+        check_saskatoon(archive[1])
         page = page.replace("{{SHOPFRONTS}}", counters(stage, archive))
         page = page.replace("{{DATE_PUZZLES}}", embed(stage, archive[1]))
         if re.search(r"\{\{[A-Z_]+\}\}", page):

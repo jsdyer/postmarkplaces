@@ -4,6 +4,9 @@
   "description": "Guess the gap between two postal dates, search 29,404 Canadian office records, find postmasters or match an old postmark.",
   "category": "places",
   "tags": [
+    "Saskatoon",
+    "Nutana",
+    "West Saskatoon",
     "Langley",
     "post offices",
     "postal history",
@@ -80,6 +83,10 @@
     "format": "JSON"
   },
   "use_cases": [
+    {
+      "path": "saskatoon/",
+      "title": "Which bank used the Saskatoon postmark on January 1, 1902?"
+    },
     {
       "path": "archive/",
       "title": "Search Canadian post offices and postmasters by place, name or year"

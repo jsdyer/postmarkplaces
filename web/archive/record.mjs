@@ -30,6 +30,9 @@ function heading(office, onClose, onSearch) {
   const title = node('div');
   title.append(node('div', 'LAC office ' + office.id + ' · ' + office.province, 'of-label'),
     node('h2', office.name));
+  if ([11370, 20064, 20331, 11250, 4906].includes(office.id)) {
+    title.append(link('Compare the two Saskatoon offices before and after January 1, 1902 →', '../saskatoon/'));
+  }
   if(office.duplicates>1) {
     const others=new URLSearchParams({mode:'offices',q:office.name,province:office.province,category:'title'});
     title.append(link('Compare '+office.duplicates+' matching office titles in '+office.province,'#'+others));

@@ -301,6 +301,8 @@ def write_records(stage):
     render_1874(stage, render)
     if (stage / "archive/index.html").is_file():
         pages["archive/"] = "National index"
+    if (stage / "saskatoon/index.html").is_file():
+        pages["saskatoon/"] = "Saskatoon and Nutana"
     root = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for path in sorted(pages):
         ET.SubElement(ET.SubElement(root,"url"), "loc").text = BASE + path
