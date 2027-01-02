@@ -42,6 +42,38 @@ export function makeIndex(rows) {
   return {list,offices,openings,first,last};
 }
 
+// Link reviewed rows by office and their original position. Other invalid
+// dates also use [check source]. Never replace the dates used by evidence().
+export function attachReviews(index, rows, expected) {
+  if (!Array.isArray(rows) || rows.length !== expected) throw Error('Unexpected date review count');
+  const groups = new Map();
+  for (const [id, row, position, opening, closing] of rows) {
+    const pair = index.offices.get(id)?.periods[position];
+    const list = groups.get(id) || [];
+    const n = Math.min(opening.length, closing.length);
+    if (!pair || pair[0] !== '[check source]' || pair[1] !== '[check source]' ||
+        !year(opening) || !year(closing) || opening.slice(0,n) <= closing.slice(0,n) ||
+        list.some(item=>item.position===position)) throw Error('Unmatched date review');
+    list.push({row,position,opening,closing});
+    groups.set(id,list);
+  }
+  for (const [id, list] of groups)
+    index.offices.get(id).reviews = list.sort((a,b)=>a.closing.localeCompare(b.closing));
+}
+
+export function displayedPeriods(office) {
+  return office.reviews ? office.periods.filter((_,i)=>!office.reviews.some(r=>r.position===i)) : office.periods;
+}
+
+// Count a day once per flagged row, but let the reader inspect every match.
+// A partial date can never be a same-day match, even to another partial date.
+export function dateMatches(office, people) {
+  const onDay = (date, column) => date.length===10
+    ? people.filter(person=>person[1]===office.id && person[column]===date) : null;
+  return (office.reviews || []).map(r=>({...r,
+    vacancies:onDay(r.closing,4), appointments:onDay(r.opening,3)}));
+}
+
 // An end date alone supports its own year. It doesn't fill in dates before it.
 export function evidence(o,y) {
   let possible = false;
@@ -104,6 +136,7 @@ export function search(index, s, people=[], notes=[]) {
       }
       if (category==='title' && query && fold(o.name)!==query) continue;
       if (category==='closed' && !o.ends.length) continue;
+      if (category==='flagged' && !o.reviews) continue;
       if (category==='renamed' && !o.former.length && !o.next.length) continue;
       if (category==='multiple' && o.periods.length<2) continue;
       if (category==='same' && o.duplicates<2) continue;

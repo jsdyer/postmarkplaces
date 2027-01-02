@@ -1,21 +1,23 @@
 import {node, link, nationalLink} from './ui.mjs';
-import {loadIndex} from './archive/index-data.mjs';
-import {fold, number, search} from './archive/model.mjs';
+import {loadIndex} from './archive/index-data.mjs?v=review1';
+import {displayedPeriods, fold, number, search} from './archive/model.mjs?v=review1';
 
 function previewRow(office, url) {
   const a = link('', url+'&office='+office.id);
   a.append(node('strong',office.name+', '+office.province),
     node('small','Office '+office.id+' →'));
   const dates = node('div',undefined,'dates');
-  for (const [start,end] of office.periods.slice(0,2)) {
+  const periods=displayedPeriods(office);
+  for (const [start,end] of periods.slice(0,2)) {
     dates.append(node('span',start || 'Unknown'), node('span',end || 'Unknown'));
   }
   if (!office.periods.length) a.append(node('span','No period recorded'));
-  else {
+  else if (periods.length) {
     dates.prepend(node('small','Opening'),node('small','Closing'));
     a.append(dates);
-    if (office.periods.length>2) a.append(node('small','See all '+office.periods.length+' periods →'));
+    if (periods.length>2) a.append(node('small','See all '+periods.length+' periods →'));
   }
+  if (office.reviews) a.append(node('small','Dates under review · Compare postmaster changes →'));
   return a;
 }
 

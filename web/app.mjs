@@ -1,4 +1,4 @@
-import { officePreview } from './office-preview.mjs';
+import { officePreview } from './office-preview.mjs?v=review1';
 import {$,node,link,options,load,nationalLink} from './ui.mjs';
 import {matches,historyLines,dateSpan,formatSpan,formatDay,narrowingDay,transferAt,officeHandover} from './model.mjs';
 // A fragment keeps the search out of requests to the server.

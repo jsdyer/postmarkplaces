@@ -1,7 +1,7 @@
 import { $, node, link } from '../ui.mjs';
-import { get, group, loadIndex } from './index-data.mjs';
-import { modes, number, PAGE, mapData, preparePeople, search, political, year } from './model.mjs';
-import { renderRecord } from './record.mjs?v=dates';
+import { get, group, loadIndex } from './index-data.mjs?v=review1';
+import { modes, number, PAGE, mapData, preparePeople, search, political, year, displayedPeriods } from './model.mjs?v=review1';
+import { renderRecord } from './record.mjs?v=review1';
 import { renderMap } from './map.mjs';
 
 let meta, index, people, notes, state={}, version=0, timer;
@@ -18,7 +18,7 @@ function normalise(s) {
     v.q=String(s.q||'').slice(0,120);
     v.sort=oneOf(s.sort,['open','close','office',...(mode==='people'?['event']:[])]);
   }
-  if(mode==='offices') v.category=oneOf(s.category,['title','same','closed','multiple','renamed','undated']);
+  if(mode==='offices') v.category=oneOf(s.category,['title','same','closed','multiple','renamed','undated','flagged']);
   if(mode==='time') {
     v.year=validYear(s.year,index.first,index.last)||'1911';
     v.uncertain=s.uncertain==='1'||s.uncertain===true;
@@ -117,6 +117,14 @@ function context(s,map) {
   const {mode}=s;
   let hint;
   if(mode==='offices') {
+    if (s.category==='flagged') {
+      const panel=$('breakdown');
+      panel.replaceChildren(node('strong','Dates under review · Canada'),
+        node('span','In 74 rows across 63 offices the closing date comes first. Both dates stay out of the totals.'),
+        link('Try Aylmer East, Quebec →',address({mode,category:'flagged',office:20501})),
+        link('How we checked the dates','https://coolcode.ca/lessons/#post-office-dates'));
+      panel.hidden=false;
+    }
     hint=s.category==='closed'?'A dated closure can be followed by a reopening. Open a record to check every period.':
       'Each result has its own archive ID. Search earlier and later names together, then check the dates on each card.';
     examples([['Two Langley Prairies',{q:'Langley Prairie',province:'BC',category:'title'}],
@@ -168,6 +176,7 @@ function preview(row,s) {
   heading.append(a);
   const tag=node('div',o.province+' · Office '+o.id,'tag');
   if (why==='possible') tag.append(node('span','Possible','flag'));
+  else if(!p && o.reviews) tag.append(node('span','Under review','flag'));
   else if(!p && o.duplicates>1) tag.append(node('span','Shared name','flag'));
   card.append(tag,heading);
   if(p) {
@@ -179,13 +188,21 @@ function preview(row,s) {
     if(text) card.append(node('p',text,'annotation'));
     else if(date) card.append(node('p','Opening · '+date,'annotation'));
     else {
-      const periods=o.periods.map(([start,end])=>(start||'Unknown')+' → '+(end||'closure unknown'));
-      card.append(node('p',periods.length ? periods.slice(0,2).join(' / ')+(periods.length>2?' + '+(periods.length-2)+' more':''):'No period recorded','dates'));
+      const periods=displayedPeriods(o).map(([start,end])=>(start||'Unknown')+' → '+(end||'closure unknown'));
+      if(periods.length || !o.reviews)
+        card.append(node('p',periods.length ? periods.slice(0,2).join(' / ')+(periods.length>2?' + '+(periods.length-2)+' more':''):'No period recorded','dates'));
+      if(o.reviews) {
+        const {closing,opening}=o.reviews[0];
+        card.append(node('p','Possible closure · '+closing,'dates'),
+          node('p','Possible reopening · '+opening,'dates'));
+        if(o.reviews.length>1) card.append(node('p','+ '+(o.reviews.length-1)+' more pairs to check','sub'));
+      }
       const names=[...o.former.map(r=>'Former · '+r[0]), ...o.next.map(r=>'Subsequent · '+r[0])];
       if(names.length) card.append(node('p',names.join(' / '),'annotation'));
     }
   }
-  card.append(node('span',p?'See entry & office →':o.personCount+' personnel '+(o.personCount===1?'entry':'entries')+' →','open'));
+  card.append(node('span',p?'See entry & office →':o.reviews?'Compare postmaster dates →':
+    o.personCount+' personnel '+(o.personCount===1?'entry':'entries')+' →','open'));
   return card;
 }
 function pageResults(rows,s) {
@@ -197,6 +214,10 @@ function pageResults(rows,s) {
   let summary=n?number(start+1)+'–'+number(end)+' of '+number(n):'Try fewer words, a different spelling or another region.';
   if(s.mode==='people' && n && s.cause) summary+=' · '+number(new Set(rows.map(r=>r.office.id)).size)+' distinct offices';
   if(s.mode==='time' && s.uncertain) summary+=' · '+number(rows.filter(r=>r.why==='possible').length)+' possible';
+  if(s.category==='flagged' && n) {
+    const pairs = rows.reduce((sum,r)=>sum+r.office.reviews.length,0);
+    summary+=' · '+pairs+(pairs===1?' pair':' pairs')+' under review';
+  }
   $('summary').textContent=summary;
   $('results').replaceChildren(...rows.slice(start,end).map(row=>preview(row,s)));
   const pager=$('pages');
@@ -222,6 +243,7 @@ async function display(target='') {
   $('matches').hidden=$('record').hidden=$('error').hidden=true;
   try {
     showControls(s);
+    if (index.reviewUnavailable && s.category==='flagged') throw Error('reviews');
     let results, map;
     if (s.mode==='map') {
       map=mapData(index,s.province,s.decade);
@@ -252,6 +274,7 @@ async function display(target='') {
       if (chosen?.[0]===o.id) records.unshift(...records.splice(records.indexOf(chosen),1));
       const remarks=records.map(r=>r[2]);
       renderRecord($('record'),{...o,remarks},{people:rows,selected:s.entry,fromNote:chosen?.[0]===o.id,
+        entryLink:entry=>address({...s,entry}),
         onSearch:()=>visit({mode:s.mode==='map'?'offices':s.mode},'search',true),
         onClose:()=>visit({...s,office:null,entry:null,line:null},'results'),
         onPerson:q=>visit({mode:'people',q},'search',true),
@@ -268,12 +291,14 @@ async function display(target='') {
 }
 function problem(err) {
   const invalid=['office','entry'].includes(err.message);
+  const reviews=err.message==='reviews';
   $('problem').textContent=invalid?'This record ID could not be matched. Return to the national index.':
+    reviews?'The comparison dates could not be loaded. Other office records are still available.':
     'The archive could not finish loading. Check your connection and retry.';
   $('error').hidden=false;
   $('loading').hidden=true;
   $('retry').textContent=invalid?'Show all offices':'Try again';
-  $('retry').onclick=()=>invalid?visit({}):index?display():start();
+  $('retry').onclick=()=>invalid?visit({}):reviews?location.reload():index?display():start();
 }
 function apply(target='') {
   if(!$('filters').checkValidity()) return;
@@ -294,6 +319,7 @@ function restore() {
 async function start() {
   try {
     ({meta,index} = await loadIndex());
+    $('review-warning').hidden=!index.reviewUnavailable;
     for(const [code,name] of Object.entries(meta.provinces)) $('province').add(new Option(name,code));
     for(const [cause,n] of Object.entries(meta.causes)) $('cause').add(new Option(cause+' ('+number(n)+')',cause));
     for(const key of ['slider','chosenYear']) {$(key).min=index.first;$(key).max=index.last;}

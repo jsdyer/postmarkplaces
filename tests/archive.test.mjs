@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { makeIndex, mapData, fold, evidence, search, preparePeople, political, year } from '../web/archive/model.mjs';
+import { attachReviews, dateMatches, displayedPeriods, makeIndex, mapData, fold, evidence, search, preparePeople, political, year } from '../web/archive/model.mjs';
 import { mapSeries } from '../web/archive/map.mjs';
 
 const read = file=>JSON.parse(readFileSync(new URL('../web/archive/data/'+file+'.json',import.meta.url)));
@@ -58,4 +58,55 @@ test('route search keeps the note with its own office',()=>{
   const notes=read('notes-0');
   const result = search(index,{mode:'routes',note:'route',q:'Halifax and Railway Station'},[],notes);
   assert.ok(result.some(r=>r.office.id===26709 && notes[r.line-1][2]===r.text));
+});
+
+test('review dates stay out of periods, time machine and openings map', () => {
+  const current=makeIndex(parts('offices',meta.officeFiles).flat());
+  const flags=read('flagged');
+  const origin=current.offices.get(20501);
+  const saved=JSON.stringify(origin.periods);
+  assert.throws(()=>attachReviews(current,flags.slice(1),74));
+  assert.throws(()=>attachReviews(current,[[20501,24631,0,'1965-09-13','1965-05-31']],1));
+  assert.equal(origin.reviews,undefined);
+  attachReviews(current,flags,meta.counts.reversedPeriods);
+  const results=search(current,{mode:'offices',category:'flagged'});
+  assert.equal(results.length,63);
+  assert.equal(results.reduce((n,r)=>n+r.office.reviews.length,0),74);
+  assert.equal(search(current,{mode:'offices',category:'flagged',province:'QC',q:'Aylmer East'})[0].office.id,20501);
+  assert.equal(search(current,{mode:'offices',category:'closed'}).length,16467);
+  assert.equal(mapData(current,'','').rows.length,29668);
+  assert.equal(JSON.stringify(origin.periods),saved);
+  assert.deepEqual(displayedPeriods(origin),[['1894-03-01','']]);
+  for (const {office} of results) {
+    for(const {opening,closing} of office.reviews)
+      for(const y of [year(opening),year(closing)])
+        assert.equal(evidence(office,y),evidence(index.offices.get(office.id),y));
+  }
+  for(const id of [8743,14372]){
+    const office=current.offices.get(id);
+    assert.equal(office.reviews,undefined);
+    assert.ok(displayedPeriods(office).some(([a,b])=>a==='[check source]'&&a===b));
+  }
+});
+
+test('same-office, same-day matches preserve ties, screening and partial dates', () => {
+  const current=makeIndex(parts('offices',meta.officeFiles).flat());
+  attachReviews(current,read('flagged'),74);
+  const groups=parts('people',meta.peopleFiles);
+  const all=search(current,{mode:'offices',category:'flagged'}).flatMap(({office})=>
+    dateMatches(office,groups[office.id%meta.peopleFiles]));
+  const full=all.filter(r=>r.vacancies && r.appointments);
+  assert.equal(full.length,72);
+  assert.equal(full.filter(r=>r.vacancies.length).length,21);
+  assert.equal(full.filter(r=>r.appointments.length).length,59);
+  assert.equal(full.filter(r=>r.appointments.length && r.vacancies.length).length,16);
+  assert.deepEqual(all.filter(r=>r.vacancies===null).map(r=>r.closing).sort(),['1837','1931']);
+  const pair=full.find(r=>r.row===24632);
+  assert.deepEqual(pair.vacancies.map(p=>p[0]),[136421]);
+  assert.deepEqual(pair.appointments.map(p=>p[0]),[136416]);
+  assert.deepEqual(full.find(r=>r.row===27343).appointments,[]);
+  const mock={id:7,reviews:[{opening:'1955-02-01',closing:'1943'}]};
+  const [match]=dateMatches(mock,[[1,7,'','1955-02-01','1943'],[2,8,'','1955-02-01'],[3,7,'','1955-02-01'],[4,7,'','1955-02']]);
+  assert.deepEqual(match.appointments.map(p=>p[0]),[1,3]);
+  assert.equal(match.vacancies,null);
 });

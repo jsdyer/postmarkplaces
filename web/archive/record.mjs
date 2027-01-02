@@ -1,4 +1,5 @@
 import { node, link } from '../ui.mjs';
+import { dateMatches, displayedPeriods } from './model.mjs?v=review1';
 
 const LAC = 'https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=posoffposmas&IdNumber=';
 const DATE = /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/;
@@ -56,14 +57,16 @@ function heading(office, onClose, onSearch) {
 function history(office, onName) {
   const events = node('div', undefined, 'of-history');
   const dates = node('div');
-  dates.append(node('h3', 'Recorded periods'));
-  for (const [start, end] of datedFirst(office.periods, 0)) {
+  dates.append(node('h3', office.reviews ? 'Other recorded periods' : 'Recorded periods'));
+  const periods = displayedPeriods(office);
+  for (const [start, end] of datedFirst(periods, 0)) {
     const row = node('div', undefined, 'of-pair');
     row.append(field('Opening', start, 'No date given'), field('Closing', end, 'No date given'));
     dates.append(row);
   }
-  if (!office.periods.length) dates.append(node('p', 'No opening or closing period is listed.'));
-  if (office.periods.some(([, end])=>!end))
+  if (!periods.length) dates.append(node('p', office.reviews ?
+    'All date pairs on this record are under review.' : 'No opening or closing period is listed.'));
+  if (periods.some(([, end])=>!end))
     dates.append(node('p', 'No closing date means later status is unknown.', 'of-muted'));
   events.append(dates);
 
@@ -88,6 +91,45 @@ function history(office, onName) {
     events.append(names);
   }
   return events;
+}
+
+function comparisonDay(label, date, kind, matches, entryLink) {
+  const box = node('div', undefined, 'of-day');
+  const stamp = node('time', date);
+  stamp.dateTime = date;
+  box.append(node('span',label,'of-label'), stamp);
+  if (!matches) {
+    box.append(node('span','Year only · No day to compare','of-muted'));
+  } else if (!matches.length) {
+    box.append(node('span','No matching '+kind.toLowerCase()+' shown','of-muted'));
+  } else {
+    box.append(node('span',kind+' on this day','of-match'));
+    for (const [id,,name] of matches) {
+      const a = link((name && name!=='[check source]' ? name+' · ' : '')+'Entry '+id,entryLink(id));
+      box.append(a);
+    }
+  }
+  return box;
+}
+
+function comparisons(office, people, entryLink) {
+  const section = node('section',undefined,'of-review');
+  const head = node('div',undefined,'of-review-heading');
+  head.append(node('span','Under review','of-stamp'),node('h3','Did this office close and reopen?'));
+  section.append(head,node('p','These rows list a closing date before an opening date. A postmaster change on the same day is a clue. It cannot confirm a break in service. Both dates stay out of the counts.'));
+  for (const pair of dateMatches(office,people)) {
+    const row = node('div',undefined,'of-comparison');
+    row.dataset.sourceRow = pair.row;
+    row.append(node('span','LAC row '+pair.row,'of-label of-row-id'),
+      comparisonDay('Possible closure',pair.closing,'Vacancy',pair.vacancies,entryLink),
+      comparisonDay('Possible reopening',pair.opening,'Appointment',pair.appointments,entryLink));
+    section.append(row);
+  }
+  const foot = node('div',undefined,'of-review-links');
+  foot.append(link('All 63 offices under review','#mode=offices&category=flagged'),
+    link('How we compared dates →','https://coolcode.ca/lessons/#post-office-dates'));
+  section.append(foot);
+  return section;
 }
 
 function remarks(notes) {
@@ -172,7 +214,7 @@ function personnel(people, selected, onPerson) {
   return block;
 }
 
-export function renderRecord(container, office, { people, selected, fromNote, onPerson, onName, onClose, onSearch }) {
+export function renderRecord(container, office, { people, selected, fromNote, onPerson, onName, onClose, onSearch, entryLink }) {
   const parts = [heading(office,onClose,onSearch)];
   const roster = personnel(people,selected,onPerson);
   const notes = office.remarks.length && remarks(office.remarks);
@@ -185,9 +227,11 @@ export function renderRecord(container, office, { people, selected, fromNote, on
       chosen.focus({preventScroll:true});
       chosen.scrollIntoView({block:'center'});
     }));
+    if (office.reviews) parts[0].firstChild.append(link('Back to date comparison',entryLink(null)));
     parts.push(roster);
   }
   if (fromNote && notes) parts.push(notes);
+  if (office.reviews) parts.push(comparisons(office,people,entryLink));
   parts.push(history(office,onName));
   if (!fromNote && notes) parts.push(notes);
   if (!selected) {

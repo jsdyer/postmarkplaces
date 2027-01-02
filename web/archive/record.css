@@ -133,3 +133,63 @@
   .office-file .of-relation .of-search, .office-file .of-entries > li > :nth-child(4) { grid-column: 1 / -1; }
   .office-file .of-relation .of-search { justify-self: start; }
 }
+
+.archive-trails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1.5rem;
+  margin-top: .6rem;
+  font-size: .93rem;
+}
+.of-review {
+  border-top: 1px solid var(--of-rule);
+  background: #faf1df;
+  padding: 1.1rem var(--of-pad);
+}
+.of-review-heading, .of-review-links {
+  display: flex;
+  gap: .6rem 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.office-file .of-review h3 { margin: 0; }
+.of-review .of-stamp {
+  font: 700 .77rem/1.3 var(--mono);
+  padding: .2rem .47rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--of-red);
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  transform: rotate(-2deg);
+}
+.office-file .of-review p { margin: .65rem 0 .85rem; font-size: .95rem; }
+.of-comparison {
+  display: grid;
+  grid-template-columns: 7rem repeat(2, minmax(0,1fr));
+  padding: .85rem 0;
+  border-top: 1px dashed #aa9980;
+  gap: .55rem 1rem;
+  break-inside: avoid;
+}
+.of-row-id { padding-top: .1rem; }
+.of-day { display: flex; align-items: start; flex-direction: column; font-size: .9rem; }
+.of-day + .of-day { border-left: 1px solid var(--of-rule); padding-left: 1.2rem; }
+.of-day time {
+  font: 700 1.32rem/1.3 var(--mono);
+  letter-spacing: -.04em;
+  margin: .18rem 0 .24rem;
+}
+.of-day a { display: block; padding: .2rem 0; }
+.of-match { font-weight: 650; color: var(--of-green); }
+.of-review-links { border-top: 1px solid var(--of-rule); padding-top: .75rem; font-size: .92rem; }
+.of-heading .of-search + a { display: block; }
+@media (max-width: 760px) {
+  .of-comparison { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .of-row-id { grid-column: 1 / -1; }
+}
+@media (max-width: 550px) {
+  .of-comparison { grid-template-columns: 1fr; }
+  .of-day, .of-day + .of-day { border-left: 2px solid var(--of-rule); padding-left: .65rem; }
+  .of-day time { font-size: 1.15rem; }
+}

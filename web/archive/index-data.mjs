@@ -1,9 +1,10 @@
-import { makeIndex } from './model.mjs';
+import { makeIndex, attachReviews } from './model.mjs?v=review1';
 let meta;
 const cache = new Map();
 export async function get(file) {
   if (!cache.has(file)) {
-    const url = new URL('./data/'+file+(meta ? '?v='+meta.assets[file].slice(0,12) : ''), import.meta.url);
+    const version = file === 'manifest.json' ? 'review1' : meta.assets[file].slice(0,12);
+    const url = new URL('./data/'+file+'?v='+version, import.meta.url);
     cache.set(file,fetch(url).then(res=>{
       if(!res.ok) throw Error('No file');
       return res.json();
@@ -24,8 +25,13 @@ export async function group(type, n) {
 // page never needs postmaster entries or free-text notes for an office preview.
 export async function loadIndex() {
   meta = await get('manifest.json');
-  const groups = await group('offices', meta.officeFiles);
+  const [groups, flags] = await Promise.all([
+    group('offices', meta.officeFiles), get('flagged.json').catch(()=>null)
+  ]);
   const index = makeIndex(groups.flat());
   if (index.list.length !== meta.counts.csvMatched) throw Error('size');
+  // A failed optional comparison leaves the original, screened index usable.
+  try { attachReviews(index, flags, meta.counts.reversedPeriods); }
+  catch { index.reviewUnavailable = true; }
   return {meta, index};
 }

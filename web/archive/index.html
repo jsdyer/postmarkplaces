@@ -11,8 +11,8 @@
 <link rel="icon" type="image/svg+xml" href="../stamp.svg">
 <link rel="stylesheet" href="./archive.css">
 <link rel="stylesheet" href="./map.css">
-<link rel="stylesheet" href="./record.css">
-<script type="module" src="./archive.mjs?v=lookup"></script>
+<link rel="stylesheet" href="./record.css?v=review1">
+<script type="module" src="./archive.mjs?v=review1"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="stylesheet" href="../postal.css?v=lookup">
 </head>
@@ -41,7 +41,9 @@
 </section></div>
 <div class="wrap">
 <div class="strip"><span><strong>29,404</strong> office records</span><span><strong>170,111</strong> personnel entries</span><a href="#sources" id="about">LAC · RG3-D-3 · Dec 18, 2026</a></div>
-<p><a href="../saskatoon/">Trace the Saskatoon name across the river on January 1, 1902 →</a></p>
+<p class="archive-trails"><a href="../saskatoon/">Trace the Saskatoon name across the river on January 1, 1902 →</a>
+<a href="#mode=offices&amp;category=flagged">Compare 74 date pairs under review →</a></p>
+<p id="review-warning" role="status" hidden>Date comparisons are unavailable. The original index still flags uncertain dates. Reload to try again.</p>
 <noscript><p>The searchable index runs in your browser. You can also <a href="../records/">browse the regional histories</a> or <a href="https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html">visit Library and Archives Canada</a>.</p></noscript>
 <section id="desk" aria-label="Search the collection" hidden>
 <nav id="modes" aria-label="Search sections">
@@ -60,7 +62,7 @@
 <div class="filters">
 <label>Province or territory<select id="province"><option value="">All regions</option></select></label>
 <label data-show="offices">Office history<select id="category">
-<option value="">All records</option><option value="title">Exact office title</option><option value="closed">Recorded closures</option><option value="renamed">Former or subsequent names</option><option value="multiple">Multiple periods</option><option value="same">Same name in region</option><option value="undated">No usable opening year</option>
+<option value="">All records</option><option value="title">Exact office title</option><option value="closed">Recorded closures</option><option value="flagged">Dates under review</option><option value="renamed">Former or subsequent names</option><option value="multiple">Multiple periods</option><option value="same">Same name in region</option><option value="undated">No usable opening year</option>
 </select></label>
 </div></details>
 <label data-show="people">Recorded cause<select id="cause"><option value="">All entries</option></select></label>
@@ -103,6 +105,9 @@
 <p>Each office has its own Library and Archives Canada (LAC) ID. The same name occurs more than once in 1,292 groups within a province or territory. A former or subsequent office name is a lead. Check the dates and district before treating two records as a single place.</p>
 <p>The cards mainly cover 1851–1981. Some entries fall outside that period. A missing closure gives no evidence of present operation. The time machine considers the recorded periods of an office, regardless of the name used at the time. A reopening counts as another opening on the map. Across 29,668 dated openings, two cards for one community may describe the same historical event. Counts measure archive entries.</p>
 <p>There are 31,176 opening and closing periods. Of the 29,404 offices, 1,815 have no period row. The map counts only openings with a usable year. Year and month dates keep their precision. “Prior to” and seasonal descriptions remain notes. Conflicting ranges and malformed values, including a vacancy in 9172, are flagged for checking against LAC. Newfoundland’s source code error was resolved from the province name on all 826 records.</p>
+<h2>Could the closing date come first?</h2>
+<p>In <a href="#mode=offices&amp;category=flagged">74 pairs at 63 offices</a>, the recorded closing date precedes the opening date. The columns may describe a closure and a later reopening. We keep both dates out of opening and closing counts, the map and the time machine while we check the meaning with Library and Archives Canada. Other usable dates at the office still count.</p>
+<p>Of 72 pairs with two exact days, 60 opening dates coincide with an appointment in the workbook. The public index shows 59 because one postmaster entry also has its dates out of order. Of those 72 pairs, 21 closing dates match a vacancy and 16 match on both sides. The two other pairs have a closing year only. <a href="https://coolcode.ca/lessons/#post-office-dates">Read the investigation →</a></p>
 <h2>Names and entries</h2>
 <p>The personnel sheet has 170,658 rows. Removing 547 empty placeholders leaves 170,111 entries with IDs. Some describe administrative events. A single person may have several entries and different people can share a name. A label such as “Acting” in the vacancy field does not give an end date.</p>
 <p>Birth and military fields are excluded. The search uses name excerpts without parenthetical annotations. Selected cause labels and a screened subset of route, premises and location notes are shown. Only five exact vacancy labels are shown. Even capitalisation differences are excluded. A recorded reason is not proof of personal conduct or party affiliation. Check the original record for other remarks and spellings. Historical language reflects the source.</p>

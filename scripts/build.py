@@ -4,6 +4,8 @@ from records import write_records
 from lac import build_cards
 from shopfronts import counters, read_archive
 from date_puzzles import embed
+from import_archive import validate_flags
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
@@ -83,6 +85,10 @@ def build(root=ROOT):
         if page.count("{{SHOPFRONTS}}") != 1:
             raise ValueError("Missing postal comparison")
         archive = read_archive(stage / "archive/data")
+        flags = (stage / "archive/data/flagged.json").read_bytes()
+        if sha256(flags).hexdigest() != archive[0]["assets"].get("flagged.json"):
+            raise ValueError("Postal archive checksum changed for flagged.json")
+        validate_flags(json.loads(flags), archive[1], archive[0]["counts"])
         check_saskatoon(archive[1])
         page = page.replace("{{SHOPFRONTS}}", counters(stage, archive))
         page = page.replace("{{DATE_PUZZLES}}", embed(stage, archive[1]))

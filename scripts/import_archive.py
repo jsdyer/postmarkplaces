@@ -88,12 +88,16 @@ def field(s):
     return CHECK
 
 
+def reversed_dates(a, b):
+    # Compare at the coarser precision. Never reorder two dates to make a period fit.
+    n = min(len(a), len(b))
+    return bool(parsed(a) and parsed(b) and a[:n] > b[:n])
+
+
 def pair(start, end, stats, key):
     a, b = field(start), field(end)
     stats["suppressedDateFields"] += [a,b].count(CHECK)
-    # Compare at the coarser precision. Never reorder two dates to make a period fit.
-    n = min(len(a), len(b))
-    if parsed(a) and parsed(b) and a[:n] > b[:n]:
+    if reversed_dates(a, b):
         stats[key] += 1
         return [CHECK, CHECK]
     return [a, b]
@@ -151,6 +155,31 @@ def supplement(path, offices, isn, stats):
     stats["csvMatched"] = len(seen)
 
 
+def write_rows(out, meta, key, rows):
+    # One JSON record per line keeps the published derivative reviewable in Git.
+    body = ("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",",":"))
+                                for r in rows) + "\n]\n").encode()
+    (out/key).write_bytes(body)
+    meta["assets"][key] = hashlib.sha256(body).hexdigest()
+
+
+def validate_flags(rows, offices, counts):
+    """Every review row must point to a distinct withheld period in this edition."""
+    ids, slots, precision = set(), set(), Counter()
+    for oid, rid, index, opening, closing in rows:
+        require(all(type(v) is int for v in (oid, rid, index)) and oid in offices
+                and rid > 0 and rid not in ids and (oid, index) not in slots
+                and 0 <= index < len(offices[oid][5])
+                and offices[oid][5][index] == [CHECK, CHECK], "Check flagged office link")
+        require(isinstance(opening, str) and isinstance(closing, str)
+                and reversed_dates(opening, closing), "Check flagged office dates")
+        ids.add(rid)
+        slots.add((oid, index))
+        precision[len(opening), len(closing)] += 1
+    require(len(ids) == counts["reversedPeriods"] == 74 and len({oid for oid, _ in slots}) == 63
+            and precision == {(10, 10): 72, (10, 4): 2}, "Check flagged office coverage")
+
+
 def convert(book, combined, out):
     require(hashlib.sha256(book.read_bytes()).hexdigest() == XLSX and
             hashlib.sha256(combined.read_bytes()).hexdigest() == CSV,
@@ -158,6 +187,7 @@ def convert(book, combined, out):
     offices, links, isn, notes = {}, {}, {}, []
     stats, causes = Counter(), Counter()
     people = [[] for _ in range(PEOPLE_FILES)]
+    flagged = []
     with zipfile.ZipFile(book) as z:
         sheets = ET.fromstring(z.read("xl/workbook.xml")).find(XML+"sheets")
         require([x.get("name") for x in sheets] == SHEETS, "Unexpected table layout")
@@ -193,6 +223,12 @@ def convert(book, combined, out):
                 seen.add(rid)
                 if sheet == 2:
                     dates = pair(row[2], row[3], stats, "reversedPeriods")
+                    # Two other rows also have two placeholders, but neither has usable dates.
+                    # Publish only validated dates, separately from all counted periods.
+                    if dates == [CHECK, CHECK]:
+                        opening, closing = field(row[2]), field(row[3])
+                        if reversed_dates(opening, closing):
+                            flagged.append([oid, rid, len(office[5]), opening, closing])
                     office[5].append(dates)
                     stats["missingCloses"] += not row[3]
                     stats["openingYears"] += bool(parsed(dates[0]))
@@ -249,12 +285,9 @@ def convert(book, combined, out):
                                         for i in range(OFFICE_FILES)]),
                            ("people", people), ("notes", [notes])):
         for i, bucket in enumerate(buckets):
-            # One JSON record per line keeps the published derivative reviewable in Git.
-            body = ("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",",":"))
-                                        for r in bucket) + "\n]\n").encode()
-            key = f"{label}-{i}.json"
-            (out/key).write_bytes(body)
-            meta["assets"][key] = hashlib.sha256(body).hexdigest()
+            write_rows(out, meta, f"{label}-{i}.json", bucket)
+    validate_flags(flagged, offices, stats)
+    write_rows(out, meta, "flagged.json", sorted(flagged))
     (out/"manifest.json").write_text(json.dumps(meta,indent=2,ensure_ascii=False)+"\n", encoding="utf8")
     print(dict(stats), dict(causes))
 

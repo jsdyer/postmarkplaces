@@ -98,7 +98,7 @@ class PublishedArchive(unittest.TestCase):
         self.assertEqual(m["delivered"], "2026-12-18")
         self.assertEqual(m["tables"], dict(zip(archive.SHEETS, archive.TOTALS)))
         self.assertEqual(sum(m["tables"].values()), 339743)
-        expected = {"notes-0.json"}
+        expected = {"notes-0.json", "flagged.json"}
         for prefix, count in (("offices", m["officeFiles"]), ("people", m["peopleFiles"])):
             expected.update(f"{prefix}-{n}.json" for n in range(count))
         self.assertEqual(set(m["assets"]), expected)
@@ -138,6 +138,46 @@ class PublishedArchive(unittest.TestCase):
         self.assertEqual(sum(b == "" for a, b in periods), 12302)
         for col, key in enumerate(("openingYears", "closingYears")):
             self.assertEqual(sum(bool(archive.parsed(pair[col])) for pair in periods), counts[key])
+
+    def test_flagged_rows_only_link_to_their_withheld_slots(self):
+        rows = json.loads((self.root / "flagged.json").read_bytes())
+        archive.validate_flags(rows, self.offices, self.counts)
+        self.assertEqual(self.meta["assets"]["flagged.json"],
+                         "9c265cf12a8cacdda0a61a462f4b552a386f6e7c659f69f556d9da751a6fd500")
+        self.assertEqual(Counter(Counter(r[0] for r in rows).values()), {1: 58, 2: 2, 4: 3})
+        self.assertIn([20501, 24632, 2, "1966-10-27", "1966-07-26"], rows)
+        self.assertEqual([(oid, b) for oid, _, _, _, b in rows if len(b) < 10],
+                         [(2655, "1837"), (28137, "1931")])
+        # Both dates can be withheld for reasons other than a reversal.
+        hidden = {(oid, i) for oid, office in self.offices.items() for i, p in enumerate(office[5])
+                  if p == [archive.CHECK, archive.CHECK]}
+        self.assertEqual(hidden - {(r[0], r[2]) for r in rows}, {(8743, 0), (14372, 1)})
+        self.assertEqual((self.counts["openingYears"], self.counts["closingYears"]), (29668, 18703))
+        oid, rid, index, opening, closing = rows[0]
+        for bad in (rows[1], [oid, rid, -1, opening, closing], [oid, rid, index, closing, opening],
+                    [oid, rid, index, "text in a date field", closing]):
+            with self.assertRaises(ValueError):
+                archive.validate_flags([bad, *rows[1:]], self.offices, self.counts)
+
+    def test_exact_matches_use_screened_dates_at_the_same_office(self):
+        rows = json.loads((self.root / "flagged.json").read_bytes())
+        wanted = {r[0] for r in rows}
+        appointments, vacancies = set(), set()
+        for path in self.root.glob("people-*.json"):
+            for pid, oid, _, start, end, _ in json.loads(path.read_bytes()):
+                if oid not in wanted:
+                    continue
+                if pid == 149425:  # The personnel dates themselves run backwards.
+                    self.assertEqual((oid, start, end), (1053, archive.CHECK, archive.CHECK))
+                appointments.add((oid, start))
+                vacancies.add((oid, end))
+        matched = Counter(((oid, a) in appointments, (oid, b) in vacancies)
+                          for oid, _, _, a, b in rows if len(a) == len(b) == 10)
+        self.assertEqual(matched, {(True, True): 16, (True, False): 43,
+                                   (False, True): 5, (False, False): 8})
+        self.assertNotIn((1053, "1959-05-21"), appointments)
+        self.assertIn((20501, "1966-07-26"), vacancies)
+        self.assertIn((20501, "1966-10-27"), appointments)
 
     def test_personnel_have_unique_ids_complete_links_and_no_private_fields(self):
         ids, per_office, causes, political_offices = set(), Counter(), Counter(), set()

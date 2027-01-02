@@ -6,6 +6,7 @@ Search the [national index](https://coolcode.ca/postmarkplaces/archive/) or look
 
 <!-- coolcode:guide -->
 Compare December 31, 1901 with January 1, 1902 in Saskatoon. Keep the name fixed and watch it cross the river, then look up Nutana and compare the two opening dates.
+At Aylmer East, compare possible closures and reopenings with postmaster changes. Browse 74 date pairs under review across 63 offices. Both dates stay out of the opening and closing counts.
 Guess the missing closing date on the Halifax Sub Office no. 21 card. One pair of dates is a day apart. Open the other two pairs to see why that gap cannot tell us the lifetime of the office.
 Match Québec Sub no.4 to one of three illustrated storefronts, then open Check other openings. Two other cards share its Valentine’s Day opening date in 1966. The premises note gives no date. Look up another day or find the date shared by the most office records and compare provinces.
 Search 29,404 Canadian office records and 170,111 personnel entries from Library and Archives Canada. Compare the two Langley Prairie titles, trace Mulligan across offices, or explore 4,619 recorded openings in the 1910s. Choose the time machine for a single year. A missing close leaves the office’s later status unknown.
@@ -63,6 +64,18 @@ To add a round, append a unique lowercase key, numeric office ID, full opening d
 **Source and credit** — Library and Archives Canada, [Post offices and postmasters, 1851 to 1981](https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html), Postal history record cards, RG3-D-3. Excerpts are copies of information from the LAC catalogue records linked on each office. This non-commercial index uses the December 18, 2026 delivery. [LAC terms and conditions](https://www.canada.ca/en/library-archives/terms-conditions.html) apply to those excerpts. The source files are separate from CoolCode code and are not redistributed. Groupings, filters, date flags and calculations are by CoolCode. LAC has not endorsed this tool.
 
 Try [the two Langley Prairie records](https://coolcode.ca/postmarkplaces/archive/#mode=offices&q=Langley+Prairie&province=BC&category=title). Switch from exact titles to all records to pick up Murrayville and Langley as well. [Pelly](https://coolcode.ca/postmarkplaces/archive/#office=22893) gives a 1939 name change. The [regional history](https://coolcode.ca/postmarkplaces/records/offices/pelly-fort-selkirk/) uses a different publication that gives 1937. The sources remain separate.
+
+### Closures and reopenings under review
+
+[Browse the 63 offices](https://coolcode.ca/postmarkplaces/archive/#mode=offices&category=flagged) or open [Aylmer East Sub no.2](https://coolcode.ca/postmarkplaces/archive/#office=20501). Select **Dates under review** in the office filters to narrow the list by province or name. Each comparison shows the earlier closing field and the later opening field alongside postmaster entries for that office. Follow a matching entry to inspect its dates and return to the comparison.
+
+In the December 18, 2026 LAC workbook, row 24632 of **PO - Open-Close** has a **ClosingDate** of July 26, 1966 and an **OpeningDate** of October 27, 1966. The dates coincide with a vacancy and an appointment in **PostMaster** at the same **IdNumber**. A personnel change alone cannot establish that mail service stopped. The interpretation awaits confirmation from LAC.
+
+The [comparison rules](https://coolcode.ca/lessons/#post-office-dates) require exact days on the same office ID. Of 72 pairs with day precision, 60 openings match an appointment in the workbook. One personnel interval runs backwards, so the public index shows 59 matches. Both comparisons find 21 matching vacancies and 16 pairs with matches on both days. Two other pairs have a closing year alone. Only their exact openings can be compared with appointments. A matching row counts once per date field even if several entries match.
+
+The importer writes a separate, checksum-verified `flagged.json` array with the office ID, worksheet row ID, zero-based position in the office’s periods, opening and closing fields in source order. The period itself retains two review markers. The time machine, map, counts and date puzzles continue to use the screened periods. Two unrelated rows also have two review markers and are left alone. A missing comparison file leaves the screened archive usable.
+
+Before changing this treatment, verify the archive’s interpretation and review any exceptions. Update the import, comparison rules, counts, examples and tests together. Keep the source dates and row IDs intact.
 
 ### The places on the cards
 
